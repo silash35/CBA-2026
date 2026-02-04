@@ -1,14 +1,12 @@
 import numpy as np
-import requests
 from PySide6.QtCore import QObject, QThread, Slot
 
 from Charts.Flow import flowChartManager
 from Charts.Level import levelChartManager
+from lib.api import PID
 from lib.database import push
 from lib.simulator import simulator
-from lib.types import ApiRequest, ApiResponse, Data
-
-url = "http://127.0.0.1:8000/PID"
+from lib.types import Data
 
 
 def add_noise(h_values: list, noise_intensity: float):
@@ -31,12 +29,13 @@ class Worker(QThread):
         simulator.update_alfas(parent.alfas[0], parent.alfas[1])
 
         # Get h1(t), h2(t) and q(t) from Arduino
-        request: ApiRequest = {
-            "h1": parent.h_sensor[0] if h1_switch else None,
-            "h2": parent.h_sensor[1] if h2_switch else None,
-            "sp": parent.sp,
-        }
-        response: ApiResponse = requests.post(url, json=request).json()
+        response = PID(
+            {
+                "h1": parent.h_sensor[0] if h1_switch else None,
+                "h2": parent.h_sensor[1] if h2_switch else None,
+                "sp": parent.sp,
+            }
+        )
         print("API response:", response)
 
         h1_API = response["h1"]
