@@ -4,8 +4,9 @@ from PySide6.QtCore import QObject, QThread, Slot
 
 from Charts.Flow import flowChartManager
 from Charts.Level import levelChartManager
-from lib.database import Data, push
+from lib.database import push
 from lib.simulator import simulator
+from lib.types import ApiRequest, ApiResponse, Data
 
 url = "http://127.0.0.1:8000/PID"
 
@@ -27,13 +28,15 @@ class Worker(QThread):
         h1_switch, h2_switch = parent.switches
 
         # Update alfas
-        # alfa_1 = float(self.menu_component.property("alfa1"))
-        # alfa_2 = float(self.menu_component.property("alfa2"))
-        # simulator.update_alfas(alfa_1, alfa_2)
+        simulator.update_alfas(parent.alfas[0], parent.alfas[1])
 
         # Get h1(t), h2(t) and q(t) from Arduino
-        request = f"{parent.h_sensor[0] if h1_switch else ''},{parent.h_sensor[1] if h2_switch else ''},{parent.sp}"
-        response = requests.post(url, data=request.encode()).json()
+        request: ApiRequest = {
+            "h1": parent.h_sensor[0] if h1_switch else None,
+            "h2": parent.h_sensor[1] if h2_switch else None,
+            "sp": parent.sp,
+        }
+        response: ApiResponse = requests.post(url, json=request).json()
         print("API response:", response)
 
         h1_API = response["h1"]
@@ -42,7 +45,7 @@ class Worker(QThread):
 
         # Get h1(t) and h2(t) from simulator
         h_sim = simulator.get_next_point(q, parent.h_sim[0], parent.h_sim[1])
-        h_sensor = add_noise(h_sim, parent.noises)
+        h_sensor = add_noise(h_sim, parent.noise_intensity)
 
         # Push complete state at t time
         data: Data = {
@@ -78,11 +81,18 @@ class Runner(QObject):
         self.h_sim = [2.9745, 10.3644]
         self.h_sensor = self.h_sim
 
-    @Slot(float, list, list)
-    def run(self, sp: float, noises: list[float], switches: list[bool]):
+    @Slot(float, float, list, list)
+    def run(
+        self,
+        sp: float,
+        noise_intensity: float,
+        switches: list[bool],
+        alfas: list[float],
+    ):
         self.sp = sp
-        self.noises = noises
+        self.noise_intensity = noise_intensity
         self.switches = switches
+        self.alfas = alfas
 
         if self.worker and self.worker.isRunning():
             return

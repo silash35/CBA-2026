@@ -3,15 +3,15 @@ import QtQuick.Controls
 import QtQuick.Layouts
 
 ColumnLayout {
-    id: menu
+    id: sidebar
 
-    property double speed: 0
+    readonly property int baseInterval: 10 * 1000 // 10 segundos (ms)
+    property int interval: 1000
     property double sp_value: 10.3644
     property double noise_intensity: 0.5
     property double alfa1: 0.56
     property double alfa2: 0.3
 
-    objectName: "menu"
     spacing: 32
 
     Text {
@@ -31,10 +31,10 @@ ColumnLayout {
             from: 10.3644
             to: 25.74
             stepSize: 0.5
-            value: menu.sp_value
+            value: sidebar.sp_value
             Layout.fillWidth: true
             onValueChanged: {
-                menu.sp_value = value;
+                sidebar.sp_value = value;
             }
         }
 
@@ -48,7 +48,7 @@ ColumnLayout {
             spacing: 4
 
             Text {
-                text: "h1"
+                text: "h<sub>1</sub>"
             }
 
             Switch {
@@ -62,7 +62,7 @@ ColumnLayout {
 
         RowLayout {
             Text {
-                text: "h2"
+                text: "h<sub>2</sub>"
             }
 
             Switch {
@@ -88,26 +88,26 @@ ColumnLayout {
 
             Layout.fillWidth: true
             model: ["Slow Motion (0.5x)", "Real Time (1x)", "Double Speed (2x)", "10x Speed", "Max Speed"]
-            currentIndex: 4
+            currentIndex: 3
             onCurrentIndexChanged: {
                 switch (currentIndex) {
                 case 0:
-                    menu.speed = 0.5;
+                    sidebar.interval = baseInterval / 0.5;
                     break;
                 case 1:
-                    menu.speed = 1;
+                    sidebar.interval = baseInterval;
                     break;
                 case 2:
-                    menu.speed = 2;
+                    sidebar.interval = baseInterval / 2;
                     break;
                 case 3:
-                    menu.speed = 10;
+                    sidebar.interval = baseInterval / 10;
                     break;
                 case 4:
-                    menu.speed = 0;
+                    sidebar.interval = 1;
                     break;
                 default:
-                    menu.speed = 1;
+                    sidebar.interval = baseInterval;
                 }
             }
         }
@@ -125,10 +125,10 @@ ColumnLayout {
             from: 0
             to: 2
             stepSize: 0.1
-            value: menu.noise_intensity
+            value: sidebar.noise_intensity
             Layout.fillWidth: true
             onValueChanged: {
-                menu.noise_intensity = value;
+                sidebar.noise_intensity = value;
             }
         }
 
@@ -145,10 +145,10 @@ ColumnLayout {
             from: 0
             to: 1
             stepSize: 0.01
-            value: menu.alfa1
+            value: sidebar.alfa1
             Layout.fillWidth: true
             onValueChanged: {
-                menu.alfa1 = value;
+                sidebar.alfa1 = value;
             }
         }
 
@@ -162,22 +162,21 @@ ColumnLayout {
             from: 0
             to: 1
             stepSize: 0.01
-            value: menu.alfa2
+            value: sidebar.alfa2
             Layout.fillWidth: true
             onValueChanged: {
-                menu.alfa2 = value;
+                sidebar.alfa2 = value;
             }
         }
 
     }
 
     Timer {
-        interval: speed + 1
+        interval: sidebar.interval
         running: true
         repeat: true
         onTriggered: {
-            let noises = [noise_intensity, noise_intensity];
-            runner.run(sp_value, noises, [switch_h1.checked, switch_h2.checked]);
+            runner.run(sp_value, noise_intensity, [switch_h1.checked, switch_h2.checked], [sidebar.alfa1, sidebar.alfa2]);
         }
     }
 
