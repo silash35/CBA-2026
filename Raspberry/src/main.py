@@ -18,13 +18,12 @@ async def pid_controller(request: Request):
     print("Received:", text)
 
     # espera: "h1 h2 sp"
-    h1, h2, sp = map(float, text.split())
+    h1, h2, sp = map(float, text.split(","))
 
     error = sp - h2
     q = pid.calculate(error)
 
-    response = f"{h1} {h2} {q}"
-
+    response = {"h1": h1, "h2": h2, "q": q}
     print("Sending:", response)
 
     return response

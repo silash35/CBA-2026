@@ -1,5 +1,5 @@
-import "."
-import QtCharts
+import Charts as Charts
+import Components
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -17,7 +17,7 @@ ApplicationWindow {
         anchors.margins: 32
         spacing: 16
 
-        Menu {
+        Sidebar {
             Layout.alignment: Qt.AlignTop
             Layout.fillHeight: true
             Layout.fillWidth: false
@@ -25,12 +25,12 @@ ApplicationWindow {
         }
 
         ColumnLayout {
-            FlowChart {
+            Charts.Flow {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
             }
 
-            LevelChart {
+            Charts.Level {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
             }

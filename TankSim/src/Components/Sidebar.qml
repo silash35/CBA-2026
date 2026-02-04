@@ -171,4 +171,14 @@ ColumnLayout {
 
     }
 
+    Timer {
+        interval: speed + 1
+        running: true
+        repeat: true
+        onTriggered: {
+            let noises = [noise_intensity, noise_intensity];
+            runner.run(sp_value, noises, [switch_h1.checked, switch_h2.checked]);
+        }
+    }
+
 }

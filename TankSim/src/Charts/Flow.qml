@@ -1,21 +1,8 @@
 import QtCharts
 import QtQuick
+import "utils.js" as GraphUtils
 
 ChartView {
-    id: flowChart
-
-    function push_q(t, q) {
-        series_q.append(t, q);
-        adjustAxes(t);
-    }
-
-    function adjustAxes(t) {
-        if (t + (t / 20) > axisX.max)
-            axisX.max = t + (t / 20);
-
-    }
-
-    objectName: "flowChart"
     antialiasing: true
 
     ValueAxis {
@@ -29,17 +16,26 @@ ChartView {
     ValueAxis {
         id: axisY
 
-        titleText: "Flow rate / (cm²s⁻¹)"
+        titleText: "Flow rate / (cm<sup>2</sup>s<sup>-1</sup>)"
         min: 20
         max: 35
     }
 
     LineSeries {
-        id: series_q
+        id: qSeries
 
         name: "Flow rate (q)"
         axisX: axisX
         axisY: axisY
+    }
+
+    Connections {
+        function onPointAdded(t, q) {
+            qSeries.append(t, q);
+            GraphUtils.adjustAxes(axisX, t);
+        }
+
+        target: flowChartManager
     }
 
 }

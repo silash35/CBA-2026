@@ -1,10 +1,10 @@
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from simulator import simulator
+from lib.simulator import simulator
 
 data_filename = "pirnn-pi.csv"
-figure_filename= "../LaTeX/common/figures/hil-pirnn-pi.png"
+figure_filename = "../LaTeX/common/figures/hil-pirnn-pi.png"
 data = pd.read_csv(data_filename)
 
 sensor_off_time = 0
@@ -25,10 +25,10 @@ fig, ax = plt.subplots(
 
 ax[0].grid(True)
 
-ax[0].plot(t, data["h1_serial"], label="$h_1$ (PIRNN)", color="tab:orange")
+ax[0].plot(t, data["h1_API"], label="$h_1$ (PIRNN)", color="tab:orange")
 ax[0].scatter(t, data["h1_sensor"], label="$h_1$ (Planta)", color="tab:brown", s=1)
 
-ax[0].plot(t, data["h2_serial"], label="$h_2$ (PIRNN)", color="tab:purple")
+ax[0].plot(t, data["h2_API"], label="$h_2$ (PIRNN)", color="tab:purple")
 ax[0].scatter(t, data["h2_sensor"], label="$h_2$ (Planta)", color="tab:blue", s=1)
 
 ax[0].plot(t, data["sp"], label="$h_2$ (SP)", linestyle="--", color="tab:red")

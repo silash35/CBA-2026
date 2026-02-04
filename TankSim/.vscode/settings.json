@@ -1,11 +1,14 @@
 {
   "python.analysis.typeCheckingMode": "off",
-  "material-icon-theme.folders.associations": {
-    "views": "ui",
-  },
-  "material-icon-theme.files.associations": {
+
+  "material-icon-theme.activeIconPack": "none",
+   "material-icon-theme.files.associations": {
     "qmldir" :"settings",
   },
+  "material-icon-theme.folders.associations": {
+    "Charts" : "lottie",
+  },
+
   "cSpell.words": [
     "antialiasing",
     "arrowprops",
@@ -19,7 +22,6 @@
     "gridspec",
     "pinn",
     "pirnn",
-    "pyserial",
     "Setpoint",
     "tanksim",
     "toarray",
