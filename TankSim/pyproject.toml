@@ -2,20 +2,14 @@
 name = "TankSim"
 version = "0.1.0"
 authors = [ {name = "Silas Henrique", email = "silash35@gmail.com"}, ]
-requires-python = "==3.13.2"
-
+requires-python = "==3.13.11"
 dependencies = [
-    "casadi>=3.6.7",
-    "matplotlib>=3.10.0",
-    "numpy>=2.2.2",
-    "pandas>=2.2.3",
-    "pyserial>=3.5",
-    "PySide6>=6.8.2.1",
-]
-
-[tool.uv]
-dev-dependencies = [
-    "ruff>=0.9.5",
+    "casadi>=3.7.2",
+    "matplotlib>=3.10.8",
+    "numpy>=2.4.2",
+    "pandas>=3.0.0",
+    "pyside6>=6.10.2",
+    "requests>=2.32.5",
 ]
 
 [tool.ruff.lint]
@@ -23,3 +17,8 @@ extend-select = ["I"]
 
 [tool.ruff.format]
 docstring-code-format = true
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.0",
+]
