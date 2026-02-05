@@ -1,4 +1,8 @@
-from .config import dt, kd, ki, kp, q_max, q_min, sp_0
+from .config import dt, q_max, q_min, sp_0
+
+kp = 1.5
+ki = 0.0015
+kd = 0
 
 
 class PID:
@@ -10,7 +14,7 @@ class PID:
         self.max_integral = q_max / ki if ki != 0 else 0.0
         self.min_integral = q_min / ki if ki != 0 else 0.0
 
-    def calculate(self, error):
+    def calculate(self, error: float) -> float:
         # Proportional
         p = kp * error
 

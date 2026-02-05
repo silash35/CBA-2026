@@ -24,8 +24,10 @@ def denormalize(y: np.ndarray) -> np.ndarray:
 
 def neural_network(x: np.ndarray) -> np.ndarray:
     """
-    x: shape INPUT_SIZE * STEPS
-    y: shape OUTPUT_SIZE
+    Run the neural network model (ONNX).
+
+    :param x: shape (STEPS, INPUT_SIZE)
+    :return y: shape (OUTPUT_SIZE,)
     """
     x = normalize(x)
     x = x.astype(np.float32)

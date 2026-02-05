@@ -1,0 +1,117 @@
+from typing import Final
+
+import numpy as np
+from scipy.optimize import minimize
+
+from lib.config import q_max, q_min
+from lib.model import neural_network
+
+ny: Final = 1
+"""Number of outputs"""
+
+nx: Final = 2
+"""Number of states"""
+
+nu: Final = 1
+"""Number of inputs"""
+
+Hp: Final = 20
+"""Prediction horizon"""
+
+Hc: Final = 4
+"""Control horizon"""
+
+Q: Final = 1.5
+"""Penalization Weight for setpoint deviation"""
+
+R: Final = 0.05
+"""Penalization weight for control action"""
+
+du_max: Final = 5.0
+"""Maximum change in control action per time step"""
+
+
+def simulate(history: np.ndarray, u_seq: np.ndarray) -> np.ndarray:
+    """
+    Open-loop simulation function for NMPC
+
+    :param history: shape (STEPS, INPUT_SIZE)
+    :return y: shape (OUTPUT_SIZE,)
+    """
+    hist = history.copy()  # Good practive: avoid modifying parameters in-place
+
+    x = np.zeros((Hp + 1, nx))
+    x[0] = hist[-1, :2]  # Initial state
+
+    for k in range(Hp):
+        uk = u_seq[k]
+
+        current = np.array([x[k, 0], x[k, 1], uk])
+        hist[:-1] = hist[1:]
+        hist[-1] = current
+
+        x[k + 1] = neural_network(hist)
+
+    y = x[1:, 1]  # (Hp, ny)
+    return y
+
+
+def build_u_sequence(du, history):
+    """Convert Δu sequence to full control sequence u over Hp."""
+    u0 = history[-1, 2]
+    u = u0 + np.cumsum(np.pad(du, (0, Hp - Hc)))
+    return u
+
+
+def J(du: np.ndarray, history: np.ndarray, sp: float) -> float:
+    """Cost function for NMPC"""
+    u_seq = build_u_sequence(du, history)
+    y = simulate(history, u_seq)
+
+    err = y - sp
+    J = np.sum(Q * err**2) + np.sum(R * du**2)
+    print("du:", du, "cost:", J)
+
+    return float(J)
+
+
+def u_min_constraint(du, history):
+    u = build_u_sequence(du, history)
+    return u - q_min
+
+
+def u_max_constraint(du, history):
+    u = build_u_sequence(du, history)
+    return q_max - u
+
+
+du0 = np.zeros(Hc)  # Initial guess for NMPC
+
+
+def nmpc(history: np.ndarray, sp: float) -> float:
+    global du0
+    # bounds = [(-du_max, du_max)] * Hc
+
+    constraints = [
+        {"type": "ineq", "fun": lambda du: u_min_constraint(du, history)},
+        {"type": "ineq", "fun": lambda du: u_max_constraint(du, history)},
+    ]
+
+    res = minimize(
+        J,
+        du0,
+        args=(history, sp),
+        method="SLSQP",
+        constraints=constraints,
+        options={"eps": 1e-2, "maxiter": 200},
+    )
+
+    du_opt = res.x
+    u0 = history[-1, 2]
+    u_k = u0 + du_opt[0]
+
+    # Update initial guess for next iteration
+    du0[:-1] = du_opt[1:]
+    du0[-1] = du_opt[-1]
+
+    return float(u_k)

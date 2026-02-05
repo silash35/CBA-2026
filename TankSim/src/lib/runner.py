@@ -3,7 +3,7 @@ from PySide6.QtCore import QObject, QThread, Slot
 
 from Charts.Flow import flowChartManager
 from Charts.Level import levelChartManager
-from lib.api import PID
+from lib.api import NMPC
 from lib.database import push
 from lib.simulator import simulator
 from lib.types import Data
@@ -29,7 +29,7 @@ class Worker(QThread):
         simulator.update_alfas(parent.alfas[0], parent.alfas[1])
 
         # Get h1(t), h2(t) and q(t) from Arduino
-        response = PID(
+        response = NMPC(
             {
                 "h1": parent.h_sensor[0] if h1_switch else None,
                 "h2": parent.h_sensor[1] if h2_switch else None,
