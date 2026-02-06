@@ -15,7 +15,7 @@ nx: Final = 2
 nu: Final = 1
 """Number of inputs"""
 
-Hp: Final = 20
+Hp: Final = 30
 """Prediction horizon"""
 
 Hc: Final = 4
@@ -31,7 +31,7 @@ du_max: Final = 5.0
 """Maximum change in control action per time step"""
 
 
-def simulate(history: np.ndarray, u_seq: np.ndarray) -> np.ndarray:
+def simulate(history: np.ndarray, u_seq: np.ndarray, bias: np.ndarray) -> np.ndarray:
     """
     Open-loop simulation function for NMPC
 
@@ -50,7 +50,7 @@ def simulate(history: np.ndarray, u_seq: np.ndarray) -> np.ndarray:
         hist[:-1] = hist[1:]
         hist[-1] = current
 
-        x[k + 1] = neural_network(hist)
+        x[k + 1] = neural_network(hist) + bias
 
     y = x[1:, 1]  # (Hp, ny)
     return y
@@ -63,14 +63,13 @@ def build_u_sequence(du, history):
     return u
 
 
-def J(du: np.ndarray, history: np.ndarray, sp: float) -> float:
+def J(du: np.ndarray, history: np.ndarray, sp: float, bias: np.ndarray) -> float:
     """Cost function for NMPC"""
     u_seq = build_u_sequence(du, history)
-    y = simulate(history, u_seq)
+    y = simulate(history, u_seq, bias)
 
     err = y - sp
     J = np.sum(Q * err**2) + np.sum(R * du**2)
-    print("du:", du, "cost:", J)
 
     return float(J)
 
@@ -88,10 +87,20 @@ def u_max_constraint(du, history):
 du0 = np.zeros(Hc)  # Initial guess for NMPC
 
 
-def nmpc(history: np.ndarray, sp: float) -> float:
-    global du0
-    # bounds = [(-du_max, du_max)] * Hc
+def nmpc(history: np.ndarray, sp: float, bias: np.ndarray) -> float:
+    """
+    Solves the finite-horizon optimal control problem using the neural
+    network predictive model and returns the first control action to be
+    applied.
 
+    :param history: shape (STEPS, INPUT_SIZE) history used by the predictor
+    :param sp: setpoint for the controlled output (h2)
+    :param bias: output mismatch compensation term (offset-free correction)
+    :return u_k: optimal control action at current time step
+    """
+    global du0
+
+    # bounds = [(-du_max, du_max)] * Hc
     constraints = [
         {"type": "ineq", "fun": lambda du: u_min_constraint(du, history)},
         {"type": "ineq", "fun": lambda du: u_max_constraint(du, history)},
@@ -100,7 +109,7 @@ def nmpc(history: np.ndarray, sp: float) -> float:
     res = minimize(
         J,
         du0,
-        args=(history, sp),
+        args=(history, sp, bias),
         method="SLSQP",
         constraints=constraints,
         options={"eps": 1e-2, "maxiter": 200},
