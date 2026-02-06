@@ -1,16 +1,20 @@
 \documentclass[a4paper]{ifacconf}
 
-\usepackage{graphicx,amsmath,url} 
-\usepackage[round]{natbib}        
+\usepackage{graphicx,amsmath,url}
+\usepackage[round]{natbib}
 \usepackage[brazil,english]{babel}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage{ae}
 \usepackage{esdiff}
 
 \usepackage{tikz}
 \usetikzlibrary{tikzmark,arrows,shapes,positioning,chains}
-
 \graphicspath{{../common/figures/}}
+
+% Fix for underfull warnings
+\usepackage{etoolbox}
+\apptocmd{\sloppy}{\hbadness 10000\relax}{}{}
 \raggedbottom
 
 \newtheorem{teorema}[thm]{{\em Teorema}}{ }
@@ -24,14 +28,13 @@
 
 \begin{frontmatter}
   \title{Embarque de Rede Neural Recorrente Fenomenologicamente Informada para Controle de Nível em Tanques Esféricos}
-  \author[poli-ufba]{Silas Henrique Alves Araújo}
-  \author[poli-ufba]{Wildson Oliveira dos Santos}
-  \author[poli-ufba]{Leonardo Silva de Souza}
-  \author[poli-ufba]{Raony Maia Fontes}
-  \author[poli-ufba]{Márcio André Fernandes Martins}
 
-  \address[poli-ufba]{Escola Politécnica, Universidade Federal da Bahia, BA, (e-mail: silasaraujo@ufba.br, wildson.oliveira@ufba.br, lssouza@ufba.br, raony@ufba.br, marciomartins@ufba.br)}
+  \author[poli-ufba]{Silas H. A. Araújo}
+  \author[poli-ufba]{Leonardo S. de Souza}
+  \author[poli-ufba]{Raony M. Fontes}
+  \author[poli-ufba]{Márcio A. F. Martins}
 
+  \address[poli-ufba]{Escola Politécnica, Universidade Federal da Bahia, BA, (e-mails: silasaraujo@ufba.br; lssouza@ufba.br; raony@ufba.br; marciomartins@ufba.br)}
 
   \selectlanguage{english}
   \renewcommand{\abstractname}{{\bf Abstract:~}}
@@ -39,9 +42,10 @@
     The use of Physics-Informed Recurrent Neural Networks (PIRNNs) offers a promising framework for modeling dynamic systems. They combine traditional machine learning with the system's phenomenological model by incorporating differential equations directly into the training process.
     This work presents the deployment of a PIRNN on a low-cost microcontroller to operate as a virtual analyzer, tested in a hardware-in-the-loop environment for PI level control of a cascaded spherical tanks system.
     The performance and robustness tests demonstrate reductions of over three times in computation time and the ability to provide information in the absence of measurements. These results suggest that PIRNNs can be an efficient solution for systems requiring real-time control and process analysis applications.
+
     \vskip 1mm
     \selectlanguage{brazil}
-    {\noindent \bf Resumo}:  O uso de Redes Neurais Recorrentes Fenomenologicamente Informadas (PIRNNs) tem se mostrado promissor na modelagem de sistemas dinâmicos. Elas combinam o aprendizado de máquina tradicional com o modelo fenomenológico do sistema incorporando equações diferenciais diretamente no processo de treinamento.
+    {\noindent \bf Resumo}: O uso de Redes Neurais Recorrentes Fenomenologicamente Informadas (PIRNNs) tem se mostrado promissor na modelagem de sistemas dinâmicos. Elas combinam o aprendizado de máquina tradicional com o modelo fenomenológico do sistema incorporando equações diferenciais diretamente no processo de treinamento.
     Este trabalho apresenta o embarque de uma PIRNN em um microcontrolador de baixo custo para operar como analisador virtual, testado em ambiente \textit{hardware-in-the-loop} para o controle PI do nível de um sistema de tanques esféricos em cascata.
     Os testes de desempenho e robustez demonstram reduções superiores a três vezes no tempo de cômputo e a capacidade de fornecer informações na ausência de medições. Esses resultados sugerem que a PIRNN pode ser uma solução eficiente para sistemas que exigem controle em tempo real e aplicações de análise de processos.
   \end{abstract}
@@ -51,9 +55,9 @@
   \begin{keyword}
     Physics-Informed Recurrent Neural Networks; Simulation of Nonlinear Systems; Low-Cost Microcontrollers; Virtual Analyzer; Hardware-in-the-loop.
 
-    \vskip 1mm%
+    \vskip 1mm
     \selectlanguage{brazil}
-    {\noindent\it Palavras-chave:} Redes Neurais Recorrentes Fenomenologicamente Informadas; Simulação de Sistemas Não Lineares; Microcontroladores de Baixo Custo; Analisador Virtual; Hardware-in-the-loop.
+    {\noindent\it Palavras-chaves:} Redes Neurais Recorrentes Fenomenologicamente Informadas; Simulação de Sistemas Não Lineares; Microcontroladores de Baixo Custo; Analisador Virtual; Hardware-in-the-loop.
   \end{keyword}
 
   \selectlanguage{brazil}
@@ -69,7 +73,7 @@
 \input{content/conclusion}
 
 \section*{Agradecimentos}
-Os autores gostariam de agradecer o suporte financeiro da ANP no âmbito do PRH 35.1.
+Os autores gostariam de agradecer ao apoio financeiro do Programa de Recursos Humanos da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), no âmbito do Programa de Recursos Humanos para Descarbonização e Transformação Digital para a Indústria de Petróleo e Gás (PRH 41/UFBA).
 
 \bibliography{../common/bibliography.bib}
 
