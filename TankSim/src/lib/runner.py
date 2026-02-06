@@ -28,7 +28,7 @@ class Worker(QThread):
         # Update alfas
         simulator.update_alfas(parent.alfas[0], parent.alfas[1])
 
-        # Get h1(t), h2(t) and q(t) from Arduino
+        # Get h1(k+1), h2(k+1) and q(k+1) from API
         response = NMPC(
             {
                 "h1": parent.h_sensor[0] if h1_switch else None,
@@ -42,7 +42,7 @@ class Worker(QThread):
         h2_API = response["h2"]
         q = response["q"]
 
-        # Get h1(t) and h2(t) from simulator
+        # Get h1(k+1) and h2(k+1) from simulator
         h_sim = simulator.get_next_point(q, parent.h_sim[0], parent.h_sim[1])
         h_sensor = add_noise(h_sim, parent.noise_intensity)
 

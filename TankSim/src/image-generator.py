@@ -4,7 +4,7 @@ import pandas as pd
 from lib.simulator import simulator
 
 data_filename = "pirnn-pi.csv"
-figure_filename = "../LaTeX/common/figures/hil-pirnn-pi.png"
+figure_filename = "../LaTeX/common/figures/hil-pirnn-nmpc.png"
 data = pd.read_csv(data_filename)
 
 sensor_off_time = 0
