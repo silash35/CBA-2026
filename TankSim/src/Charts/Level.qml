@@ -8,9 +8,9 @@ ChartView {
     ValueAxis {
         id: axisX
 
-        titleText: "Time / s"
+        titleText: "Time / h"
         min: 0
-        max: 10
+        max: 3
     }
 
     ValueAxis {

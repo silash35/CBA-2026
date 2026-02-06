@@ -62,10 +62,12 @@ class Worker(QThread):
             "h2_API": h2_API,
         }
         push(data)
-        levelChartManager.pushApi(parent.t, h1_API, h2_API)
-        levelChartManager.pushSensor(parent.t, h_sensor[0], h_sensor[1])
-        levelChartManager.pushSp(parent.t, parent.sp)
-        flowChartManager.pushPoint(parent.t, q)
+
+        t_hours = parent.t / (60 * 60)  # Convert t from seconds to hours for charting
+        levelChartManager.pushApi(t_hours, h1_API, h2_API)
+        levelChartManager.pushSensor(t_hours, h_sensor[0], h_sensor[1])
+        levelChartManager.pushSp(t_hours, parent.sp)
+        flowChartManager.pushPoint(t_hours, q)
         parent.h_sim = h_sim
         parent.h_sensor = h_sensor
         parent.t += simulator.dt
