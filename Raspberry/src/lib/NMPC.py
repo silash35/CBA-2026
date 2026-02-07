@@ -40,19 +40,16 @@ def simulate(history: np.ndarray, u_seq: np.ndarray, bias: np.ndarray) -> np.nda
     """
     hist = history.copy()  # Good practive: avoid modifying parameters in-place
 
-    x = np.zeros((Hp + 1, nx))
-    x[0] = hist[-1, :2]  # Initial state
+    y = np.empty(Hp)
 
-    for k in range(Hp):
-        uk = u_seq[k]
+    for k, uk in enumerate(u_seq):
+        xk = neural_network(hist) + bias
 
-        current = np.array([x[k, 0], x[k, 1], uk])
+        y[k] = xk[1]
+
         hist[:-1] = hist[1:]
-        hist[-1] = current
+        hist[-1] = np.array([xk[0], xk[1], uk])
 
-        x[k + 1] = neural_network(hist) + bias
-
-    y = x[1:, 1]  # (Hp, ny)
     return y
 
 
