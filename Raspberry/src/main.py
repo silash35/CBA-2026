@@ -1,3 +1,5 @@
+import logging
+
 import numpy as np
 from fastapi import FastAPI, Request
 
@@ -6,6 +8,9 @@ from lib.model import neural_network
 from lib.NMPC import nmpc
 from lib.PID import pid
 from lib.types import ControllerRequest, ControllerResponse
+
+# Disable uvicorn access logs
+logging.getLogger("uvicorn.access").setLevel(logging.WARNING)
 
 app = FastAPI()
 
@@ -72,8 +77,6 @@ async def nmpc_controller(request: Request):
     if "h2" in data and data["h2"] is not None:
         raw = h2 - nn_output[1]
         bias[1] = (1 - alpha) * bias[1] + alpha * raw
-
-    print("Updated bias:", bias)
 
     # NMPC control
     nmpc_input[:-1] = nmpc_input[1:]
