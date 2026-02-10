@@ -2,32 +2,28 @@
 
 \subsection{Descrição do Sistema}
 
-O sistema analisado neste trabalho é composto por dois tanques esféricos interligados sujeitos à pressão atmosférica. A configuração do sistema é ilustrada na Figura \ref{fig:tank-system}, onde $h_1$ e $h_2$ representam os níveis dos tanques em centímetros, $q_{\mathrm{in}}$ a vazão volumétrica de entrada no primeiro tanque (em cm$^2$ $\cdot$ s$^{-1}$) e $SP$ o \textit{setpoint} para o nível do tanque 2. Os símbolos LT e LIC referem-se a instrumentação do sistema, sendo respectivamente, o transmissor de nível e o controlador de nível.
+Como estudo de caso, adota-se o modelo de dois tanques esféricos interligados previamente desenvolvido e validado experimentalmente em \cite{araujo_2025a}.
+O sistema é ilustrado na Figura \ref{fig:tank-system}, onde a $q$ representa a vazão volumétrica de entrada do primeiro tanque, enquanto $h_1$ e $h_2$ representam os níveis de líquido em cada tanque.
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=0.45\textwidth]{process-diagram/full.png}
+  \includegraphics[height=4cm]{process-diagram/simple.png}
   \caption{Representação esquemática do sistema de dois tanques esféricos.}
   \label{fig:tank-system}
 \end{figure}
 
-A modelagem matemática dos tanques baseia-se no princípio de conservação de massa, do qual se obtêm \eqref{eq:tank_system_a} e \eqref{eq:tank_system_b}, que descrevem a variação temporal do nível de líquido em cada tanque.
+A dinâmica do processo é modelada a partir do princípio de conservação de massa, resultando no conjunto de equações diferenciais \eqref{eq:tank_system_a} e \eqref{eq:tank_system_b}.
 
-\input{../common/content/tank-equations.tex}%
+\input{../common/content/tank-equations.tex}
 
-O valor e a definição de cada constante utilizada na modelagem estão descritos na Tabela \ref{tab:tanks_params}.
+Os parâmetros do processo e constantes físicas utilizados no modelo são apresentados na Tabela \ref{tab:tanks_params}.
+Os parâmetros foram obtidos por identificação experimental a partir de dados da planta física são aqui mantidos para assegurar consistência com o estudo de referência.
 
 \input{../common/content/tank-params.tex}
 
 \subsection{Estrutura da Rede Neural Artificial}
 
-As Redes Neurais Recorrentes (\textit{Recurrent Neural Networks} — RNNs) são modelos computacionais projetados para processar dados sequenciais, sendo amplamente utilizadas em aplicações que envolvem séries temporais, reconhecimento de padrões e modelagem dinâmica de sistemas. Diferentemente das ANNs tradicionais, que tratam cada entrada de forma independente, as RNNs possuem conexões recorrentes que permitem reter informações de estados anteriores, possibilitando a captura de dependências temporais nos dados \citep{mienye_2024}.
-
-No entanto, as RNNs compartilham algumas das limitações das redes neurais tradicionais. Seu desempenho depende fortemente da disponibilidade de um grande volume de dados representativos, o que nem sempre é viável. Outro ponto crítico é que esses modelos podem gerar previsões inconsistentes com o conhecimento científico disponível, pois não consideram explicitamente as leis físicas que regem o sistema \citep{karniadakis_2021}.
-
-Para superar essas limitações surgiram as PIRNNs. Uma variação das PINNs que combina a capacidade das PINNs de incorporar conhecimento físico com a habilidade das RNNs de processar dados sequenciais e capturar dependências temporais eficientemente \citep{zheng_2023}. Elas funcionam de maneira semelhante às RNNs tradicionais, mas com a diferença de que, além do custo associado aos dados, a função de treinamento também considera o erro relativo ao problema físico. Dessa forma, a rede neural é penalizada sempre que suas previsões divergem das relações físicas conhecidas.
-
-A PIRNN utilizada neste trabalho atua como um modelo dos dois tanques apresentados na Figura \ref{fig:tank-system}. A rede recebe como entrada os dois valores anteriores de três variáveis: os estados do sistema ($h_1$, $h_2$) e a vazão de entrada $q_{\mathrm{in}}$. Sua arquitetura, ilustrada na Figura \ref{fig:pirnn-diagram}, é composta por uma camada recorrente do tipo \textit{Elman} \citep{elman_1990} seguida por duas camadas totalmente conectadas, todas utilizando a função de ativação tangente hiperbólica ($\sigma$) e com 32 neurônios cada. Por fim, uma camada linear projeta o resultado para duas saídas, correspondentes aos próximos valores dos níveis dos tanques.
+A PIRNN utilizada neste trabalho atua como um modelo dos dois tanques apresentados na Figura \ref{fig:tank-system}. A rede recebe como entrada os dois valores anteriores de três variáveis: os estados do sistema ($h_1$, $h_2$) e a vazão de entrada $q$. Sua arquitetura, ilustrada na Figura \ref{fig:pirnn-diagram}, é composta por uma camada recorrente do tipo \textit{Elman} \citep{elman_1990} seguida por duas camadas totalmente conectadas, todas utilizando a função de ativação tangente hiperbólica ($\sigma$) e com 32 neurônios cada. Por fim, uma camada linear projeta o resultado para duas saídas, correspondentes aos próximos valores dos níveis dos tanques.
 
 \begin{figure}[ht]
   \centering

@@ -36,6 +36,8 @@ def simulate(history: np.ndarray, u_seq: np.ndarray, bias: np.ndarray) -> np.nda
     Open-loop simulation function for NMPC
 
     :param history: shape (STEPS, INPUT_SIZE)
+    :param u_seq: shape (Hp,) control sequence over prediction horizon
+    :param bias: shape (OUTPUT_SIZE,) output mismatch compensation term
     :return y: shape (OUTPUT_SIZE,)
     """
     hist = history.copy()  # Good practive: avoid modifying parameters in-place
