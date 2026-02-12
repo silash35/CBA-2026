@@ -15,13 +15,13 @@ ApplicationWindow {
     RowLayout {
         anchors.fill: parent
         anchors.margins: 32
-        spacing: 16
+        spacing: 8
 
         Sidebar {
             Layout.alignment: Qt.AlignTop
             Layout.fillHeight: true
             Layout.fillWidth: false
-            Layout.preferredWidth: 196
+            Layout.preferredWidth: 224
         }
 
         ColumnLayout {
