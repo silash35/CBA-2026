@@ -1,12 +1,11 @@
 [project]
-name = "control-spherical-tanks"
-version = "0.1.0"
-requires-python = "==3.13.11"
+name = "control-tanks"
+version = "1.0.0"
+requires-python = "==3.14.3"
 dependencies = [
-    "fastapi[standard]>=0.128.0",
-    "ipykernel>=7.1.0",
+    "fastapi[standard]>=0.129.0",
     "numpy>=2.4.2",
-    "onnxruntime>=1.23.2",
+    "onnxruntime>=1.24.1",
     "scipy>=1.17.0",
 ]
 
@@ -18,5 +17,5 @@ docstring-code-format = true
 
 [dependency-groups]
 dev = [
-    "ruff>=0.15.0",
+    "ruff>=0.15.1",
 ]
