@@ -10,7 +10,7 @@ ChartView {
 
         titleText: "Time / h"
         min: 0
-        max: 3
+        max: 1
     }
 
     ValueAxis {

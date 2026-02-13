@@ -17,14 +17,20 @@ ApplicationWindow {
         anchors.margins: 32
         spacing: 8
 
-        Sidebar {
-            Layout.alignment: Qt.AlignTop
+        ScrollView {
             Layout.fillHeight: true
-            Layout.fillWidth: false
-            Layout.preferredWidth: 224
+            width: 224
+
+            Sidebar {
+                Layout.alignment: Qt.AlignTop
+                Layout.fillWidth: true
+            }
+
         }
 
         ColumnLayout {
+            spacing: 0
+
             Charts.Flow {
                 Layout.fillWidth: true
                 Layout.fillHeight: true

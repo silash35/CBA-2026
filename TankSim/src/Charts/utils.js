@@ -1,7 +1,7 @@
 function adjustAxes(axis, t) {
-  if (t + 0.1 > axis.max)
-    axis.max = t + 0.1;
+  if (t + 0.04 > axis.max)
+    axis.max = t + 0.04;
 
   if (t > 3)
-    axis.min = t - 3;
+    axis.min = t - 1;
 }
