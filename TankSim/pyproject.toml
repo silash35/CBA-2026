@@ -1,8 +1,8 @@
 [project]
 name = "TankSim"
-version = "0.1.0"
+version = "1.0.0"
 authors = [ {name = "Silas Henrique", email = "silash35@gmail.com"}, ]
-requires-python = "==3.13.11"
+requires-python = "==3.14.3"
 dependencies = [
     "casadi>=3.7.2",
     "matplotlib>=3.10.8",
@@ -20,5 +20,5 @@ docstring-code-format = true
 
 [dependency-groups]
 dev = [
-    "ruff>=0.15.0",
+    "ruff>=0.15.1",
 ]
