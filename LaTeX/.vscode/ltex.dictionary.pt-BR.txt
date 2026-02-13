@@ -1,7 +1,6 @@
 PIRNN
 ONNX
 CasADi
-Wildson
 RNNs
 PIRNNs
 ANNs
@@ -10,3 +9,15 @@ TankSim
 Runtime
 ufba
 PINN
+Model
+Predictive
+NMPC
+Kutta
+MPC
+black
+Physics
+Nonlinear
+CSTR
+setpoint
+the
+HiL
