@@ -41,25 +41,33 @@
   \selectlanguage{english}
   \renewcommand{\abstractname}{{\bf Abstract:~}}
   \begin{abstract}
-    The use of Physics-Informed Recurrent Neural Networks (PIRNNs) offers a promising framework for modeling dynamic systems. They combine traditional machine learning with the system's phenomenological model by incorporating differential equations directly into the training process.
-    This work presents the deployment of a PIRNN on a low-cost microcontroller to operate as a virtual analyzer, tested in a hardware-in-the-loop environment for PI level control of a cascaded spherical tanks system.
-    The performance and robustness tests demonstrate reductions of over three times in computation time and the ability to provide information in the absence of measurements. These results suggest that PIRNNs can be an efficient solution for systems requiring real-time control and process analysis applications.
+    Nonlinear Model Predictive Control (NMPC) is effective for systems with strong nonlinearities, but its high computational cost hinders embedded implementation.
+    Neural networks can make NMPC faster when used as an internal model.
+    This work investigates the use of Physics-Informed Recurrent Neural Networks (PIRNN) as an internal model of an NMPC for controlling two spherical tanks in cascade, implemented on Raspberry Pi.
+    The PIRNN acts simultaneously as a predictive model and virtual analyzer, maintaining control even without available measurements.
+    Validation in a hardware-in-the-loop architecture demonstrated ample computational margin, with execution times below 600 milliseconds.
+    The NMPC presented adequate setpoint tracking under noise and sensor failure, while tests with mismatch showed effective compensation of modeling uncertainties via the integral term.
+    The proposed approach constitutes a viable and robust solution for advanced predictive control on low-cost embedded platforms.
 
     \vskip 1mm
     \selectlanguage{brazil}
-    {\noindent \bf Resumo}: O uso de Redes Neurais Recorrentes Fenomenologicamente Informadas (PIRNNs) tem se mostrado promissor na modelagem de sistemas dinâmicos. Elas combinam o aprendizado de máquina tradicional com o modelo fenomenológico do sistema incorporando equações diferenciais diretamente no processo de treinamento.
-    Este trabalho apresenta o embarque de uma PIRNN em um microcontrolador de baixo custo para operar como analisador virtual, testado em ambiente \textit{hardware-in-the-loop} para o controle PI do nível de um sistema de tanques esféricos em cascata.
-    Os testes de desempenho e robustez demonstram reduções superiores a três vezes no tempo de cômputo e a capacidade de fornecer informações na ausência de medições. Esses resultados sugerem que a PIRNN pode ser uma solução eficiente para sistemas que exigem controle em tempo real e aplicações de análise de processos.
+    {\noindent \bf Resumo}: O Controle Preditivo Baseado em Modelo Não Linear (NMPC) é eficaz para sistemas com fortes não linearidades, porém seu elevado custo computacional dificulta a implementação embarcada.
+    Redes neurais podem tornar o NMPC mais rápido ao serem usadas como modelo interno.
+    Este trabalho investiga o uso de Redes Neurais Recorrentes Fenomenologicamente Informadas (PIRNN) como modelo interno de um NMPC para controle de dois tanques esféricos em cascata, implementado em Raspberry Pi.
+    A PIRNN atua simultaneamente como modelo preditivo e analisador virtual, mantendo o controle mesmo sem medições disponíveis.
+    A validação em arquitetura \textit{hardware-in-the-loop} demonstrou ampla margem computacional, com tempos de execução inferiores a 600 milissegundos.
+    O NMPC apresentou rastreamento adequado do \textit{setpoint} sob ruído e falha de sensores, enquanto ensaios com \textit{mismatch} evidenciaram compensação eficaz de incertezas de modelagem via termo integrador.
+    A abordagem proposta constitui solução viável e robusta para controle preditivo avançado em plataformas embarcadas de baixo custo.
   \end{abstract}
 
   \selectlanguage{english}
 
   \begin{keyword}
-    Physics-Informed Recurrent Neural Networks; Simulation of Nonlinear Systems; Low-Cost Microcontrollers; Virtual Analyzer; Hardware-in-the-loop.
+    Nonlinear Model Predictive Control; Physics-Informed Recurrent Neural Networks; Embedded Systems; Virtual Analyzer; Hardware-in-the-loop.
 
     \vskip 1mm
     \selectlanguage{brazil}
-    {\noindent\it Palavras-chaves:} Redes Neurais Recorrentes Fenomenologicamente Informadas; Simulação de Sistemas Não Lineares; Microcontroladores de Baixo Custo; Analisador Virtual; Hardware-in-the-loop.
+    {\noindent\it Palavras-chave:} Controle Preditivo Baseado em Modelo Não Linear; Redes Neurais Recorrentes Fenomenologicamente Informadas; Sistemas Embarcados; Analisador Virtual; Hardware-in-the-loop.
   \end{keyword}
 
   \selectlanguage{brazil}

@@ -1,0 +1,3 @@
+{"rule":"WHITESPACE_RULE","sentence":"^\\Q10000\\E$"}
+{"rule":"AVAILABLE","sentence":"^\\QThe PIRNN acts simultaneously as a predictive model and virtual analyzer, maintaining control even without available measurements.\\E$"}
+{"rule":"UNIT_SPACE","sentence":"^\\Q1mm\\E$"}
