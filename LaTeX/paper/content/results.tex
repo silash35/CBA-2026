@@ -1,34 +1,28 @@
 \section{Resultados e Discussão}
 
-A PIRNN apresentou previsões altamente consistentes com a simulação de referência realizada pelo \textit{CasADi} com o método RK4. A Figura \ref{fig:pirnn-results} ilustra os resultados da validação, evidenciando que a PIRNN conseguiu reproduzir com elevada fidelidade a dinâmica do sistema mesmo ao aplicar intensas perturbações na vazão de entrada durante aproximadamente 33 horas de operação.
+A Figura~\ref{fig:nmpc-benchmark} mostra que todos os tempos de execução permaneceram abaixo de 600 milissegundos, significativamente inferior ao período de amostragem de 10 segundos. As medições incluem tanto o tempo de processamento do controlador quanto o atraso associado à comunicação de dados entre o Raspberry Pi e o TankSim.
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=0.45\textwidth]{pirnn-test.png}
-  \caption{Comparação entre as previsões da PIRNN e o modelo de referência simulado no \textit{CasADi}.}
-  \label{fig:pirnn-results}
+  \includegraphics[width=0.45\textwidth]{hil-pirnn-nmpc-duration.png}
+  \caption{Histograma dos tempos de execução das requisições no Raspberry Pi.}
+  \label{fig:nmpc-benchmark}
 \end{figure}
 
-A implementação da PIRNN no Arduino demonstrou um uso eficiente dos recursos computacionais: verificou-se que o programa completo, que inclui a PIRNN, o controlador PI e o código responsável pela comunicação serial com o computador, utilizou 69,1\% da memória flash e apenas 15,9\% da memória RAM do Arduino. Esses números indicam que existem recursos disponíveis para implementação de modelos mais complexos ou execução de tarefas adicionais, caso necessário.
-
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=0.45\textwidth]{pirnn-boxplot.png}
-  \caption{Boxplot dos tempos de execução dos métodos avaliados.}
-  \label{fig:pirnn-benchmark-lite}
-\end{figure}
+Além do desempenho, avaliou-se a robustez do sistema de controle frente a perturbações nas medições e à ausência de sinais dos sensores. Como mostrado na Figura~\ref{fig:hil-pirnn}, o controlador manteve operação estável mesmo na presença de ruído. Quando as medições foram interrompidas, o NMPC continuou operando adequadamente ao utilizar as predições da PIRNN em modo de retroalimentação.
 
 \begin{figure*}[ht]
   \centering
-  \includegraphics[width=0.8\textwidth]{hil-pirnn-pi.png}
-  \caption{Comparação entre as leituras dos sensores, obtidas a partir dos níveis simulados com adição de ruído, e os níveis previstos pela PIRNN embarcada após uma perturbação do tipo degrau na vazão de entrada. A linha preta ponto-traço vertical indica o instante em que os valores dos sensores deixam de ser enviados ao Arduino, fazendo com que a PIRNN passe a se retroalimentar.}
-  \label{fig:sil-pirnn}
+  \includegraphics[width=0.8\textwidth]{hil-pirnn-nmpc.png}
+  \caption{Comparação entre os níveis medidos da planta simulada (com adição de ruído) e as estimativas fornecidas pela PIRNN embarcada após pertubações no setpoint. A linha preta ponto-traço vertical indica o instante de interrupção do envio das medições, a partir do qual a PIRNN passa a operar em modo de retroalimentação.}
+  \label{fig:hil-pirnn}
 \end{figure*}
 
-Nos testes de desempenho, a PIRNN demonstrou uma significativa vantagem em termos de velocidade quando comparada com métodos numéricos tradicionais. A comparação foi feita com a implementação dos métodos RK4, CVODES e IDAS da biblioteca \textit{CasADi}, e dos métodos Runge-Kutta de quinta ordem com estimativa de erro de quarta ordem (RK45), Runge-Kutta de terceira ordem com estimativa de erro de segunda ordem (RK23) e LSODA da biblioteca \textit{SciPy}, todos executados no mesmo computador. Para avaliar o desempenho de cada método, foram realizadas 100 execuções de cada algoritmo sob as mesmas condições de entrada utilizadas na validação. A Figura \ref{fig:pirnn-benchmark-lite} apresenta o boxplot dos tempos de cômputo dos métodos avaliados, evidenciando a superioridade da PIRNN em termos de tempo de processamento.
+Em seguida, para testar a robustez do NMPC frente a incertezas de modelagem, foi introduzido um \textit{mismatch} intencional entre a planta e a PIRNN, alterando-se os parâmetros da planta simulada $alpha_1$ e $alpha_2$ para 0,50 e 0,40, respectivamente. Como mostrado na Figura~\ref{fig:mismatch}, enquanto as medições permaneceram disponíveis, o termo integrador $\mathbf{d}$ compensou adequadamente a diferença entre o modelo interno usado pelo NMPC e a planta, permitindo que a variável controlada ($h_2$) continuasse rastreando o \textit{setpoint}. Entretanto, após a interrupção do envio das medições, o Raspberry Pi deixou de receber as informações necessárias para atualizar o termo integrador. Nessa condição, a PIRNN passou a operar exclusivamente em modo de retroalimentação, e o desvio entre modelo e planta tornou-se progressivamente evidente, resultando no afastamento da variável controlada em relação ao \textit{setpoint} (\textit{offset}). Para evidenciar esse efeito, o ensaio foi realizado sem adição de ruído.
 
-% Local original da imagem pirnn-benchmark-lite
-
-Nos testes de robustez, foram simulados cenários com ruído nas medições e com ausência completa de medições. A Figura \ref{fig:sil-pirnn} apresenta os resultados obtidos nesses testes. Observa-se que no caso de medições ruidosas, a PIRNN capta as variações geradas pelo ruído, mas com um leve amortecimento, sugerindo uma capacidade de filtragem parcial das perturbações. Quando as medições são interrompidas completamente, a PIRNN passa a se retroalimentar. Nesse cenário, ela continua seguindo com precisão o comportamento esperado dos tanques, mesmo sem a entrada de dados dos sensores. Vale destacar que, mesmo nessas condições adversas, o controlador PI implementado no Arduino continua atuando corretamente no sistema, alcançando o \textit{setpoint} com base apenas nas informações fornecidas pela PIRNN.
-
-% Local original da imagem fig:sil-pirnn
+\begin{figure*}[ht]
+  \centering
+  \includegraphics[width=0.8\textwidth]{hil-pirnn-nmpc-mismatch.png}
+  \caption{Resposta do sistema sob \textit{mismatch} entre a planta simulada e a PIRNN. A linha vertical indica o instante de interrupção do envio das medições. O ruído de medição foi configurado como zero para facilitar a visualização do \textit{offset}.}
+  \label{fig:mismatch}
+\end{figure*}
