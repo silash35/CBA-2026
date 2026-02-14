@@ -63,7 +63,7 @@ wheels = [
 ]
 
 [[package]]
-name = "control-spherical-tanks"
+name = "control-tanks"
 version = "1.0.0"
 source = { virtual = "." }
 dependencies = [
