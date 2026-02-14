@@ -30,3 +30,4 @@ class Data(TypedDict):
     q: float
     h1_API: float
     h2_API: float
+    request_duration: float

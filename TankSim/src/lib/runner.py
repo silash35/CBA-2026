@@ -1,3 +1,5 @@
+import time
+
 import numpy as np
 from PySide6.QtCore import QObject, QThread, Slot
 
@@ -29,6 +31,7 @@ class Worker(QThread):
         simulator.update_alfas(parent.alfas[0], parent.alfas[1])
 
         # Get h1(k+1), h2(k+1) and q(k+1) from API
+        start_time = time.perf_counter()
         response = NMPC(
             {
                 "h1": parent.h_sensor[0] if h1_switch else None,
@@ -36,7 +39,8 @@ class Worker(QThread):
                 "sp": parent.sp,
             }
         )
-        print("API response:", response)
+        end_time = time.perf_counter()
+        elapsed = end_time - start_time
 
         h1_API = response["h1"]
         h2_API = response["h2"]
@@ -60,6 +64,7 @@ class Worker(QThread):
             "q": q,
             "h1_API": h1_API,
             "h2_API": h2_API,
+            "request_duration": elapsed,
         }
         push(data)
 

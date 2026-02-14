@@ -25,6 +25,7 @@ def push(data: Data):
             "q",
             "h1_API",
             "h2_API",
+            "request_duration",
         ]
         writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
 
