@@ -2,20 +2,20 @@
 
 % 1. Introdução ao MPC
 
-O Controle Preditivo Baseado em Modelo (\textit{Model Predictive Control} — MPC) é uma classe de algoritmos amplamente empregada na indústria por sua capacidade de lidar com sistemas MIMO e restrições operacionais \citep{sun_2023}.
+O Controle Preditivo Baseado em Modelo (\textit{Model Predictive Control} — MPC) é uma classe de algoritmos amplamente empregados na indústria por sua capacidade de lidar com sistemas MIMO e restrições operacionais \citep{sun_2023}.
 Essa estratégia utiliza um modelo do processo para prever o comportamento futuro das variáveis e, a cada instante, resolve um problema de otimização para determinar a ação de controle ótima \citep{schwenzer_2021}.
 
 % 2. Vantagens do NMPC
 
 Dentre as diversas formulações de MPC, destaca-se o Controle Preditivo Baseado em Modelo Não Linear (\textit{Nonlinear Model Predictive Control} — NMPC), que utiliza modelos não lineares para representar com maior fidelidade a dinâmica do sistema e melhorar a qualidade do rastreamento em cenários com fortes não linearidades.
-Contudo, essa abordagem eleva a complexidade do problema de otimização e o custo computacional, podendo dificultar aplicações em tempo real e implementação em plataformas embarcadas \citep{zhang_2025}.
+Contudo, essa abordagem eleva a complexidade do problema de otimização e o custo computacional, podendo dificultar aplicações em tempo real e a implementação em plataformas embarcadas \citep{zhang_2025}.
 
 % 4. Redes neurais e PIRNN
 
 Nesse contexto, redes neurais artificiais têm se consolidado como modelos substitutos do processo, pois essas estruturas podem aproximar dinâmicas altamente não lineares e, simultaneamente, realizar predições com baixo custo computacional \citep{wu_2025a,lawrynczuk_2025}.
 Entretanto, modelos puramente \textit{black-box} apresentam limitações associadas à baixa interpretabilidade e à dependência de grandes volumes de dados confiáveis, características apontadas por \cite{dobbelaere_2021} como fraquezas relevantes para a adoção de técnicas de aprendizado de máquina na engenharia química.
 
-Como forma de contornar essas limitações, as Redes Neurais Fenomenologicamente Informadas (\textit{Physics-Informed Neural Networks} — PINNs) surgem como uma metodologia de treinamento capaz de proporcionar maior acurácia preditiva, melhor interpretabilidade física e menor dependência de dados experimentais, ao incorporar o conhecimento fenomenológico do processo diretamente na função custo e penalizar previsões que violem as leis físicas conhecidas \citep{karniadakis_2021}.
+Como forma de contornar essas limitações, as Redes Neurais Fenomenologicamente Informadas (\textit{Physics-Informed Neural Networks} — PINNs) surgem como uma metodologia de treinamento capaz de proporcionar maior acurácia preditiva, melhor interpretabilidade física e menor dependência de dados experimentais, ao incorporar o conhecimento fenomenológico do processo diretamente na função de custo e penalizar previsões que violem as leis físicas conhecidas \citep{karniadakis_2021}.
 Como desdobramento, as Redes Neurais Recorrentes Fenomenologicamente Informadas (\textit{Physics-Informed Recurrent Neural Networks} — PIRNNs) estendem essa abordagem ao aprimorar a capacidade de capturar dependências temporais, sendo particularmente adequadas para sistemas dinâmicos, como demonstrado em \cite{zheng_2023} no controle de um reator continuamente agitado (CSTR).
 
 % 5. Trabalho anterior

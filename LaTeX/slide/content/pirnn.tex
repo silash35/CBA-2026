@@ -12,8 +12,8 @@
   \end{figure}
 \end{frame}
 
-\begin{frame}{A função custo utilizada}
-  A função custo combina o erro das equações diferenciais físicas com o erro dos dados simulados.
+\begin{frame}{A função de custo utilizada}
+  A função de custo combina o erro das equações diferenciais físicas com o erro dos dados simulados.
   \\ \vspace{0.2cm}
   Entretanto, agora não podemos usar a derivação automática, pois o tempo ($t$) não é uma entrada. Aqui, foi utilizada a derivada regressiva de 3 pontos (os 2 pontos fornecidos para a rede e o ponto previsto).
 
@@ -22,7 +22,7 @@
   \end{equation}
   onde:
   \begin{itemize}
-    \item $w_1, w_2$: pesos para o cálculo da função custo;
+    \item $w_1, w_2$: pesos para o cálculo da função de custo;
     \item $\mathcal{L}_{\text{EDO}}$: erro das equações diferenciais;
     \item $\mathcal{L}_{\text{data}}$: erro dos dados;
     \item $\mathcal{L}$: erro total.
