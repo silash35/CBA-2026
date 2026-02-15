@@ -91,14 +91,14 @@ class RNN(BaseModel):
             self.out_min = -torch.ones(output_size)
             self.out_max = torch.ones(output_size)
 
-    def forward(self, x: torch.Tensor, disable_norm: bool = False) -> torch.Tensor:
-        if disable_norm is False:
+    def forward(self, x: torch.Tensor, normalize: bool = False) -> torch.Tensor:
+        if normalize:
             x = self.normalize(x, self.in_min, self.in_max)
 
         rnn_output, _ = self.RNN(x)
         output = self.FNN(rnn_output)
 
-        if disable_norm is False:
+        if normalize:
             output = self.denormalize(output, self.out_min, self.out_max)
 
         # For convenience, we select only the output value from the last layer

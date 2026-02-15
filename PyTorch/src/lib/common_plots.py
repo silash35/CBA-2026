@@ -1,6 +1,5 @@
 import matplotlib.pyplot as plt
 import numpy as np
-import plotly.graph_objects as go
 import seaborn as sns
 from matplotlib import colors as mcolors
 
@@ -18,31 +17,30 @@ def _save_or_show(filename: str | None = None):
 
 
 def plot_loss(history, label=None, filename: str | None = None):
-    fig = go.Figure()
+    plt.figure(figsize=(19.2, 7.2))
 
     if isinstance(history[0], list):
         for i in range(len(history[0])):
             lbl = label[i] if label is not None else None
             values = [hist[i] for hist in history]
-            fig.add_trace(go.Scatter(y=values, mode="lines", name=lbl))
+            plt.plot(values, label=lbl)
     else:
-        fig.add_trace(go.Scatter(y=history, mode="lines", name=label))
+        plt.plot(history, label=label)
 
-    fig.update_layout(
-        # title="Erro do modelo a cada época",
-        xaxis_title="Epochs",
-        yaxis_title="Loss",
-        width=1920,
-        height=720,
-        yaxis_range=[0, 10],
-        margin=dict(l=20, r=20, t=20, b=20),
-        font={"size": 36},
-    )
+    plt.xlabel("Epochs", fontsize=36)
+    plt.ylabel("Loss", fontsize=36)
+    plt.ylim(0, 10)
 
-    if filename is not None:
-        fig.write_image(cf.figures_folder + filename + cf.image_format)
+    plt.xticks(fontsize=24)
+    plt.yticks(fontsize=24)
 
-    fig.show()
+    if label is not None:
+        plt.legend(fontsize=24)
+
+    plt.tight_layout()
+
+    _save_or_show(filename)
+    plt.close()
 
 
 def plot_tanks(

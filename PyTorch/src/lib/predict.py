@@ -24,7 +24,7 @@ def predict_torch(h1, h2, q, model, history_size):
         input[0, :, 1] = predicted_h2[i - history_size : i]
         input[0, :, 2] = q[i - history_size : i]
 
-        Y_prev = model(input, True)
+        Y_prev = model(input)
 
         predicted_h1[i] = Y_prev[0][0]
         predicted_h2[i] = Y_prev[0][1]

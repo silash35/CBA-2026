@@ -1,35 +1,28 @@
 [project]
 name = "PIRNN-spherical-tanks"
 version = "0.1.0"
-requires-python = "==3.12.9"
+requires-python = "==3.14.3"
 dependencies = [
-    "casadi>=3.6.6",
-    "deepxde>=1.12.1",
-    "drawarrow>=0.0.3",
+    "casadi>=3.7.2",
+    "drawarrow>=0.1.0",
     "hickle>=5.0.3",
-    "ipykernel>=6.29.5",
-    "kaleido>=0.2.1",
-    "matplotlib>=3.9.2",
-    "nbformat>=5.10.4",
+    "ipykernel>=7.2.0",
+    "matplotlib>=3.10.8",
     "notify-py>=0.3.43",
-    "onnx>=1.17.0",
-    "onnxruntime>=1.20.0",
-    "pandas>=2.2.2",
-    "plotly>=5.24.1",
-    "scipy>=1.14.1",
+    "onnx>=1.20.1",
+    "onnxruntime>=1.24.1",
+    "onnxscript>=0.6.2",
+    "pandas>=3.0.0",
+    "plotly>=6.5.2",
+    "scipy>=1.17.0",
     "seaborn>=0.13.2",
-    "tensorflow>=2.17.0",
-    "torch>=2.4.1",
+    "torch>=2.10.0",
 ]
 
-[tool.uv]
-dev-dependencies = [
-    "ruff>=0.6.4",
+[dependency-groups]
+dev = [
+    "ruff>=0.15.1",
 ]
-constraint-dependencies = ["kaleido!=0.2.1.post1"]
-
-[tool.ruff]
-extend-exclude = ["wildson"]
 
 [tool.ruff.lint]
 extend-select = ["I"]
