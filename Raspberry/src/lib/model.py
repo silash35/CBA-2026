@@ -2,6 +2,7 @@ import numpy as np
 import onnxruntime as ort
 
 session = ort.InferenceSession("../PyTorch/results/pirnn.onnx")
+session.set_providers(["CPUExecutionProvider"])
 
 input_name = session.get_inputs()[0].name
 output_name = session.get_outputs()[0].name

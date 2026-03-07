@@ -24,7 +24,7 @@ Hc: Final = 4
 Q: Final = 1.5
 """Penalization Weight for setpoint deviation"""
 
-R: Final = 10.0
+R: Final = 1.0
 """Penalization weight for control action"""
 
 du_max: Final = 5.0

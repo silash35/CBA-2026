@@ -68,15 +68,9 @@ async def nmpc_controller(request: Request):
     sp = float(data["sp"])
 
     # Bias for offset-free control
-    alpha = 0.01  # Smoothing factor for bias update
-    # Only update bias if we have valid measurements
-    if "h1" in data and data["h1"] is not None:
-        raw = h1 - nn_output[0]
-        bias[0] = (1 - alpha) * bias[0] + alpha * raw
-
-    if "h2" in data and data["h2"] is not None:
-        raw = h2 - nn_output[1]
-        bias[1] = (1 - alpha) * bias[1] + alpha * raw
+    beta = 0.01  # Smoothing factor for bias update
+    raw = np.array([h1, h2]) - np.asarray(nn_output)
+    bias = (1 - beta) * bias + beta * raw
 
     # NMPC control
     nmpc_input[:-1] = nmpc_input[1:]
