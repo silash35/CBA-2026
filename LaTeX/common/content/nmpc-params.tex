@@ -1,0 +1,16 @@
+\begin{table}[ht]
+  \centering
+  \caption{Parâmetros utilizados na configuração do NMPC.}
+  \label{tab:nmpc_params}
+  \begin{tabular}{ccc}
+    \hline
+    Símbolo             & Descrição                        & Valor                            \\ \hline
+    $\mathbf{u}_{\min}$ & Limite inferior de $\mathbf{u}$  & $[\,21.5\,]$ cm$^3\cdot$s$^{-1}$ \\
+    $\mathbf{u}_{\max}$ & Limite superior de $\mathbf{u}$  & $[\,34.0\,]$ cm$^3\cdot$s$^{-1}$ \\
+    $H_p$               & Horizonte de predição            & 30                               \\
+    $H_c$               & Horizonte de controle            & 4                                \\
+    $\mathbf{Q}$        & Peso do erro de rastreamento     & $[\,1.5\,]$                      \\
+    $\mathbf{R}$        & Peso da variação de $\mathbf{u}$ & $[\,1.0\,]$                      \\
+    $\beta$             & Fator de suavização              & 0,01                             \\ \hline
+  \end{tabular}
+\end{table}

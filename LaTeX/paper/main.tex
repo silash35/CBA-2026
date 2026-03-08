@@ -2,7 +2,7 @@
 
 \usepackage{graphicx,amsmath,url}
 \usepackage[round]{natbib}
-\usepackage[brazil,english]{babel}
+\usepackage[brazilian,english]{babel}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{ae}
@@ -26,7 +26,7 @@
 
 \begin{document}
 
-\selectlanguage{brazil}
+\selectlanguage{brazilian}
 
 \begin{frontmatter}
   \title{Embarque de NMPC Baseado em Rede Neural Recorrente Fenomenologicamente Informada Aplicado a Tanques Esféricos}
@@ -42,20 +42,20 @@
   \renewcommand{\abstractname}{{\bf Abstract:~}}
   \begin{abstract}
     Nonlinear Model Predictive Control (NMPC) is effective for systems with strong nonlinearities, but its high computational cost hinders embedded implementation.
-    Neural networks can make NMPC faster when used as an internal model.
+    Artificial neural networks can make NMPC faster when used as an internal model.
     This work investigates the use of Physics-Informed Recurrent Neural Networks (PIRNN) as an internal model of an NMPC for controlling two spherical tanks in cascade, implemented on Raspberry Pi.
     The PIRNN acts simultaneously as a predictive model and virtual analyzer, maintaining control even without available measurements.
-    Validation in a hardware-in-the-loop architecture demonstrated ample computational margin, with execution times below 600 milliseconds.
+    Validation in a hardware-in-the-loop architecture demonstrated ample computational margin, with execution times below 800 ms.
     The NMPC presented adequate setpoint tracking under noise and sensor failure, while tests with mismatch showed effective compensation of modeling uncertainties via the integral term.
     The proposed approach constitutes a viable and robust solution for advanced predictive control on low-cost embedded platforms.
 
     \vskip 1mm
-    \selectlanguage{brazil}
+    \selectlanguage{brazilian}
     {\noindent \bf Resumo}: O Controle Preditivo Baseado em Modelo Não Linear (NMPC) é eficaz para sistemas com fortes não linearidades, porém seu elevado custo computacional dificulta a implementação embarcada.
-    Redes neurais podem tornar o NMPC mais rápido ao serem usadas como modelo interno.
+    Redes neurais artificiais podem tornar o NMPC mais rápido ao serem usadas como modelo interno.
     Este trabalho investiga o uso de Redes Neurais Recorrentes Fenomenologicamente Informadas (PIRNN) como modelo interno de um NMPC para controle de dois tanques esféricos em cascata, implementado em Raspberry Pi.
-    A PIRNN atua simultaneamente como modelo preditivo e analisador virtual, mantendo o controle mesmo sem medições disponíveis.
-    A validação em arquitetura \textit{hardware-in-the-loop} demonstrou ampla margem computacional, com tempos de execução inferiores a 600 milissegundos.
+    A PIRNN atua simultaneamente como modelo preditivo e analisador virtual, mantendo o controle mesmo na ausência de medições.
+    A validação em arquitetura \textit{hardware-in-the-loop} demonstrou ampla margem computacional, com tempos de execução inferiores a 800 ms.
     O NMPC apresentou rastreamento adequado do \textit{setpoint} sob ruído e falha de sensores, enquanto ensaios com \textit{mismatch} evidenciaram compensação eficaz de incertezas de modelagem via termo integrador.
     A abordagem proposta constitui solução viável e robusta para controle preditivo avançado em plataformas embarcadas de baixo custo.
   \end{abstract}
@@ -66,11 +66,11 @@
     Nonlinear Model Predictive Control; Physics-Informed Recurrent Neural Networks; Embedded Systems; Virtual Analyzer; Hardware-in-the-loop.
 
     \vskip 1mm
-    \selectlanguage{brazil}
+    \selectlanguage{brazilian}
     {\noindent\it Palavras-chave:} Controle Preditivo Baseado em Modelo Não Linear; Redes Neurais Recorrentes Fenomenologicamente Informadas; Sistemas Embarcados; Analisador Virtual; Hardware-in-the-loop.
   \end{keyword}
 
-  \selectlanguage{brazil}
+  \selectlanguage{brazilian}
 \end{frontmatter}
 
 %===============================================================================

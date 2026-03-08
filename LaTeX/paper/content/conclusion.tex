@@ -7,7 +7,7 @@ Os resultados obtidos indicam que o Raspberry Pi operou com ampla margem computa
 Essa margem sugere que a estratégia pode ser implementada em plataformas de menor custo, motivando estudos futuros voltados à avaliação em dispositivos com recursos computacionais ainda mais limitados.
 % Destaca-se que o principal fator de demanda computacional é a resolução repetitiva do problema de otimização do NMPC, uma vez que a própria PIRNN já foi previamente embarcada em um Arduino UNO, conforme demonstrado em \cite{araujo_2025}.
 
-Os resultados demonstraram que o NMPC manteve o controle da planta mesmo na presença de ruído nas medições.
+Os testes de robustez demonstraram que o NMPC manteve o controle da planta mesmo na presença de ruído nas medições.
 A boa qualidade de rastreamento observada indica que a fidelidade da PIRNN como modelo interno foi suficiente para sustentar o desempenho do controlador.
 Além disso, ao atuar como analisador virtual, a rede contribuiu para a atenuação dos efeitos do ruído e para a continuidade da operação em cenários de falha dos sensores, reforçando a robustez da abordagem proposta.
 
@@ -17,4 +17,4 @@ Esse resultado é relevante, pois, embora a PIRNN tenha aprendido com precisão 
 Entretanto, na condição extrema em que coexistiram simultaneamente um modelo defasado e a ausência de medições, impedindo a atualização do termo corretivo, um desvio permanente ocorreu.
 Isso mostra que, em cenários prolongados de degradação do modelo, a reidentificação da planta e o retreinamento da rede são recomendados para preservar o desempenho do controle.
 
-Por fim, conclui-se que a abordagem apresentada constitui uma solução viável e robusta para a implementação de controle preditivo avançado em plataformas embarcadas, abrindo caminho para aplicação em sistemas reais.
+Por fim, conclui-se que a abordagem apresentada constitui uma solução viável e robusta para a implementação de controle preditivo avançado em plataformas embarcadas, indicando potencial para aplicação futura em sistemas físicos reais.

@@ -15,7 +15,7 @@ O sistema é ilustrado na Figura~\ref{fig:tank-system}, onde a $q$ representa a 
 A dinâmica do processo é modelada a partir do princípio de conservação de massa, resultando no conjunto de equações diferenciais \eqref{eq:tank_system_a} e \eqref{eq:tank_system_b}:
 \input{../common/content/tank-equations.tex}
 
-Os parâmetros do processo e constantes físicas utilizados no modelo são apresentados na Tabela \ref{tab:tanks_params}.
+Os parâmetros do processo e constantes físicas utilizados no modelo são apresentados na Tabela~\ref{tab:tanks_params}.
 Os parâmetros obtidos por identificação experimental a partir de dados da planta física são aqui mantidos para assegurar consistência com o estudo de referência.
 
 \input{../common/content/tank-params.tex}
@@ -39,12 +39,12 @@ Por fim, uma camada linear projeta o resultado para duas saídas, correspondente
 
 \begin{figure}[ht]
   \centering
-  \resizebox{!}{4.4cm}{\input{../common/figures/pirnn-diagram.tex}}
+  \resizebox{0.45\textwidth}{!}{\input{../common/figures/pirnn-diagram.tex}}
   \caption{Diagrama da PIRNN utilizada.}
   \label{fig:pirnn-diagram}
 \end{figure}
 
-Para o treinamento da PIRNN, adotou-se uma função de custo composta por dois termos: um termo físico, $L_{\mathrm{EDOs}}$, associado aos resíduos das equações diferenciais que descrevem a dinâmica dos tanques, e um termo de dados, $L_{\mathrm{data}}$, correspondente ao erro quadrático médio entre as previsões da rede e os valores de referência.
+Para o treinamento da PIRNN, adotou-se uma função de custo composta por dois termos: um termo físico, $L_{\mathrm{EDOs}}$, associado aos resíduos das equações diferenciais que descrevem a dinâmica dos tanques, e um termo de dados, $L_{\mathrm{data}}$, correspondente ao erro quadrático médio entre as previsões da rede e os dados de treinamento.
 A função de custo total é dada por
 \begin{equation}
   L = \omega_1 \cdot L_{\mathrm{EDOs}} + \omega_2 \cdot L_{\mathrm{data}},
@@ -52,8 +52,8 @@ A função de custo total é dada por
 onde $\omega_1$ e $\omega_2$ são os pesos que determinam a importância de cada termo na função (com $\omega_1 = \omega_2 = 1$).
 Os resíduos são calculados a partir das derivadas temporais aproximadas por diferenças finitas de três pontos, utilizando os dois instantes fornecidos à rede e o estado previsto, enquanto os dados de treinamento foram gerados via simulação numérica do sistema por Runge-Kutta de quarta ordem (RK4), abrangendo diferentes condições operacionais.
 
-O treinamento foi realizado no \textit{PyTorch} (\cite{ansel_2024}) utilizando o otimizador \textit{Adam} e um esquema progressivo de redução da taxa de aprendizado, totalizando até 10.500 épocas.
-Após o treinamento, o modelo foi convertido para o formato otimizado \textit{ONNX} (\textit{Open Neural Network Exchange}), permitindo inferência eficiente por meio do \textit{ONNX Runtime} (\cite{onnxruntime}).
+O treinamento foi realizado no \textit{PyTorch} \citep{ansel_2024} utilizando o otimizador \textit{Adam} e um esquema progressivo de redução da taxa de aprendizado, totalizando até 10.500 épocas.
+Após o treinamento, o modelo foi convertido para o formato otimizado \textit{ONNX} (\textit{Open Neural Network Exchange}), permitindo inferência eficiente por meio do \textit{ONNX Runtime} \citep{onnxruntime}.
 
 \subsection{Formulação do NMPC}
 
@@ -74,13 +74,12 @@ A atualização desse termo é realizada por meio de um filtro de média móvel 
   \label{eq:d-filter}
 \end{equation}
 sendo $\beta \in (0,1)$ o fator de suavização que limita variações abruptas em $\mathbf{d}(k)$.
-% Neste trabalho, adotou-se $\beta = 0{,}01$.
 
 Define-se o vetor de saídas controladas preditas $\mathbf{y}_{\mathrm{pred}}(k)$ a partir do vetor de estados corrigido, de acordo com
 \begin{equation}
-  \mathbf{y}_{\mathrm{pred}}(k) = C\,\mathbf{x}_{\mathrm{pred}}(k),
+  \mathbf{y}_{\mathrm{pred}}(k) = \mathbf{C}\,\mathbf{x}_{\mathrm{pred}}(k),
   \quad
-  C = \begin{bmatrix} 0 & 1 \end{bmatrix},
+  \mathbf{C} = \begin{bmatrix} 0 & 1 \end{bmatrix},
   \label{eq:state-space-y}
 \end{equation}
 de modo que $\mathbf{y}_{\mathrm{pred}}(k) = [\,h_2(k)\,]$, isto é, somente o nível do segundo tanque é considerado na malha de controle.
@@ -91,12 +90,12 @@ A cada instante $k$, resolve-se um problema de otimização não linear, no qual
   \sum_{j=1}^{H_p}
   \left\|
   \mathbf{y}_{\mathrm{pred}}(k+j) - \mathbf{y}_{\mathrm{sp}}
-  \right\|_{Q}^{2}
+  \right\|_{\mathbf{Q}}^{2}
   +
   \sum_{j=0}^{H_c-1}
   \left\|
   \Delta \mathbf{u}(k+j)
-  \right\|_{R}^{2}
+  \right\|_{\mathbf{R}}^{2}
 \end{equation}
 sujeito às equações \ref{eq:state-space-x} a \ref{eq:state-space-y} e:
 \begin{equation}
@@ -108,21 +107,20 @@ sujeito às equações \ref{eq:state-space-x} a \ref{eq:state-space-y} e:
 \begin{equation}
   \Delta \mathbf{u}(k+j)=0, \quad j \ge H_c,
 \end{equation}
-onde $Q \succeq 0$ e $R \succ 0$ são matrizes de ponderação que penalizam, respectivamente, o erro de rastreamento e o esforço de controle.
+onde $\mathbf{Q} \succeq 0$ e $\mathbf{R} \succ 0$ são matrizes de ponderação que penalizam, respectivamente, o erro de rastreamento e o esforço de controle.
 
-Adota-se a estratégia de horizonte móvel, na qual somente o primeiro incremento de controle ótimo é aplicado ao processo, sendo o problema resolvido novamente no instante seguinte.
+Adota-se a estratégia de horizonte móvel, na qual somente o primeiro incremento de controle ótimo é aplicado ao processo, sendo o problema resolvido novamente no instante seguinte. O problema de otimização não linear é resolvido por meio do algoritmo Sequential Least Squares Programming (SLSQP), conforme implementado na biblioteca \textit{SciPy} \citep{virtanen_2020}. Os parâmetros adotados na configuração do NMPC são apresentados na Tabela~\ref{tab:nmpc_params}.
+
+\input{../common/content/nmpc-params.tex}
+
+\begin{figure*}
+  \centering
+  \resizebox{0.8\textwidth}{!}{\input{../common/figures/hil-diagram/normal.tex}}
+  \caption{Diagrama de blocos da arquitetura \textit{hardware-in-the-loop} proposta.}
+  \label{fig:hil-diagram}
+\end{figure*}
 
 \subsection{Implementação no Raspberry Pi}
-
-O Raspberry Pi é uma família de placas caracterizada pelo baixo custo, baixo consumo energético, dimensões compactas e alta versatilidade, sendo amplamente empregada em aplicações de Internet das Coisas (\textit{Internet of Things} — IoT), robótica, domótica, automação, monitoramento de processos, além de diversas outras atividades de prototipagem e desenvolvimento tecnológico \citep{mathe_2024}.
-
-Neste trabalho, a placa escolhida para a implementação embarcada foi a Raspberry Pi 4 Model B.
-Embora apresente custo superior ao de microcontroladores simples, como o Arduino, essa escolha se justifica pela sua capacidade computacional substancialmente superior, dispondo de 4 GB de memória RAM e processador de quatro núcleos operando a 1,8 GHz.
-Esses recursos proporcionam maior margem de processamento para a execução do NMPC, cuja implementação requer a resolução repetitiva de um problema de otimização não linear em tempo real.
-
-O \textit{software} TankSim (Figura~\ref{fig:interface}) foi desenvolvido para realizar a comunicação entre a planta simulada e o Raspberry Pi.
-Além disso, a aplicação recebe as predições da rede neural embarcada e apresenta graficamente a comparação entre valores simulados e estimados.
-Também permite o ajuste em tempo real do \textit{setpoint} ($\mathbf{y}_{\mathrm{sp}}$) do nível $h_2$, o controle do envio dos dados simulados de nível ao Raspberry Pi e o ajuste do ruído aplicado às medições.
 
 \begin{figure}[ht]
   \centering
@@ -131,15 +129,19 @@ Também permite o ajuste em tempo real do \textit{setpoint} ($\mathbf{y}_{\mathr
   \label{fig:interface}
 \end{figure}
 
-O sistema proposto adota uma arquitetura \textit{hardware-in-the-loop} (HiL), na qual o controlador é executado em um \textit{Raspberry Pi}, enquanto a dinâmica do processo é representada por uma planta virtual no \textit{software} TankSim.
-O diagrama de blocos da arquitetura é apresentado na Figura~\ref{fig:hil-diagram}.
+O Raspberry Pi é uma família de placas caracterizada pelo baixo custo, baixo consumo energético, dimensões compactas e alta versatilidade, sendo amplamente empregada em aplicações de Internet das Coisas (\textit{Internet of Things} — IoT), robótica, domótica, automação, monitoramento de processos, além de diversas outras atividades de prototipagem e desenvolvimento tecnológico \citep{mathe_2024}.
 
-\begin{figure*}[htb]
-  \centering
-  \resizebox{0.9\textwidth}{!}{\input{../common/figures/hil-diagram/normal.tex}}
-  \caption{Diagrama de blocos da arquitetura hardware-in-the-loop proposta.}
-  \label{fig:hil-diagram}
-\end{figure*}
+Neste trabalho, a placa escolhida para a implementação embarcada foi a Raspberry Pi 4 Model B.
+Embora apresente custo superior ao de microcontroladores simples, como o Arduino, essa escolha se justifica pela sua capacidade computacional substancialmente superior, dispondo de 8 GB de memória RAM e processador de quatro núcleos operando a 1,8 GHz.
+Esses recursos proporcionam maior margem de processamento para a execução do NMPC, cuja implementação requer a resolução repetitiva de um problema de otimização não linear em tempo real.
+
+O sistema proposto adota uma arquitetura \textit{hardware-in-the-loop} (HiL), na qual o controlador é executado em um Raspberry Pi, enquanto a dinâmica do processo é representada por uma planta virtual. O diagrama de blocos dessa arquitetura é apresentado na Figura~\ref{fig:hil-diagram}.
+
+% Local original de fig:hil-diagram
+
+A planta virtual e a interface do usuário são implementadas no \textit{software} TankSim (Figura~\ref{fig:interface}), desenvolvido para realizar a troca de dados entre a planta simulada e o Raspberry Pi. A aplicação também recebe as predições da rede neural artificial embarcada e apresenta graficamente a comparação entre valores simulados e estimados. Além disso, permite o ajuste em tempo real do \textit{setpoint} ($\mathbf{y}_{\mathrm{sp}}$) do nível $h_2$, o controle do envio dos dados simulados de nível ao Raspberry Pi e a configuração do ruído aplicado às medições.
+
+% Local original de fig:interface
 
 As medições da planta simulada são enviadas ao Raspberry Pi e utilizadas como entrada para a PIRNN, que atua como um analisador virtual fornecendo as estimativas de estado empregadas pelo controlador.
 Com essas estimativas, calcula-se o erro de rastreamento ($e$), o qual é utilizado pelo controlador NMPC.

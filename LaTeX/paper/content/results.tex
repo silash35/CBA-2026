@@ -1,35 +1,40 @@
 \section{Resultados e Discussão}
 
-A Figura~\ref{fig:nmpc-benchmark} mostra que todos os tempos de execução permaneceram abaixo de 600 milissegundos, significativamente inferior ao período de amostragem de 10 segundos.
+A Figura~\ref{fig:nmpc-benchmark} mostra que todos os tempos de execução permaneceram abaixo de 800 ms, significativamente inferior ao período de amostragem de 10 segundos.
 As medições incluem tanto o tempo de processamento do controlador quanto o atraso associado à comunicação de dados entre o Raspberry Pi e o TankSim.
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=0.45\textwidth]{hil-pirnn-nmpc-duration.png}
+  \includegraphics[width=0.40\textwidth]{hil-pirnn-nmpc-duration.png}
   \caption{Histograma dos tempos de execução das requisições no Raspberry Pi.}
   \label{fig:nmpc-benchmark}
 \end{figure}
+
+\begin{figure*}
+  \centering
+  \includegraphics[width=0.75\textwidth]{hil-pirnn-nmpc.png}
+  \caption{Comparação entre os níveis medidos da planta simulada (com adição de ruído) e as estimativas fornecidas pela PIRNN embarcada após pertubações no setpoint. A linha preta ponto-traço vertical indica o instante de interrupção do envio das medições, a partir do qual a PIRNN passa a operar em modo de retroalimentação.}
+  \label{fig:hil-pirnn}
+\end{figure*}
+
+\begin{figure*}
+  \centering
+  \includegraphics[width=0.75\textwidth]{hil-pirnn-nmpc-mismatch.png}
+  \caption{Resposta do sistema sob \textit{mismatch} entre a planta simulada e a PIRNN. A primeira linha vertical indica o instante de interrupção do envio das medições e a segunda linha vertical indica a retomada do envio dessas medições. O ruído de medição foi configurado como zero para facilitar a visualização.}
+  \label{fig:mismatch}
+\end{figure*}
 
 Além do desempenho, avaliou-se a robustez do sistema de controle frente a perturbações nas medições e à ausência de sinais dos sensores.
 Como mostrado na Figura~\ref{fig:hil-pirnn}, o controlador manteve operação estável mesmo na presença de ruído.
 Quando as medições foram interrompidas, o NMPC continuou operando adequadamente ao utilizar as predições da PIRNN em modo de retroalimentação.
 
-\begin{figure*}[ht]
-  \centering
-  \includegraphics[width=0.8\textwidth]{hil-pirnn-nmpc.png}
-  \caption{Comparação entre os níveis medidos da planta simulada (com adição de ruído) e as estimativas fornecidas pela PIRNN embarcada após pertubações no setpoint. A linha preta ponto-traço vertical indica o instante de interrupção do envio das medições, a partir do qual a PIRNN passa a operar em modo de retroalimentação.}
-  \label{fig:hil-pirnn}
-\end{figure*}
+% Local original de hil-pirnn
 
-Em seguida, para testar a robustez do NMPC frente a incertezas de modelagem, foi introduzido um \textit{mismatch} intencional entre a planta e a PIRNN, alterando-se os parâmetros da planta simulada $alpha_1$ e $alpha_2$ para 0,50 e 0,40, respectivamente.
+Em seguida, para testar a robustez do NMPC frente a incertezas de modelagem, foi introduzido um \textit{mismatch} intencional entre a planta e a PIRNN, alterando-se os parâmetros $\alpha_1$ e $\alpha_2$ da planta simulada para 0,50 e 0,40, respectivamente.
 Como mostrado na Figura~\ref{fig:mismatch}, enquanto as medições permaneceram disponíveis, o termo integrador $\mathbf{d}$ compensou adequadamente a diferença entre o modelo interno usado pelo NMPC e a planta, permitindo que a variável controlada ($h_2$) continuasse rastreando o \textit{setpoint}.
 Entretanto, após a interrupção do envio das medições, o Raspberry Pi deixou de receber as informações necessárias para atualizar o termo integrador.
 Nessa condição, a PIRNN passou a operar exclusivamente em modo de retroalimentação, e o desvio entre modelo e planta tornou-se progressivamente evidente, resultando no afastamento da variável controlada em relação ao \textit{setpoint} (\textit{offset}).
+Quando o envio das medições foi restabelecido, o termo integrador voltou a ser atualizado e o controlador recuperou a capacidade de compensar o erro de modelagem, fazendo com que a planta retornasse gradualmente ao rastreamento do \textit{setpoint}.
 Para evidenciar esse efeito, o ensaio foi realizado sem adição de ruído.
 
-\begin{figure*}[ht]
-  \centering
-  \includegraphics[width=0.8\textwidth]{hil-pirnn-nmpc-mismatch.png}
-  \caption{Resposta do sistema sob \textit{mismatch} entre a planta simulada e a PIRNN. A linha vertical indica o instante de interrupção do envio das medições. O ruído de medição foi configurado como zero para facilitar a visualização do \textit{offset}.}
-  \label{fig:mismatch}
-\end{figure*}
+% Local original de fig:mismatch
