@@ -75,7 +75,7 @@ async def nmpc_controller(request: Request):
     # NMPC control
     nmpc_input[:-1] = nmpc_input[1:]
     nmpc_input[-1] = np.concatenate([nn_output, [q]])
-    q = nmpc(nmpc_input, sp, bias)
+    q, status = nmpc(nmpc_input, sp, bias)
 
     # Shift history up
     nn_input[:-1] = nn_input[1:]
@@ -84,7 +84,12 @@ async def nmpc_controller(request: Request):
     # Get NN prediction
     nn_output = neural_network(nn_input).tolist()
 
-    response: ControllerResponse = {"h1": nn_output[0], "h2": nn_output[1], "q": q}
+    response: ControllerResponse = {
+        "h1": nn_output[0],
+        "h2": nn_output[1],
+        "q": q,
+        "status": status,
+    }
     print("Sending:", response)
 
     return response

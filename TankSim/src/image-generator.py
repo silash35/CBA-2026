@@ -55,9 +55,11 @@ ax[0].set_ylabel("Vazão / (cm$^3\\cdot$s$^{-1}$)")
 
 ax[1].plot(t, data["h1_API"], label="$h_1$ (PIRNN)", color="tab:orange")
 ax[1].scatter(t, data["h1_sensor"], label="$h_1$ (Planta)", color="tab:brown", s=1)
+# ax[1].plot(t, data["h1_sensor"], label="$h_1$ (Planta)", color="tab:brown", linestyle="dotted")
 
 ax[1].plot(t, data["h2_API"], label="$h_2$ (PIRNN)", color="tab:purple")
 ax[1].scatter(t, data["h2_sensor"], label="$h_2$ (Planta)", color="tab:blue", s=1)
+# ax[1].plot(t, data["h2_sensor"], label="$h_2$ (Planta)", color="tab:blue", linestyle="dotted")
 
 if sensor_off_time is not None:
     ax[1].axvline(x=sensor_off_time, linestyle="dashdot", color="black")

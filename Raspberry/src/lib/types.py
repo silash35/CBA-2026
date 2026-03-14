@@ -15,3 +15,4 @@ class ControllerResponse(TypedDict):
     h1: float
     h2: float
     q: float
+    status: NotRequired[int]

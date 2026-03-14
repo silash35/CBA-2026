@@ -65,6 +65,7 @@ class Worker(QThread):
             "h1_API": h1_API,
             "h2_API": h2_API,
             "request_duration": elapsed,
+            "optimization_status": response.get("status", 0),
         }
         push(data)
 

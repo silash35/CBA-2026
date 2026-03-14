@@ -15,6 +15,7 @@ class ApiResponse(TypedDict):
     h1: float
     h2: float
     q: float
+    status: NotRequired[int]
 
 
 class Data(TypedDict):
@@ -31,3 +32,4 @@ class Data(TypedDict):
     h1_API: float
     h2_API: float
     request_duration: float
+    optimization_status: int

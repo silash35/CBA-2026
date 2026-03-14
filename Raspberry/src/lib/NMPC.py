@@ -86,7 +86,7 @@ def u_max_constraint(du, history):
 du0 = np.zeros(Hc)  # Initial guess for NMPC
 
 
-def nmpc(history: np.ndarray, sp: float, bias: np.ndarray) -> float:
+def nmpc(history: np.ndarray, sp: float, bias: np.ndarray) -> tuple[float, int]:
     """
     Solves the finite-horizon optimal control problem using the neural
     network predictive model and returns the first control action to be
@@ -96,6 +96,7 @@ def nmpc(history: np.ndarray, sp: float, bias: np.ndarray) -> float:
     :param sp: setpoint for the controlled output (h2)
     :param bias: output mismatch compensation term (offset-free correction)
     :return u_k: optimal control action at current time step
+    :return status: optimization status
     """
     global du0
 
@@ -122,4 +123,4 @@ def nmpc(history: np.ndarray, sp: float, bias: np.ndarray) -> float:
     du0[:-1] = du_opt[1:]
     du0[-1] = du_opt[-1]
 
-    return float(u_k)
+    return float(u_k), res.status
