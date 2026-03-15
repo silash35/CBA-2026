@@ -12,7 +12,7 @@ A boa qualidade de rastreamento observada indica que a fidelidade da PIRNN como 
 Além disso, ao atuar como analisador virtual, a rede contribuiu para a atenuação dos efeitos do ruído e para a continuidade da operação em cenários de falha dos sensores, reforçando a robustez da abordagem proposta.
 
 Em relação à presença de incertezas de modelagem, os ensaios com \textit{mismatch} intencional mostraram que, mesmo quando o modelo interno não representa perfeitamente a planta, o NMPC consegue manter o rastreamento adequado enquanto as medições permanecerem disponíveis, graças à atuação do termo integrador.
-Esse resultado é relevante, pois, embora a PIRNN tenha aprendido com precisão a dinâmica do processo, todo modelo está sujeito a degradação ao longo do tempo.
+Esse resultado é relevante, pois, embora a PIRNN represente adequadamente a dinâmica do processo, todo modelo está sujeito a degradação ao longo do tempo.
 
 Entretanto, na condição extrema em que coexistiram simultaneamente um modelo defasado e a ausência de medições, impedindo a atualização do termo corretivo, um desvio permanente ocorreu.
 Isso mostra que, em cenários prolongados de degradação do modelo, a reidentificação da planta e o retreinamento da rede são recomendados para preservar o desempenho do controle.

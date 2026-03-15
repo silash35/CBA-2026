@@ -13,7 +13,7 @@ As medições incluem tanto o tempo de processamento do controlador quanto o atr
 \begin{figure*}
   \centering
   \includegraphics[width=0.75\textwidth]{hil-pirnn-nmpc.png}
-  \caption{Comparação entre os níveis medidos da planta simulada (com adição de ruído) e as estimativas fornecidas pela PIRNN embarcada após pertubações no setpoint. A linha preta ponto-traço vertical indica o instante de interrupção do envio das medições, a partir do qual a PIRNN passa a operar em modo de retroalimentação.}
+  \caption{Comparação entre os níveis medidos da planta simulada (com adição de ruído) e as estimativas fornecidas pela PIRNN embarcada após perturbações no setpoint. A linha preta ponto-traço vertical indica o instante de interrupção do envio das medições, a partir do qual a PIRNN passa a operar em modo de retroalimentação.}
   \label{fig:hil-pirnn}
 \end{figure*}
 
@@ -27,6 +27,7 @@ As medições incluem tanto o tempo de processamento do controlador quanto o atr
 Além do desempenho, avaliou-se a robustez do sistema de controle frente a perturbações nas medições e à ausência de sinais dos sensores.
 Como mostrado na Figura~\ref{fig:hil-pirnn}, o controlador manteve operação estável mesmo na presença de ruído.
 Quando as medições foram interrompidas, o NMPC continuou operando adequadamente ao utilizar as predições da PIRNN em modo de retroalimentação.
+Verificou-se também que, em todas as execuções, o otimizador reportou sucesso, indicando convergência sem violação das restrições.
 
 % Local original de hil-pirnn
 
