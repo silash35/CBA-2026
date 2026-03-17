@@ -1,0 +1,28 @@
+\section{Resultados}
+
+\begin{frame}{Desempenho Computacional do NMPC}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.5\textwidth]{hil-pirnn-nmpc-duration.png}
+    \caption{Distribuição dos tempos de execução do NMPC embarcado no Raspberry Pi. Todos os tempos permaneceram abaixo de 800 ms, valor significativamente inferior ao período de amostragem de 10 s. As medições incluem tanto o tempo de processamento do controlador quanto o atraso de comunicação com o TankSim.}
+    \label{fig:nmpc-benchmark}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Operação com Ruído e Perda de Medições}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.85\textwidth]{hil-pirnn-nmpc.png}
+    \caption{Comparação entre os níveis medidos da planta e as estimativas da PIRNN durante variações do setpoint. A linha vertical preta indica o instante de interrupção das medições.}
+    \label{fig:hil-pirnn}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Robustez sob \textit{Mismatch}}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.85\textwidth]{hil-pirnn-nmpc-mismatch.png}
+    \caption{Resposta do sistema sob \textit{mismatch} entre a planta e o modelo PIRNN. A primeira linha vertical indica a interrupção das medições e a segunda sua retomada.}
+    \label{fig:mismatch}
+  \end{figure}
+\end{frame}

@@ -1,0 +1,99 @@
+\section{Metodologia}
+
+\begin{frame}{Problema Exemplo}
+  \begin{columns}
+    \column{0.5\textwidth}
+    \begin{figure}
+      \centering
+      \includegraphics[width=\textwidth]{process-diagram.png}
+      \caption{Representação esquemática do sistema.}
+      \label{fig:tank-system}
+    \end{figure}
+    \column{0.5\textwidth}
+    \begin{block}{Sistema de equações diferenciais dos tanques}
+      \input{../common/content/tank-equations.tex}
+      \vspace{0cm}
+    \end{block}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \input{../common/content/tank-params.tex}
+\end{frame}
+
+\begin{frame}{PIRNN}
+  \begin{figure}
+    \centering
+    {\tikzset{every node/.append style={font=\large}}
+    \resizebox{0.9\textwidth}{!}{\input{../common/figures/pirnn-diagram.tex}}}
+    \caption{Representação esquemática da PIRNN.}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{Correção das Predições}
+  \begin{itemize}
+    \item Para compensar erros entre o modelo e a planta real, aplica-se uma correção na predição da PIRNN.
+  \end{itemize}
+  \begin{equation}
+    \mathbf{x}_{\mathrm{pred}}(k) = \hat{\mathbf{x}}(k) + \mathbf{d}(k),
+    \label{eq:state-space-x}
+  \end{equation}
+  \begin{itemize}
+    \item $\mathbf{d}(k)$ atua como termo integrador para reduzir erro em regime permanente.
+  \end{itemize}
+  \begin{equation}
+    \mathbf{d}(k) = (1-\beta)\,\mathbf{d}(k-1) + \beta\big(\mathbf{x}(k)-\hat{\mathbf{x}}(k)\big),
+    \qquad 0<\beta<1,
+    \label{eq:d-filter}
+  \end{equation}
+  onde $\beta$ é o fator de suavização do filtro.
+
+  A saída predita é obtida a partir do vetor de estados:
+  \begin{equation}
+    \mathbf{y}_{\mathrm{pred}}(k) = \mathbf{C}\,\mathbf{x}_{\mathrm{pred}}(k),
+    \quad
+    \mathbf{C} = \begin{bmatrix} 0 & 1 \end{bmatrix},
+    \label{eq:state-space-y}
+  \end{equation}
+\end{frame}
+
+\begin{frame}{Problema de Otimização NMPC}
+  \begin{equation}
+    \min_{\Delta \mathbf{u}}
+    \sum_{j=1}^{H_p}
+    \left\|
+    \mathbf{y}_{\mathrm{pred}}(k+j \mid k) - \mathbf{y}_{\mathrm{sp}}
+    \right\|_{\mathbf{Q}}^{2}
+    +
+    \sum_{j=0}^{H_c-1}
+    \left\|
+    \Delta \mathbf{u}(k+j\mid k)
+    \right\|_{\mathbf{R}}^{2}
+  \end{equation}
+  Sujeito à dinâmica da PIRNN, às equações \eqref{eq:state-space-x} a \eqref{eq:state-space-y} e a:
+  \begin{equation}
+    \mathbf{u}(k+j) = \mathbf{u}(k-1) + \sum_{i=0}^{j} \Delta \mathbf{u}(k+i)
+  \end{equation}
+  \begin{equation}
+    \mathbf{u}_{\min} \le \mathbf{u}(k+j) \le \mathbf{u}_{\max}
+  \end{equation}
+  \begin{equation}
+    \Delta \mathbf{u}(k+j)=0, \quad j \ge H_c
+  \end{equation}
+\end{frame}
+
+\begin{frame}{Parâmetros do NMPC}
+  \begin{table}
+    \centering
+    \input{../common/content/nmpc-params.tex}
+  \end{table}
+\end{frame}
+
+\begin{frame}
+  \begin{figure}
+    \centering
+    \resizebox{\textwidth}{!}{\input{../common/figures/hil-diagram/normal.tex}}
+    \caption{Diagrama de blocos da arquitetura \textit{hardware-in-the-loop} proposta.}
+    \label{fig:hil-diagram}
+  \end{figure}
+\end{frame}

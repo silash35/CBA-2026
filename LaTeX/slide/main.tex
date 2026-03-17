@@ -2,9 +2,9 @@
 
 \input{style.tex}
 
-\title[SBAI]{Embarque de Rede Neural Recorrente Fenomenologicamente Informada para Controle de Nível em Tanques Esféricos}
-\author[Silas Henrique Alves Araújo]{\textbf{Silas Henrique Alves Araújo, Wildson Oliveira dos Santos, Leonardo Silva de Souza, Raony Maia Fontes, Márcio André Fernandes Martins}}
-\institute[UFBA]{PRH 35.1, Escola Politécnica da Universidade Federal da Bahia (UFBA)}
+\title[Embarque de NMPC Baseado em PIRNN Aplicado a Tanques Esféricos]{Embarque de NMPC Baseado em Rede Neural Recorrente Fenomenologicamente Informada Aplicado a Tanques Esféricos}
+\author[Silas Henrique Alves Araújo]{\textbf{Silas Henrique Alves Araújo, Leonardo Silva de Souza, Raony Maia Fontes, Márcio André Fernandes Martins}}
+\institute[UFBA]{PRH 41, Escola Politécnica da Universidade Federal da Bahia (UFBA)}
 \date[31/07/2025]
 
 \addbibresource{../common/bibliography.bib}
@@ -18,30 +18,22 @@
 \end{frame}
 
 \input{content/introduction.tex}
-\input{content/pirnn.tex}
-\input{content/arduino.tex}
+\input{content/methodology.tex}
+\input{content/results.tex}
 \input{content/conclusion.tex}
 
 {
   \logo{
     \raisebox{-1cm}{
-      \includegraphics[height=1.2cm, keepaspectratio]{prh-logo.png}%
-    }
-    \hspace{2.3cm}
-    \raisebox{-1cm}{
-      \includegraphics[height=1cm, keepaspectratio]{anp.png}%
-    }
-    \hspace{2.3cm}
-    \raisebox{-1cm}{
-      \includegraphics[height=1.4cm, keepaspectratio]{prh-35.1.png}%
-    }
-    \hspace{2.8cm}
-    \raisebox{-1cm}{
       \includegraphics[height=1.4cm, keepaspectratio]{brasao-ufba.png}%
+    }
+    % \hspace{2.8cm}
+    \raisebox{-1cm}{
+      \includegraphics[height=1.2cm, keepaspectratio]{assinatura-prh.png}%
     }
   }
   \begin{frame}{Agradecimentos}
-    \centering \large Agradeço à Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), no âmbito do PRH 35.1, pelo suporte financeiro e apoio ao desenvolvimento deste trabalho.
+    \centering \large Os autores gostariam de agradecer ao apoio financeiro do Programa de Recursos Humanos da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), no âmbito do Programa de Recursos Humanos para Descarbonização e Transformação Digital para a Indústria de Petróleo e Gás (PRH 41/UFBA).
   \end{frame}
 }
 

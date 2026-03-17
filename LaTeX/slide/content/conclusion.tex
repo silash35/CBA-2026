@@ -2,9 +2,14 @@
 
 \begin{frame}{Considerações finais}
   \begin{itemize}
-    \item Usando o \textit{onnxruntime}, a PIRNN foi mais de três vezes mais rápida que os métodos numéricos tradicionais no mesmo computador.
-    \item O Arduino demonstrou capacidade para executar PIRNNs, com ampla margem de recursos (\textbf{69,1\%} da memória flash e apenas \textbf{15,9\%} da memória RAM foram utilizados).
-    \item Mesmo com ruído ou ausência de medições, a PIRNN manteve previsões de boa qualidade, demonstrando sua robustez.
-    \item O controlador PI manteve o controle da planta recebendo apenas os valores previstos pela PIRNN, garantindo operação contínua mesmo sem medições diretas.
+    \item O NMPC baseado em PIRNN foi executado em tempo real no Raspberry Pi, com tempos de processamento bem menores que o período de amostragem.
+
+    \item A PIRNN atuou simultaneamente como modelo interno e analisador virtual, permitindo a continuidade do controle mesmo na ausência de medições.
+
+    \item O controlador manteve bom desempenho na presença de ruído e termo integrador compensou incertezas de modelagem, evidenciando a robustez da abordagem.
+
+    \item Na ausência simultânea de medições e com modelo defasado, observou-se \textit{offset}, indicando a necessidade de reidentificação do modelo.
+
+    \item A abordagem constitui uma solução viável para aplicação em sistemas embarcados de baixo custo, indicando potencial para aplicação futura em sistemas físicos reais.
   \end{itemize}
 \end{frame}
