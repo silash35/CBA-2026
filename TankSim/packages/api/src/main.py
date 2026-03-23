@@ -94,7 +94,7 @@ async def nmpc_controller(model_name: str, request: Request):
     nn_input[-1] = [h1, h2, q]
 
     # Get NN prediction
-    nn_output = neural_network(nn_input).tolist()
+    nn_output = model(nn_input).tolist()
 
     response: ApiResponse = {
         "h1": nn_output[0],
