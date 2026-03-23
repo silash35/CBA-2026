@@ -1,13 +1,13 @@
 import logging
 
 import numpy as np
+from common.types.api import ApiRequest, ApiResponse
 from fastapi import FastAPI, Request
-
 from lib.config import STEPS, h1_0, h2_0, q_0
-from lib.model import neural_network
-from lib.NMPC import nmpc
+from lib.NMPC import NMPC
 from lib.PID import pid
-from lib.types import ControllerRequest, ControllerResponse
+from models.casadi import casadi_model
+from models.pirnn import neural_network
 
 # Disable uvicorn access logs
 logging.getLogger("uvicorn.access").setLevel(logging.WARNING)
@@ -27,7 +27,7 @@ async def root():
 async def pid_controller(request: Request):
     global nn_output, nn_input
     # Read data
-    data: ControllerRequest = await request.json()
+    data: ApiRequest = await request.json()
     print("Received:", data)
 
     h1 = float(data.get("h1") or nn_output[0])
@@ -45,7 +45,7 @@ async def pid_controller(request: Request):
     # Get NN prediction
     nn_output = neural_network(nn_input).tolist()
 
-    response: ControllerResponse = {"h1": nn_output[0], "h2": nn_output[1], "q": q}
+    response: ApiResponse = {"h1": nn_output[0], "h2": nn_output[1], "q": q}
     print("Sending:", response)
 
     return response
@@ -55,12 +55,22 @@ bias = np.array([0.0, 0.0])
 nmpc_input = np.array([[h1_0, h2_0, q_0]] * STEPS)  # shape (STEPS, INPUT_SIZE)
 q = q_0
 
+MODELS = {
+    "pirnn": neural_network,
+    "casadi": casadi_model,
+}
 
-@app.post("/NMPC")
-async def nmpc_controller(request: Request):
+
+@app.post("/NMPC/{model_name}")
+async def nmpc_controller(model_name: str, request: Request):
     global nn_output, nn_input, bias, q
+
+    if model_name not in MODELS:
+        return {"error": f"Model '{model_name}' not found"}
+    model = MODELS[model_name]
+
     # Read data
-    data: ControllerRequest = await request.json()
+    data: ApiRequest = await request.json()
     print("Received:", data)
 
     h1 = float(data.get("h1") or nn_output[0])
@@ -73,9 +83,11 @@ async def nmpc_controller(request: Request):
     bias = (1 - beta) * bias + beta * raw
 
     # NMPC control
+    nmpc = NMPC(model)
+
     nmpc_input[:-1] = nmpc_input[1:]
     nmpc_input[-1] = np.concatenate([nn_output, [q]])
-    q, status = nmpc(nmpc_input, sp, bias)
+    q, status = nmpc.solve(nmpc_input, sp, bias)
 
     # Shift history up
     nn_input[:-1] = nn_input[1:]
@@ -84,7 +96,7 @@ async def nmpc_controller(request: Request):
     # Get NN prediction
     nn_output = neural_network(nn_input).tolist()
 
-    response: ControllerResponse = {
+    response: ApiResponse = {
         "h1": nn_output[0],
         "h2": nn_output[1],
         "q": q,

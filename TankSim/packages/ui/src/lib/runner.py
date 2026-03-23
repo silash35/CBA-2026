@@ -1,14 +1,14 @@
+# type: ignore
 import time
 
 import numpy as np
-from PySide6.QtCore import QObject, QThread, Slot
-
 from Charts.Flow import flowChartManager
 from Charts.Level import levelChartManager
-from lib.api import NMPC
-from lib.database import push
-from lib.simulator import simulator
-from lib.types import Data
+from common.lib.api import NMPC_pirnn
+from common.lib.database import push
+from common.lib.simulator import simulator
+from common.types.data import Data
+from PySide6.QtCore import QObject, QThread, Slot
 
 
 def add_noise(h_values: list, noise_intensity: float):
@@ -32,7 +32,7 @@ class Worker(QThread):
 
         # Get h1(k+1), h2(k+1) and q(k+1) from API
         start_time = time.perf_counter()
-        response = NMPC(
+        response = NMPC_pirnn(
             {
                 "h1": parent.h_sensor[0] if h1_switch else None,
                 "h2": parent.h_sensor[1] if h2_switch else None,

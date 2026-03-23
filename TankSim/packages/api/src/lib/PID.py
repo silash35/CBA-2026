@@ -1,22 +1,22 @@
 from .config import dt, q_max, q_min, sp_0
 
-kp = 1.5
-ki = 0.0015
-kd = 0
-
 
 class PID:
+    kp = 1.5
+    ki = 0.0015
+    kd = 0
+
     def __init__(self):
-        self.integral = sp_0 / ki
+        self.integral = sp_0 / self.ki
         self.last_error = 0.0
 
         # anti-windup limits
-        self.max_integral = q_max / ki if ki != 0 else 0.0
-        self.min_integral = q_min / ki if ki != 0 else 0.0
+        self.max_integral = q_max / self.ki if self.ki != 0 else 0.0
+        self.min_integral = q_min / self.ki if self.ki != 0 else 0.0
 
     def calculate(self, error: float) -> float:
         # Proportional
-        p = kp * error
+        p = self.kp * error
 
         # Integral (trapezoidal integration)
         self.integral += (self.last_error + error) * dt / 2
@@ -27,10 +27,10 @@ class PID:
         elif self.integral < self.min_integral:
             self.integral = self.min_integral
 
-        i = ki * self.integral
+        i = self.ki * self.integral
 
         # Derivative
-        d = kd * ((error - self.last_error) / dt)
+        d = self.kd * ((error - self.last_error) / dt)
 
         # Output
         output = p + i + d

@@ -1,17 +1,10 @@
 [project]
 name = "TankSim"
 version = "1.0.0"
-authors = [ {name = "Silas Henrique", email = "silash35@gmail.com"}, ]
+authors = [{ name = "Silas Henrique", email = "silash35@gmail.com" }]
 requires-python = "==3.14.3"
-dependencies = [
-    "casadi>=3.7.2",
-    "matplotlib>=3.10.8",
-    "numpy>=2.4.2",
-    "pandas>=3.0.0",
-    "pyside6>=6.10.2",
-    "requests>=2.32.5",
-    "seaborn>=0.13.2",
-]
+
+dependencies = ["casadi>=3.7.2", "numpy>=2.4.2", "common"]
 
 [tool.ruff.lint]
 extend-select = ["I"]
@@ -20,6 +13,10 @@ extend-select = ["I"]
 docstring-code-format = true
 
 [dependency-groups]
-dev = [
-    "ruff>=0.15.1",
-]
+dev = ["ruff>=0.15.1"]
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[tool.uv.sources]
+common = { workspace = true }

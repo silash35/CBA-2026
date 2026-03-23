@@ -1,14 +1,13 @@
 import os
 import sys
 
+from Charts.Flow import flowChartManager
+from Charts.Level import levelChartManager
+from lib.runner import runner
 from PySide6.QtGui import QIcon
 from PySide6.QtQml import QQmlApplicationEngine
 from PySide6.QtQuickControls2 import QQuickStyle
 from PySide6.QtWidgets import QApplication
-
-from Charts.Flow import flowChartManager
-from Charts.Level import levelChartManager
-from lib.runner import runner
 
 QQuickStyle.setStyle("Imagine")
 

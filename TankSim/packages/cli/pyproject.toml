@@ -1,0 +1,5 @@
+[project]
+name = "cli"
+version = "1.0.0"
+
+dependencies = ["matplotlib>=3.10.8", "pandas>=3.0.0"]

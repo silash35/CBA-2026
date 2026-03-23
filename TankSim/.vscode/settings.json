@@ -1,5 +1,7 @@
 {
-  "python.analysis.typeCheckingMode": "off",
+  "python.analysis.extraPaths": [
+    "./packages/common"
+  ],
 
   "material-icon-theme.activeIconPack": "none",
    "material-icon-theme.files.associations": {
@@ -18,17 +20,22 @@
     "axvline",
     "casadi",
     "dashdot",
+    "fastapi",
     "figsize",
     "fontsize",
     "gridspec",
     "histplot",
+    "ineq",
     "mathbf",
     "mathrm",
+    "maxiter",
     "nmpc",
     "pinn",
     "pirnn",
     "Setpoint",
+    "setuptools",
     "sharex",
+    "SLSQP",
     "tanksim",
     "toarray",
     "vertcat",

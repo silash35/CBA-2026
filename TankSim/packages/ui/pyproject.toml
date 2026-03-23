@@ -1,0 +1,10 @@
+[project]
+name = "ui"
+version = "1.0.0"
+
+dependencies = [
+    "matplotlib>=3.10.8",
+    "pandas>=3.0.0",
+    "pyside6>=6.10.2",
+    "seaborn>=0.13.2",
+]

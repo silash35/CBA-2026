@@ -1,9 +1,9 @@
 import csv
 import os
 
-from lib.types import Data
+from common.types.data import Data
 
-data_filename = "data.csv"
+data_filename = "output/data.csv"
 
 # Delete previous data
 if os.path.exists(data_filename):

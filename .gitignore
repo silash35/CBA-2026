@@ -3,3 +3,4 @@ __pycache__/
 *.dat
 data.csv
 *.dia~
+*.egg-info/

@@ -1,14 +1,13 @@
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
-
-from lib.simulator import simulator
+from common.lib.simulator import simulator
 
 plt.rcParams["axes.grid"] = True
 plt.rcParams["axes.axisbelow"] = True
 
-data_name = "pirnn-nmpc"
-data = pd.read_csv(f"{data_name}.csv")
+data_name = "data"
+data = pd.read_csv(f"output/{data_name}.csv")
 
 sensor_off_time = None
 sensor_on_time = None
@@ -17,7 +16,7 @@ prev_value = True  # assumindo que começa ligado
 
 for index, value in data["h2_switch"].astype(bool).items():
     if prev_value and not value and sensor_off_time is None:
-        sensor_off_time = (index * simulator.dt) / (60 * 60)
+        sensor_off_time = (index * simulator.dt) / (60 * 60)  # type: ignore
 
     if (
         not prev_value
@@ -25,7 +24,7 @@ for index, value in data["h2_switch"].astype(bool).items():
         and sensor_off_time is not None
         and sensor_on_time is None
     ):
-        sensor_on_time = (index * simulator.dt) / (60 * 60)
+        sensor_on_time = (index * simulator.dt) / (60 * 60)  # type: ignore
         break
 
     prev_value = value
