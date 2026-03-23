@@ -6,8 +6,8 @@ from fastapi import FastAPI, Request
 from lib.config import STEPS, h1_0, h2_0, q_0
 from lib.NMPC import NMPC
 from lib.PID import pid
-from models.casadi import casadi_model
 from models.pirnn import neural_network
+from models.scipy import scipy_model
 
 # Disable uvicorn access logs
 logging.getLogger("uvicorn.access").setLevel(logging.WARNING)
@@ -57,7 +57,7 @@ q = q_0
 
 MODELS = {
     "pirnn": neural_network,
-    "casadi": casadi_model,
+    "scipy": scipy_model,
 }
 
 

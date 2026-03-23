@@ -14,6 +14,6 @@ def NMPC_pirnn(api_request: ApiRequest) -> ApiResponse:
     return response.json()
 
 
-def NMPC_casadi(api_request: ApiRequest) -> ApiResponse:
-    response = requests.post(url + "/NMPC/casadi", json=api_request)
+def NMPC_scipy(api_request: ApiRequest) -> ApiResponse:
+    response = requests.post(url + "/NMPC/scipy", json=api_request)
     return response.json()

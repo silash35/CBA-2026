@@ -4,7 +4,7 @@ version = "1.0.0"
 authors = [{ name = "Silas Henrique", email = "silash35@gmail.com" }]
 requires-python = "==3.14.3"
 
-dependencies = ["casadi>=3.7.2", "numpy>=2.4.2", "common"]
+dependencies = ["scipy>=1.17.0", "numpy>=2.4.2", "common"]
 
 [tool.ruff.lint]
 extend-select = ["I"]
