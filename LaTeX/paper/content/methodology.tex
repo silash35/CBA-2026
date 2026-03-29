@@ -45,7 +45,7 @@ Por fim, uma camada linear projeta o resultado para duas saídas, correspondente
 \end{figure}
 
 O treinamento foi realizado utilizando o otimizador \textit{Adam} em um esquema progressivo de redução da taxa de aprendizado, totalizando até 10.500 épocas.
-Após o treinamento, o modelo foi convertido para o formato otimizado \textit{ONNX} (\textit{Open Neural Network Exchange}), permitindo inferência eficiente por meio do \textit{ONNX Runtime} \citep{onnxruntime}.
+Após o treinamento, o modelo foi convertido para o formato otimizado ONNX (\textit{Open Neural Network Exchange}), permitindo inferência eficiente por meio do \textit{ONNX Runtime} \citep{onnxruntime}.
 
 \subsection{Formulação do NMPC}
 
@@ -76,28 +76,28 @@ Define-se o vetor de saídas controladas preditas $\mathbf{y}_{\mathrm{pred}}(k)
 \end{equation}
 de modo que $\mathbf{y}_{\mathrm{pred}}(k) = [\,h_2(k)\,]$, isto é, somente o nível do segundo tanque é considerado na malha de controle.
 
-A cada instante $k$, resolve-se um problema de otimização não linear, no qual se determina a sequência ótima de incrementos de controle $\Delta \mathbf{u}$ que minimiza o erro de rastreamento e o esforço de controle. O problema é formulado como
+A cada instante $k$, resolve-se um problema de otimização não linear, no qual se determina a sequência ótima de incrementos de controle $\Delta \mathbf{u}_k$ que minimiza o erro de rastreamento e o esforço de controle. O problema é formulado como
 \begin{equation}
-  \min_{\Delta \mathbf{u}}
+  \min_{\Delta \mathbf{u}_k}
   \sum_{j=1}^{H_p}
   \left\|
-  \mathbf{y}_{\mathrm{pred}}(k+j \mid k) - \mathbf{y}_{\mathrm{sp}}
+  \mathbf{y}_{\mathrm{pred}}(k+j|k) - \mathbf{y}_{\mathrm{sp}}
   \right\|_{\mathbf{Q}}^{2}
   +
   \sum_{j=0}^{H_c-1}
   \left\|
-  \Delta \mathbf{u}(k+j\mid k)
+  \Delta \mathbf{u}(k+j|k)
   \right\|_{\mathbf{R}}^{2}
 \end{equation}
 sujeito à equação \eqref{eq:PIRNN}, às equações \eqref{eq:state-space-x} a \eqref{eq:state-space-y}, e às seguintes relações:
 \begin{equation}
-  \mathbf{u}(k+j) = \mathbf{u}(k-1) + \sum_{i=0}^{j} \Delta \mathbf{u}(k+i),
+  \mathbf{u}(k+j|k) = \mathbf{u}(k-1) + \sum_{i=0}^{j} \Delta \mathbf{u}(k+i|k), \quad 0 \le j < H_p
 \end{equation}
 \begin{equation}
-  \mathbf{u}_{\min} \le \mathbf{u}(k+j) \le \mathbf{u}_{\max},
+  \mathbf{u}_{\min} \le \mathbf{u}(k+j|k) \le \mathbf{u}_{\max}, \quad 0 \le j < H_p
 \end{equation}
 \begin{equation}
-  \Delta \mathbf{u}(k+j)=0, \quad j \ge H_c,
+  \Delta \mathbf{u}(k+j|k)=0, \quad j \ge H_c,
 \end{equation}
 em que $\mathbf{Q} \succeq 0$ e $\mathbf{R} \succ 0$ são matrizes de ponderação que penalizam, respectivamente, o erro de rastreamento e o esforço de controle.
 
@@ -141,3 +141,13 @@ A cada período de amostragem, o NMPC resolve o problema de otimização e retor
 
 Adicionalmente, aplica-se o termo corretivo $\mathbf{d}$, o qual compensa discrepâncias entre o modelo e a planta real, reduzindo o erro em regime permanente.
 Na ausência de medições, a rede opera no modo de retroalimentação, utilizando suas próprias predições como entradas, mantendo a continuidade do controle mesmo em caso de falhas.
+
+\subsection{Cenários de Avaliação}
+
+Para avaliar o desempenho e a robustez da estratégia proposta, foram conduzidos três conjuntos de testes na arquitetura \textit{hardware-in-the-loop}.
+
+Inicialmente, foram realizados testes de desempenho computacional, nos quais se compararam os tempos de execução do NMPC utilizando o modelo fenomenológico simulado no \textit{SciPy} e a PIRNN como modelo interno. Esses testes consideram o tempo total de resposta, incluindo o processamento do controlador e a comunicação entre o Raspberry Pi e o TankSim. Para cada abordagem, foi realizada uma simulação com duração de 1,5 h, na presença de ruído de medição e perturbações no \textit{setpoint}.
+
+Em seguida, foram conduzidos testes de robustez na presença de ruído de medição e na ausência de sinais dos sensores. Nesse cenário, avaliou-se a capacidade do controlador de manter a operação estável utilizando as predições da PIRNN em modo de retroalimentação quando as medições são interrompidas.
+
+Por fim, foram realizados testes com \textit{mismatch} intencional entre o modelo e a planta, introduzido por meio da alteração dos parâmetros $\alpha_1$ e $\alpha_2$ da planta simulada para 0,50 e 0,40, respectivamente, analisando a atuação do termo integrador e o comportamento durante interrupção e retomada das medições.

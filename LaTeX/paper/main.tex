@@ -45,9 +45,7 @@
     Artificial neural networks can make NMPC faster when used as an internal model.
     This work investigates the use of Physics-Informed Recurrent Neural Networks (PIRNN) as an internal model of an NMPC for controlling two spherical tanks in cascade, implemented on Raspberry Pi.
     The PIRNN acts simultaneously as a predictive model and virtual analyzer, maintaining control even without available measurements.
-    Validation in a hardware-in-the-loop architecture demonstrated ample computational margin, with execution times below 800 ms.
-    The NMPC presented adequate setpoint tracking under noise and sensor failure, while tests with mismatch showed effective compensation of modeling uncertainties via the integral term.
-    The proposed approach constitutes a viable and robust solution for advanced predictive control on low-cost embedded platforms.
+    Hardware-in-the-loop validation indicated reduced execution times with the PIRNN, although both approaches present ample margin relative to the sampling period. The NMPC achieved adequate setpoint tracking under measurement noise and sensor failure, while intentional mismatch tests demonstrated effective compensation of modeling uncertainties via an integral term, with limitations under the simultaneous absence of measurements.
 
     \vskip 1mm
     \selectlanguage{brazilian}
@@ -55,9 +53,8 @@
     Redes neurais artificiais podem tornar o NMPC mais rápido ao serem usadas como modelo interno.
     Este trabalho investiga o uso de Redes Neurais Recorrentes Fenomenologicamente Informadas (PIRNN) como modelo interno de um NMPC para controle de dois tanques esféricos em cascata, implementado em Raspberry Pi.
     A PIRNN atua simultaneamente como modelo preditivo e analisador virtual, mantendo o controle mesmo na ausência de medições.
-    A validação em arquitetura \textit{hardware-in-the-loop} demonstrou ampla margem computacional, com tempos de execução inferiores a 800 ms.
-    O NMPC apresentou rastreamento adequado do \textit{setpoint} sob ruído e falha de sensores, enquanto ensaios com \textit{mismatch} evidenciaram compensação eficaz de incertezas de modelagem via termo integrador.
-    A abordagem proposta constitui solução viável e robusta para controle preditivo avançado em plataformas embarcadas de baixo custo.
+    A validação em arquitetura \textit{hardware-in-the-loop} indicou redução nos tempos de execução com o uso da PIRNN, embora ambas as abordagens apresentem ampla margem em relação ao período de amostragem.
+    O NMPC apresentou rastreamento adequado do \textit{setpoint} sob ruído e falha de sensores, enquanto ensaios com \textit{mismatch} evidenciaram compensação eficaz de incertezas de modelagem via termo integrador, com limitações na ausência simultânea de medições.
   \end{abstract}
 
   \selectlanguage{english}

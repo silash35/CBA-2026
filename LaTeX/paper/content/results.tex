@@ -1,12 +1,13 @@
 \section{Resultados e Discussão}
 
-A Figura~\ref{fig:nmpc-benchmark} mostra que todos os tempos de execução permaneceram abaixo de 800 ms, significativamente inferior ao período de amostragem de 10 segundos.
-As medições incluem tanto o tempo de processamento do controlador quanto o atraso associado à comunicação de dados entre o Raspberry Pi e o TankSim.
+A Figura~\ref{fig:nmpc-benchmark} mostra que o tempo máximo de resposta utilizando o modelo fenomenológico simulado no \textit{SciPy} foi de 1,52 s, enquanto, com o uso da PIRNN, esse valor foi reduzido para 0,84 s.
+Ambos os casos permanecem significativamente abaixo do período de amostragem de 10 segundos.
+Além disso, não foi observada alteração perceptível nas curvas de resposta do sistema ao substituir o modelo fenomenológico pela PIRNN.
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=0.40\textwidth]{hil-pirnn-nmpc-duration.png}
-  \caption{Histograma dos tempos de execução das requisições no Raspberry Pi.}
+  \includegraphics[width=0.40\textwidth]{benchmark-duration.png}
+  \caption{Boxplot dos tempos de resposta das requisições ao Raspberry Pi, comparando o uso do modelo fenomenológico (\textit{SciPy}) e da PIRNN.}
   \label{fig:nmpc-benchmark}
 \end{figure}
 
@@ -24,18 +25,14 @@ As medições incluem tanto o tempo de processamento do controlador quanto o atr
   \label{fig:mismatch}
 \end{figure*}
 
-Além do desempenho, avaliou-se a robustez do sistema de controle frente a perturbações nas medições e à ausência de sinais dos sensores.
-Como mostrado na Figura~\ref{fig:hil-pirnn}, o controlador manteve operação estável mesmo na presença de ruído.
+Quanto à robustez, o controlador manteve operação estável mesmo na presença de ruído, como mostrado na Figura~\ref{fig:hil-pirnn}.
 Quando as medições foram interrompidas, o NMPC continuou operando adequadamente ao utilizar as predições da PIRNN em modo de retroalimentação.
-Verificou-se também que, em todas as execuções, o otimizador reportou sucesso, indicando convergência sem violação das restrições.
+Em todas as execuções, o otimizador reportou sucesso, indicando convergência sem violação das restrições.
 
 % Local original de hil-pirnn
 
-Em seguida, para testar a robustez do NMPC frente a incertezas de modelagem, foi introduzido um \textit{mismatch} intencional entre a planta e a PIRNN, alterando-se os parâmetros $\alpha_1$ e $\alpha_2$ da planta simulada para 0,50 e 0,40, respectivamente.
-Como mostrado na Figura~\ref{fig:mismatch}, enquanto as medições permaneceram disponíveis, o termo integrador $\mathbf{d}$ compensou adequadamente a diferença entre o modelo interno usado pelo NMPC e a planta, permitindo que a variável controlada ($h_2$) continuasse rastreando o \textit{setpoint}.
-Entretanto, após a interrupção do envio das medições, o Raspberry Pi deixou de receber as informações necessárias para atualizar o termo integrador.
-Nessa condição, a PIRNN passou a operar exclusivamente em modo de retroalimentação, e o desvio entre modelo e planta tornou-se progressivamente evidente, resultando no afastamento da variável controlada em relação ao \textit{setpoint} (\textit{offset}).
-Quando o envio das medições foi restabelecido, o termo integrador voltou a ser atualizado e o controlador recuperou a capacidade de compensar o erro de modelagem, fazendo com que a planta retornasse gradualmente ao rastreamento do \textit{setpoint}.
+No cenário de \textit{mismatch}, como mostrado na Figura~\ref{fig:mismatch}, enquanto as medições permaneceram disponíveis, o termo integrador $\mathbf{d}$ compensou adequadamente a diferença entre o modelo interno usado pelo NMPC e a planta, permitindo que a variável controlada ($h_2$) continuasse rastreando o \textit{setpoint}.
+Entretanto, após a interrupção das medições, sem atualização do termo corretivo, o desvio entre modelo e planta tornou-se progressivamente evidente, resultando em offset da variável controlada. Com a retomada das medições, o controlador recuperou gradualmente a capacidade de rastreamento.
 Para evidenciar esse efeito, o ensaio foi realizado sem adição de ruído.
 
 % Local original de fig:mismatch

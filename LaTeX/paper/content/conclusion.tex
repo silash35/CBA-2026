@@ -1,20 +1,24 @@
 \section{Considerações finais}
 
-Este trabalho demonstrou o embarque, em um Raspberry Pi, de um controlador NMPC baseado em uma PIRNN para o controle de um sistema não linear de dois tanques esféricos, em uma arquitetura \textit{hardware-in-the-loop}.
+Este trabalho demonstrou o embarque de um controlador NMPC baseado em uma PIRNN em um Raspberry Pi para o controle de um sistema não linear de dois tanques esféricos em arquitetura \textit{hardware-in-the-loop}.
 A PIRNN foi empregada simultaneamente como modelo interno do NMPC e como analisador virtual, permitindo a manutenção do controle mesmo na ausência de medições.
 
-Os resultados obtidos indicam que o Raspberry Pi operou com ampla margem computacional para a execução do NMPC em tempo real, mantendo todos os tempos de processamento muito abaixo do período de amostragem adotado.
-Essa margem sugere que a estratégia pode ser implementada em plataformas de menor custo, motivando estudos futuros voltados à avaliação em dispositivos com recursos computacionais ainda mais limitados.
+Os testes de desempenho confirmaram que a PIRNN reduz o tempo máximo de execução, os quais podem representar potenciais gargalos em aplicações em tempo real, em relação ao modelo fenomenológico.
+No entanto, observa-se que, em ambos os casos, os tempos de processamento permanecem significativamente abaixo do período de amostragem de 10 segundos, de modo que, para o sistema em estudo, o ganho computacional não se traduz em uma limitação prática que justifique, por si só, a substituição do modelo.
 % Destaca-se que o principal fator de demanda computacional é a resolução repetitiva do problema de otimização do NMPC, uma vez que a própria PIRNN já foi previamente embarcada em um Arduino UNO, conforme demonstrado em \cite{araujo_2025}.
+
+Ainda assim, espera-se que, em sistemas com modelos fenomenológicos de maior ordem e maior custo computacional, essa diferença se torne mais expressiva.
+Nesse contexto, a utilização de modelos baseados em redes neurais pode representar uma alternativa mais vantajosa.
+A investigação desse cenário é deixada como perspectiva para trabalhos futuros.
 
 Os testes de robustez demonstraram que o NMPC manteve o controle da planta mesmo na presença de ruído nas medições.
 A boa qualidade de rastreamento observada indica que a fidelidade da PIRNN como modelo interno foi suficiente para sustentar o desempenho do controlador.
 Além disso, ao atuar como analisador virtual, a rede contribuiu para a atenuação dos efeitos do ruído e para a continuidade da operação em cenários de falha dos sensores, reforçando a robustez da abordagem proposta.
 
-Em relação à presença de incertezas de modelagem, os ensaios com \textit{mismatch} intencional mostraram que, mesmo quando o modelo interno não representa perfeitamente a planta, o NMPC consegue manter o rastreamento adequado enquanto as medições permanecerem disponíveis, graças à atuação do termo integrador.
+Os ensaios com \textit{mismatch} mostraram que o termo integrador compensa eficazmente erros de modelagem enquanto as medições estiverem disponíveis.
 Esse resultado é relevante, pois, embora a PIRNN represente adequadamente a dinâmica do processo, todo modelo está sujeito a degradação ao longo do tempo.
 
 Entretanto, na condição extrema em que coexistiram simultaneamente um modelo defasado e a ausência de medições, impedindo a atualização do termo corretivo, um desvio permanente ocorreu.
 Isso mostra que, em cenários prolongados de degradação do modelo, a reidentificação da planta e o retreinamento da rede são recomendados para preservar o desempenho do controle.
 
-Por fim, conclui-se que a abordagem apresentada constitui uma solução viável e robusta para a implementação de controle preditivo avançado em plataformas embarcadas, indicando potencial para aplicação futura em sistemas físicos reais.
+Por fim, conclui-se que a abordagem apresentada constitui uma solução viável e robusta para a implementação de controle preditivo avançado em plataformas embarcadas, com potencial de extensão a processos de maior complexidade.

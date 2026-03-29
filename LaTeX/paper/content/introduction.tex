@@ -3,7 +3,7 @@
 % 1. Introdução ao MPC e ao Embarque de MPCs
 
 O Controle Preditivo Baseado em Modelo (\textit{Model Predictive Control} — MPC) é uma classe de algoritmos amplamente empregados na indústria por sua capacidade de lidar com sistemas MIMO e restrições operacionais \citep{sun_2023}.
-Essa estratégia utiliza um modelo do processo para prever o comportamento futuro das variáveis e, a cada instante, resolve um problema de otimização para determinar a ação de controle ótima \citep{schwenzer_2021}.
+% Essa estratégia utiliza um modelo do processo para prever o comportamento futuro das variáveis e, a cada instante, resolve um problema de otimização para determinar a ação de controle ótima \citep{schwenzer_2021}.
 
 A implementação embarcada de controladores MPC tem sido amplamente explorada na literatura.
 Por exemplo, \cite{wei_2024} desenvolveram uma estratégia de MPC implementada em um Raspberry Pi 3 para o controle de um sistema de aquecimento em edifícios, demonstrando a viabilidade de execução do controlador em plataformas embarcadas de baixo custo.
@@ -14,7 +14,7 @@ Apesar do sucesso das abordagens lineares, muitos processos industriais apresent
 
 % 3. Embarque do NMPC
 
-Entretanto, a implementação de NMPC em hardware embarcado permanece desafiadora devido à natureza não convexa do problema de otimização.
+Entretanto, a implementação de NMPC em \textit{hardware} embarcado permanece desafiadora devido à natureza não convexa do problema de otimização.
 Diante desse cenário, abordagens como o NMPC com Linearização Online Sucessiva (\textit{Successive Online Linearization NMPC} — SOL-NMPC) têm sido propostas, nas quais o modelo não linear é linearizado a cada instante, convertendo o problema em um MPC linear equivalente \citep{patne_2024}.
 
 % 4. Redes neurais e PIRNN
@@ -32,4 +32,4 @@ Como estudo de caso, considera-se um sistema de dois tanques esféricos em casca
 
 % 6. Proposta do trabalho
 
-Este estudo estende a abordagem anterior ao substituir o controlador PI por um NMPC, empregando a mesma PIRNN como modelo interno do controlador. Assim, a PIRNN atua tanto como modelo preditivo para o NMPC quanto como analisador virtual, contribuindo para a redução de ruído e para a manutenção do controle na ausência de medições. Tanto o controlador quanto o analisador virtual são implementados em plataforma embarcada, permitindo a validação da estratégia em tempo real.
+Este estudo estende a abordagem anterior ao substituir o controlador PI por um NMPC, empregando a mesma PIRNN como modelo interno do controlador. Assim, a PIRNN atua tanto como modelo preditivo para o NMPC quanto como analisador virtual, contribuindo para a redução de ruído e para a manutenção do controle na ausência de medições. Tanto o controlador quanto o analisador virtual são implementados em um Raspberry Pi, e o desempenho computacional da abordagem é comparado ao uso do modelo fenomenológico convencional, permitindo avaliar o custo-benefício da substituição em um sistema embarcado de baixo custo.
