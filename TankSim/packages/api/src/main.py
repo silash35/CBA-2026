@@ -79,7 +79,7 @@ async def nmpc_controller(model_name: str, request: Request):
 
     # Bias for offset-free control
     beta = 0.01  # Smoothing factor for bias update
-    raw = np.array([h1, h2]) - np.asarray(nn_output)
+    raw: np.ndarray = np.array([h1, h2]) - np.asarray(nn_output)
     bias = (1 - beta) * bias + beta * raw
 
     # NMPC control
@@ -87,7 +87,7 @@ async def nmpc_controller(model_name: str, request: Request):
 
     nmpc_input[:-1] = nmpc_input[1:]
     nmpc_input[-1] = np.concatenate([nn_output, [q]])
-    q, status = nmpc.solve(nmpc_input, sp, bias)
+    q, status, objective_func_calls = nmpc.solve(nmpc_input, sp, bias)
 
     # Shift history up
     nn_input[:-1] = nn_input[1:]
@@ -101,6 +101,7 @@ async def nmpc_controller(model_name: str, request: Request):
         "h2": nn_output[1],
         "q": q,
         "status": status,
+        "objective_func_calls": objective_func_calls,
     }
     print("Sending:", response)
 

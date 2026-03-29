@@ -1,42 +1,17 @@
 import time
 
 import numpy as np
-from common.lib.api import NMPC_pirnn
+from common.lib.api import NMPC_scipy as NMPC
 from common.lib.database import push
 from common.lib.simulator import simulator
 from common.types.data import Data
-
-RNG = np.random.default_rng(seed=42)
-
-
-def add_noise(h_values: list[float], noise_intensity: float) -> list[float]:
-    h = np.array(h_values)
-    noise = RNG.normal(loc=0.0, scale=noise_intensity, size=2)
-    return (h + noise).tolist()
-
-
-def get_config(t: float) -> dict:
-    if t < 250:
-        sp = 10.3644
-    elif t < 2800:
-        sp = 24.0
-    else:
-        sp = 11.0
-
-    if t < 2600:
-        switches = [True, True]
-    else:
-        switches = [False, False]
-
-    return {
-        "sp": sp,
-        "noise_intensity": 0.5,
-        "switches": switches,
-        "alfas": [0.56, 0.3],
-    }
+from lib.config import get_config, simulation_time
+from lib.utils import add_noise
 
 
 def run(t_end: float) -> None:
+    rng = np.random.default_rng(42)
+
     h_sim: list[float] = [2.9745, 10.3644]
     h_sensor: list[float] = h_sim[:]
     t: float = 0.0
@@ -56,7 +31,7 @@ def run(t_end: float) -> None:
 
         # NMPC API call
         start_time = time.perf_counter()
-        response = NMPC_pirnn(
+        response = NMPC(
             {
                 "h1": h_sensor[0] if h1_switch else None,
                 "h2": h_sensor[1] if h2_switch else None,
@@ -70,8 +45,8 @@ def run(t_end: float) -> None:
         q = response["q"]
 
         # Internal simulator step
-        h_sim = simulator.get_next_point(q, h_sim[0], h_sim[1])
-        h_sensor = add_noise(h_sim, noise_intensity)
+        h_sim = simulator.get_next_point(q, h_sim[0], h_sim[1])  # type: ignore
+        h_sensor = add_noise(h_sim, noise_intensity, rng)
 
         # Persist state
         data: Data = {
@@ -86,6 +61,7 @@ def run(t_end: float) -> None:
             "h2_API": h2_API,
             "request_duration": elapsed,
             "optimization_status": response.get("status", 0),
+            "objective_func_calls": response.get("objective_func_calls", 1),
         }
         push(data)
 
@@ -101,4 +77,4 @@ def run(t_end: float) -> None:
 
 
 if __name__ == "__main__":
-    run(1.5 * 60 * 60)
+    run(simulation_time)

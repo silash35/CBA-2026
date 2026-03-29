@@ -86,4 +86,4 @@ class NMPC:
         self.du0[:-1] = du_opt[1:]
         self.du0[-1] = du_opt[-1]
 
-        return float(u_k), res.status
+        return float(u_k), res.status, res.nfev

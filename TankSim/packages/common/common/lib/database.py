@@ -3,15 +3,15 @@ import os
 
 from common.types.data import Data
 
-data_filename = "output/data.csv"
-
-# Delete previous data
-if os.path.exists(data_filename):
-    os.remove(data_filename)
+default_filename = "output/data.csv"
 
 
-def push(data: Data):
-    with open(data_filename, mode="a", newline="", encoding="utf-8") as csv_file:
+def push(data: Data, filename: str = default_filename) -> None:
+    # Delete previous data
+    if os.path.exists(filename):
+        os.remove(filename)
+
+    with open(filename, mode="a", newline="", encoding="utf-8") as csv_file:
         fieldnames = [
             "t",
             # User inputs
@@ -27,6 +27,7 @@ def push(data: Data):
             "h2_API",
             "request_duration",
             "optimization_status",
+            "objective_func_calls",
         ]
         writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
 

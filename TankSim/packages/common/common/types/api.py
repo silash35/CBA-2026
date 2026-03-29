@@ -16,3 +16,4 @@ class ApiResponse(TypedDict):
     h2: float
     q: float
     status: NotRequired[int]
+    objective_func_calls: NotRequired[int]

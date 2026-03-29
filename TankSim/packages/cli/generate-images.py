@@ -1,18 +1,17 @@
 import matplotlib.pyplot as plt
 import pandas as pd
-import seaborn as sns
 from common.lib.simulator import simulator
 
 plt.rcParams["axes.grid"] = True
 plt.rcParams["axes.axisbelow"] = True
 
-data_name = "data"
+data_name = "pirnn-nmpc"
 data = pd.read_csv(f"output/{data_name}.csv")
 
 sensor_off_time = None
 sensor_on_time = None
 
-prev_value = True  # assumindo que começa ligado
+prev_value = True
 
 for index, value in data["h2_switch"].astype(bool).items():
     if prev_value and not value and sensor_off_time is None:
@@ -83,15 +82,3 @@ ax[1].set_xlabel("Tempo / h")
 ax[1].legend(loc="upper right")
 
 plt.savefig(f"../LaTeX/common/figures/hil-{data_name}.png")
-
-# Time taken for API response
-fig, ax = plt.subplots(figsize=(5, 3), layout="constrained", dpi=300)
-
-sns.histplot(data=data, x="request_duration", kde=True, ax=ax, stat="count", bins=30)
-ax.set_xlabel("Tempo de resposta / s")
-ax.set_ylabel("Frequência")
-
-plt.savefig(f"../LaTeX/common/figures/hil-{data_name}-duration.png")
-print(f"Max time: {max(data['request_duration']):.4f}s")
-print(f"Average time: {data['request_duration'].mean():.4f}s")
-print(f"Min time: {min(data['request_duration']):.4f}s")

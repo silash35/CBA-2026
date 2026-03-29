@@ -1,0 +1,58 @@
+import matplotlib.pyplot as plt
+import pandas as pd
+import seaborn as sns
+
+plt.rcParams["axes.grid"] = True
+plt.rcParams["axes.axisbelow"] = True
+
+scipy_data = pd.read_csv("output/benchmark-scipy.csv")
+pirnn_data = pd.read_csv("output/benchmark-pirnn.csv")
+
+# --- Response Time (Boxplot) ---
+scipy_data["solver"] = "SciPy"
+pirnn_data["solver"] = "PIRNN"
+data = pd.concat([scipy_data, pirnn_data], ignore_index=True)
+
+plt.rcParams.update({"font.size": 28})
+fig, ax = plt.subplots(figsize=(16, 6), layout="constrained")
+sns.boxplot(
+    data=data,
+    x="request_duration",
+    y="solver",
+    hue="solver",
+    legend=False,
+    palette="tab10",
+    ax=ax,
+)
+ax.set_xlabel("Tempo de resposta / s")
+ax.set_ylabel("")
+plt.savefig("../LaTeX/common/figures/benchmark-duration.png", dpi=300)
+plt.close()
+plt.rcParams.update({"font.size": 12})
+
+for solver, group in [("SciPy", scipy_data), ("PIRNN", pirnn_data)]:
+    print(f"[{solver}]")
+    print(f"  Max:  {group['request_duration'].max():.4f}s")
+    print(f"  Mean: {group['request_duration'].mean():.4f}s")
+    print(f"  Min:  {group['request_duration'].min():.4f}s")
+    print()
+
+# --- Number of Objective Function Calls (Bar chart) ---
+calls_summary = (
+    data.groupby(["solver", "objective_func_calls"]).size().reset_index(name="count")
+)
+
+fig, ax = plt.subplots(figsize=(5, 3), layout="constrained", dpi=300)
+sns.barplot(
+    data=calls_summary,
+    x="objective_func_calls",
+    y="count",
+    hue="solver",
+    palette="tab10",
+    ax=ax,
+)
+ax.set_xlabel("Número de chamadas à função objetivo")
+ax.set_ylabel("")
+ax.legend()
+plt.savefig("../LaTeX/common/figures/benchmark-calls.png")
+plt.close()

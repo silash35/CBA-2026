@@ -16,3 +16,4 @@ class Data(TypedDict):
     h2_API: float
     request_duration: float
     optimization_status: int
+    objective_func_calls: int
