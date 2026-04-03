@@ -14,22 +14,31 @@ pirnn_data["solver"] = "PIRNN"
 data = pd.concat([scipy_data, pirnn_data], ignore_index=True)
 
 plt.rcParams.update({"font.size": 28})
-fig, ax = plt.subplots(figsize=(16, 6), layout="constrained")
-sns.boxplot(
-    data=data,
-    x="request_duration",
-    y="solver",
-    hue="solver",
-    legend=False,
-    palette="tab10",
-    ax=ax,
+fig, (ax1, ax2) = plt.subplots(
+    1,
+    2,
+    figsize=(16, 5),
+    sharey=True,
+    gridspec_kw={"width_ratios": [5, 1]},
+    layout="constrained",
+    dpi=300,
 )
-ax.set_xlabel("Tempo de resposta / s")
-ax.set_ylabel("")
+
+sns.boxplot(data=data, x="request_duration", y="solver", hue="solver", gap=0.3, ax=ax1)
+ax1.set_xlim(0, 1.4)
+ax1.set_xlabel("Tempo de resposta / s")
+ax1.set_ylabel("")
+
+sns.boxplot(data=data, x="request_duration", y="solver", hue="solver", ax=ax2)
+ax2.set_xlim(1.4, data["request_duration"].max() * 1.05)
+ax2.set_xlabel("")
+ax2.set_ylabel("")
+
 plt.savefig("../LaTeX/common/figures/benchmark-duration.png", dpi=300)
 plt.close()
-plt.rcParams.update({"font.size": 12})
 
+
+plt.rcParams.update({"font.size": 12})
 for solver, group in [("SciPy", scipy_data), ("PIRNN", pirnn_data)]:
     print(f"[{solver}]")
     print(f"  Max:  {group['request_duration'].max():.4f}s")
@@ -42,7 +51,7 @@ calls_summary = (
     data.groupby(["solver", "objective_func_calls"]).size().reset_index(name="count")
 )
 
-fig, ax = plt.subplots(figsize=(5, 3), layout="constrained", dpi=300)
+fig, ax = plt.subplots(figsize=(16, 3), layout="constrained", dpi=300)
 sns.barplot(
     data=calls_summary,
     x="objective_func_calls",

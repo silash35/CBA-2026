@@ -41,6 +41,7 @@
     "Setpoint",
     "setuptools",
     "sharex",
+    "sharey",
     "SLSQP",
     "tanksim",
     "toarray",

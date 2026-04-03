@@ -82,4 +82,4 @@ def run_benchmark(t_end: float, n_runs: int = 100) -> None:
 
 
 if __name__ == "__main__":
-    run_benchmark(t_end=1.5 * 60 * 60, n_runs=1)
+    run_benchmark(t_end=1.5 * 60 * 60, n_runs=100)
