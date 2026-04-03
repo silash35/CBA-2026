@@ -3,7 +3,7 @@
 \subsection{Descrição do Sistema}
 
 Como estudo de caso, adota-se o modelo de dois tanques esféricos interligados previamente desenvolvido e validado experimentalmente em \cite{araujo_2025a}.
-O sistema é ilustrado na Figura~\ref{fig:tank-system}, onde a $q$ representa a vazão volumétrica de entrada do primeiro tanque, enquanto $h_1$ e $h_2$ representam os níveis de líquido em cada tanque.
+O sistema é ilustrado na Figura~\ref{fig:tank-system}, onde $q$ representa a vazão volumétrica de entrada do primeiro tanque, enquanto $h_1$ e $h_2$ representam os níveis de líquido em cada tanque.
 
 \begin{figure}[ht]
   \centering
@@ -22,9 +22,12 @@ Os parâmetros obtidos por identificação experimental a partir de dados da pla
 
 \subsection{Estrutura da Rede Neural Artificial}
 
-Neste trabalho, utiliza-se a mesma PIRNN apresentada em \cite{araujo_2025a} como modelo em tempo discreto do sistema dos dois tanques esféricos apresentados na Figura~\ref{fig:tank-system}. Nesse estudo anterior, a rede foi treinada a partir do modelo fenomenológico do processo e de dados gerados por simulação numérica. Os resultados obtidos indicaram que a rede consegue reproduzir adequadamente a dinâmica do sistema, além de apresentar tempo de cômputo significativamente menor que os métodos numéricos tradicionais. No presente estudo, essa PIRNN é empregada tanto como modelo interno no NMPC quanto como analisador virtual.
+Neste trabalho, utiliza-se a mesma PIRNN apresentada em \cite{araujo_2025a} como modelo em tempo discreto do sistema dos dois tanques esféricos apresentados na Figura~\ref{fig:tank-system}.
+Nesse estudo anterior, a rede foi treinada a partir do modelo fenomenológico do processo e de dados gerados por simulação numérica.
+Os resultados obtidos indicaram que a rede consegue reproduzir adequadamente a dinâmica do sistema, além de apresentar tempo de cômputo significativamente menor que os métodos numéricos tradicionais.
+No presente estudo, essa PIRNN é empregada tanto como modelo interno no NMPC quanto como analisador virtual.
 
-A PIRNN, denotada por $f_{\mathrm{PIRNN}}$, recebe como entradas os estados e as ações de controle dos dois instantes anteriores do sistema e fornece como saída a estimativa do próximo estado, conforme o mapeamento dado por
+A PIRNN, denotada por $f_{\mathrm{PIRNN}}$, recebe como entradas os estados e as ações de controle de dois instantes anteriores do sistema e fornece como saída a estimativa do próximo estado, conforme o mapeamento dado por
 \begin{equation}
   \hat{\mathbf{x}}(k+1)
   =
@@ -76,7 +79,8 @@ Define-se o vetor de saídas controladas preditas $\mathbf{y}_{\mathrm{pred}}(k)
 \end{equation}
 de modo que $\mathbf{y}_{\mathrm{pred}}(k) = [\,h_2(k)\,]$, isto é, somente o nível do segundo tanque é considerado na malha de controle.
 
-A cada instante $k$, resolve-se um problema de otimização não linear, no qual se determina a sequência ótima de incrementos de controle $\Delta \mathbf{u}_k$ que minimiza o erro de rastreamento e o esforço de controle. O problema é formulado como
+A cada instante $k$, resolve-se um problema de otimização não linear, no qual se determina a sequência ótima de incrementos de controle $\Delta \mathbf{u}_k$ que minimiza o erro de rastreamento e o esforço de controle.
+O problema é formulado como
 \begin{equation}
   \min_{\Delta \mathbf{u}_k}
   \sum_{j=1}^{H_p}
@@ -91,17 +95,19 @@ A cada instante $k$, resolve-se um problema de otimização não linear, no qual
 \end{equation}
 sujeito à equação \eqref{eq:PIRNN}, às equações \eqref{eq:state-space-x} a \eqref{eq:state-space-y}, e às seguintes relações:
 \begin{equation}
-  \mathbf{u}(k+j|k) = \mathbf{u}(k-1) + \sum_{i=0}^{j} \Delta \mathbf{u}(k+i|k), \quad 0 \le j < H_p
+  \mathbf{u}(k+j|k) = \mathbf{u}(k-1) + \sum_{i=0}^{j} \Delta \mathbf{u}(k+i|k), \quad 0 \le j < H_c
 \end{equation}
 \begin{equation}
-  \mathbf{u}_{\min} \le \mathbf{u}(k+j|k) \le \mathbf{u}_{\max}, \quad 0 \le j < H_p
+  \mathbf{u}_{\min} \le \mathbf{u}(k+j|k) \le \mathbf{u}_{\max}, \quad 0 \le j < H_c
 \end{equation}
 \begin{equation}
   \Delta \mathbf{u}(k+j|k)=0, \quad j \ge H_c,
 \end{equation}
 em que $\mathbf{Q} \succeq 0$ e $\mathbf{R} \succ 0$ são matrizes de ponderação que penalizam, respectivamente, o erro de rastreamento e o esforço de controle.
 
-Adota-se a estratégia de horizonte móvel, na qual somente o primeiro incremento de controle ótimo é aplicado ao processo, sendo o problema resolvido novamente no instante seguinte. O problema de otimização não linear é resolvido por meio do algoritmo Sequential Least Squares Programming (SLSQP), conforme implementado na biblioteca \textit{SciPy} \citep{virtanen_2020}. Os parâmetros adotados na configuração do NMPC são apresentados na Tabela~\ref{tab:nmpc_params}.
+Adota-se a estratégia de horizonte móvel, na qual somente o primeiro incremento de controle ótimo é aplicado ao processo, sendo o problema resolvido novamente no instante seguinte.
+O problema de otimização não linear é resolvido por meio de um método de \textit{Sequential Quadratic Programming} (SQP), utilizando a implementação disponível na biblioteca SciPy \citep{virtanen_2020}.
+Os parâmetros adotados na configuração do NMPC são apresentados na Tabela~\ref{tab:nmpc_params}.
 
 \input{../common/content/nmpc-params.tex}
 
@@ -114,26 +120,20 @@ Adota-se a estratégia de horizonte móvel, na qual somente o primeiro increment
 
 \subsection{Implementação no Raspberry Pi}
 
-\begin{figure}[ht]
-  \centering
-  \includegraphics[width=0.45\textwidth]{tanksim.png}
-  \caption{Captura de tela do TankSim.}
-  \label{fig:interface}
-\end{figure}
-
 O Raspberry Pi é uma família de placas caracterizada pelo baixo custo, baixo consumo energético, dimensões compactas e alta versatilidade, sendo amplamente empregada em aplicações de Internet das Coisas (\textit{Internet of Things} — IoT), robótica, domótica, automação, monitoramento de processos, além de diversas outras atividades de prototipagem e desenvolvimento tecnológico \citep{mathe_2024}.
 
 Neste trabalho, a placa escolhida para a implementação embarcada foi a Raspberry Pi 4 Model B.
 Embora apresente custo superior ao de microcontroladores simples, como o Arduino, essa escolha se justifica pela sua capacidade computacional substancialmente superior, dispondo de 8 GB de memória RAM e processador de quatro núcleos operando a 1,8 GHz.
 Esses recursos proporcionam maior margem de processamento para a execução do NMPC, cuja implementação requer a resolução repetitiva de um problema de otimização não linear em tempo real.
 
-O sistema proposto adota uma arquitetura \textit{hardware-in-the-loop} (HiL), na qual o controlador é executado em um Raspberry Pi, enquanto a dinâmica do processo é representada por uma planta virtual. O diagrama de blocos dessa arquitetura é apresentado na Figura~\ref{fig:hil-diagram}.
+O sistema proposto adota uma arquitetura \textit{hardware-in-the-loop} (HiL), na qual o controlador é executado em um Raspberry Pi, enquanto a dinâmica do processo é representada por uma planta virtual.
+O diagrama de blocos dessa arquitetura é apresentado na Figura~\ref{fig:hil-diagram}.
 
 % Local original de fig:hil-diagram
 
-A planta virtual e a interface do usuário são implementadas no \textit{software} TankSim (Figura~\ref{fig:interface}), desenvolvido para realizar a troca de dados entre a planta simulada e o Raspberry Pi. A aplicação também recebe as predições da rede neural artificial embarcada e apresenta graficamente a comparação entre valores simulados e estimados. Além disso, permite o ajuste em tempo real do \textit{setpoint} ($\mathbf{y}_{\mathrm{sp}}$) do nível $h_2$, o controle do envio dos dados simulados de nível ao Raspberry Pi e a configuração do ruído aplicado às medições.
-
-% Local original de fig:interface
+A planta virtual e a interface do usuário são implementadas no \textit{software} TankSim, desenvolvido para realizar a troca de dados entre o Raspberry Pi e a planta simulada por meio da integração numérica do modelo fenomenológico.
+A aplicação também recebe as predições da rede neural artificial embarcada e apresenta graficamente a comparação entre valores simulados e estimados.
+Além disso, permite o ajuste em tempo real do \textit{setpoint} ($\mathbf{y}_{\mathrm{sp}}$) do nível $h_2$, o controle do envio dos dados simulados de nível ao Raspberry Pi e a configuração do ruído aplicado às medições.
 
 As medições da planta simulada são enviadas ao Raspberry Pi e utilizadas como entrada para a PIRNN, que atua como um analisador virtual fornecendo as estimativas de estado empregadas pelo controlador.
 Com essas estimativas, calcula-se o erro de rastreamento ($e$), o qual é utilizado pelo controlador NMPC.
@@ -146,8 +146,11 @@ Na ausência de medições, a rede opera no modo de retroalimentação, utilizan
 
 Para avaliar o desempenho e a robustez da estratégia proposta, foram conduzidos três conjuntos de testes na arquitetura \textit{hardware-in-the-loop}.
 
-Inicialmente, foram realizados testes de desempenho computacional, nos quais se compararam os tempos de execução do NMPC utilizando o modelo fenomenológico simulado no \textit{SciPy} e a PIRNN como modelo interno. Esses testes consideram o tempo total de resposta, incluindo o processamento do controlador e a comunicação entre o Raspberry Pi e o TankSim. Para cada abordagem, foi realizada uma simulação com duração de 1,5 h, na presença de ruído de medição e perturbações no \textit{setpoint}.
+Inicialmente, foram realizados testes de desempenho computacional, nos quais se compararam os tempos de execução do NMPC utilizando o modelo fenomenológico simulado no \textit{SciPy} e a PIRNN como modelo interno.
+Esses testes consideraram o tempo total de resposta, incluindo o tempo de solução do problema de otimização e o tempo de comunicação entre o Raspberry Pi e o TankSim.
+Para cada abordagem, foram realizadas 60 simulações com duração de 1,5 h, na presença de ruído de medição e perturbações no \textit{setpoint}.
 
-Em seguida, foram conduzidos testes de robustez na presença de ruído de medição e na ausência de sinais dos sensores. Nesse cenário, avaliou-se a capacidade do controlador de manter a operação estável utilizando as predições da PIRNN em modo de retroalimentação quando as medições são interrompidas.
+Em seguida, foram conduzidos testes de robustez na presença de ruído de medição e na ausência de sinais dos sensores.
+Nesse cenário, avaliou-se a capacidade do controlador de manter a operação estável utilizando as predições da PIRNN em modo de retroalimentação quando as medições são interrompidas.
 
 Por fim, foram realizados testes com \textit{mismatch} intencional entre o modelo e a planta, introduzido por meio da alteração dos parâmetros $\alpha_1$ e $\alpha_2$ da planta simulada para 0,50 e 0,40, respectivamente, analisando a atuação do termo integrador e o comportamento durante interrupção e retomada das medições.

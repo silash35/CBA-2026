@@ -1,12 +1,12 @@
 \section{Resultados e Discussão}
 
-A Figura~\ref{fig:nmpc-benchmark} mostra que o tempo máximo de resposta utilizando o modelo fenomenológico simulado no \textit{SciPy} foi de 1,52 s, enquanto, com o uso da PIRNN, esse valor foi reduzido para 0,84 s.
-Ambos os casos permanecem significativamente abaixo do período de amostragem de 10 segundos.
+A Figura~\ref{fig:nmpc-benchmark} mostra que, em ambos os casos, a maioria dos tempos de resposta situou-se bem abaixo do período de amostragem de 10 s, com tempos médios de 0,30 s para o modelo fenomenológico simulado no \textit{SciPy} e 0,13 s para a PIRNN.
+A diferença mais expressiva entre as abordagens foi observada nos valores máximos, com o \textit{SciPy} atingindo 4,44 s, contra 1,51 s da PIRNN.
 Além disso, não foi observada alteração perceptível nas curvas de resposta do sistema ao substituir o modelo fenomenológico pela PIRNN.
 
 \begin{figure}[ht]
   \centering
-  \includegraphics[width=0.40\textwidth]{benchmark-duration.png}
+  \includegraphics[width=0.48\textwidth]{benchmark-duration.png}
   \caption{Boxplot dos tempos de resposta das requisições ao Raspberry Pi, comparando o uso do modelo fenomenológico (\textit{SciPy}) e da PIRNN.}
   \label{fig:nmpc-benchmark}
 \end{figure}
@@ -14,7 +14,7 @@ Além disso, não foi observada alteração perceptível nas curvas de resposta 
 \begin{figure*}
   \centering
   \includegraphics[width=0.75\textwidth]{hil-pirnn-nmpc.png}
-  \caption{Comparação entre os níveis medidos da planta simulada (com adição de ruído) e as estimativas fornecidas pela PIRNN embarcada após perturbações no setpoint. A linha preta ponto-traço vertical indica o instante de interrupção do envio das medições, a partir do qual a PIRNN passa a operar em modo de retroalimentação.}
+  \caption{Comparação entre os níveis medidos da planta simulada (com adição de ruído) e as estimativas fornecidas pela PIRNN embarcada após perturbações no \textit{setpoint}. A linha preta ponto-traço vertical indica o instante de interrupção do envio das medições, a partir do qual a PIRNN passa a operar em modo de retroalimentação.}
   \label{fig:hil-pirnn}
 \end{figure*}
 
@@ -26,13 +26,16 @@ Além disso, não foi observada alteração perceptível nas curvas de resposta 
 \end{figure*}
 
 Quanto à robustez, o controlador manteve operação estável mesmo na presença de ruído, como mostrado na Figura~\ref{fig:hil-pirnn}.
-Quando as medições foram interrompidas, o NMPC continuou operando adequadamente ao utilizar as predições da PIRNN em modo de retroalimentação.
+Quando as medições foram interrompidas, o NMPC continuou operando corretamente ao utilizar as predições da PIRNN em modo de retroalimentação.
 Em todas as execuções, o otimizador reportou sucesso, indicando convergência sem violação das restrições.
 
 % Local original de hil-pirnn
 
 No cenário de \textit{mismatch}, como mostrado na Figura~\ref{fig:mismatch}, enquanto as medições permaneceram disponíveis, o termo integrador $\mathbf{d}$ compensou adequadamente a diferença entre o modelo interno usado pelo NMPC e a planta, permitindo que a variável controlada ($h_2$) continuasse rastreando o \textit{setpoint}.
-Entretanto, após a interrupção das medições, sem atualização do termo corretivo, o desvio entre modelo e planta tornou-se progressivamente evidente, resultando em offset da variável controlada. Com a retomada das medições, o controlador recuperou gradualmente a capacidade de rastreamento.
+
+Entretanto, após a interrupção das medições, o controlador passou a operar em modo de retroalimentação, sem atualização do termo corretivo.
+Nessa condição, embora o controlador mantivesse o rastreamento segundo as estimativas da PIRNN, a saída da planta desviou-se do \textit{setpoint}.
+Com a retomada das medições, a discrepância entre as estimativas da PIRNN e a dinâmica da planta foi corrigida e a saída da planta convergiu gradualmente para o \textit{setpoint}.
 Para evidenciar esse efeito, o ensaio foi realizado sem adição de ruído.
 
 % Local original de fig:mismatch

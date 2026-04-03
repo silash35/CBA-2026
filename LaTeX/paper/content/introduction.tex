@@ -2,34 +2,40 @@
 
 % 1. Introdução ao MPC e ao Embarque de MPCs
 
-O Controle Preditivo Baseado em Modelo (\textit{Model Predictive Control} — MPC) é uma classe de algoritmos amplamente empregados na indústria por sua capacidade de lidar com sistemas MIMO e restrições operacionais \citep{sun_2023}.
+O Controle Preditivo Baseado em Modelo (\textit{Model Predictive Control} — MPC) é uma classe de algoritmos amplamente empregada na indústria por sua capacidade de lidar com sistemas MIMO e restrições operacionais \citep{sun_2023}.
 % Essa estratégia utiliza um modelo do processo para prever o comportamento futuro das variáveis e, a cada instante, resolve um problema de otimização para determinar a ação de controle ótima \citep{schwenzer_2021}.
 
-A implementação embarcada de controladores MPC tem sido amplamente explorada na literatura.
+A implementação embarcada de controladores MPC lineares tem sido amplamente explorada na literatura.
 Por exemplo, \cite{wei_2024} desenvolveram uma estratégia de MPC implementada em um Raspberry Pi 3 para o controle de um sistema de aquecimento em edifícios, demonstrando a viabilidade de execução do controlador em plataformas embarcadas de baixo custo.
 
 % 2. Vantagens do NMPC
 
-Apesar do sucesso das abordagens lineares, muitos processos industriais apresentam dinâmicas fortemente não lineares. Nesse contexto, o Controle Preditivo Baseado em Modelo Não Linear (\textit{Nonlinear Model Predictive Control} — NMPC) surge como uma alternativa que permite incorporar explicitamente os efeitos não lineares da dinâmica do sistema, melhorando o desempenho de rastreamento em cenários com fortes não linearidades \citep{zhang_2025}.
+Apesar do sucesso das abordagens lineares, muitos processos industriais apresentam dinâmicas fortemente não lineares.
+Nesse contexto, o Controle Preditivo Baseado em Modelo Não Linear (\textit{Nonlinear Model Predictive Control} — NMPC) surge como uma alternativa que permite incorporar explicitamente os efeitos não lineares da dinâmica do sistema, melhorando o desempenho de rastreamento na presença de perturbações expressivas \citep{zhang_2025}.
 
 % 3. Embarque do NMPC
 
 Entretanto, a implementação de NMPC em \textit{hardware} embarcado permanece desafiadora devido à natureza não convexa do problema de otimização.
-Diante desse cenário, abordagens como o NMPC com Linearização Online Sucessiva (\textit{Successive Online Linearization NMPC} — SOL-NMPC) têm sido propostas, nas quais o modelo não linear é linearizado a cada instante, convertendo o problema em um MPC linear equivalente \citep{patne_2024}.
+Diante desse cenário, abordagens como o NMPC com Linearização Sucessiva (\textit{Successive Online Linearization NMPC} — SOL-NMPC) têm sido propostas, nas quais o modelo não linear é linearizado a cada instante, convertendo o problema em um MPC linear equivalente \citep{patne_2024}.
 
 % 4. Redes neurais e PIRNN
 
-Paralelamente, redes neurais artificiais têm se consolidado como modelos substitutos do processo, uma vez que podem aproximar dinâmicas altamente não lineares e realizar predições com baixo custo computacional \citep{wu_2025a,lawrynczuk_2025}.
+Paralelamente, redes neurais artificiais têm se consolidado como modelos substitutos do processo, uma vez que podem aproximar dinâmicas não lineares e realizar predições com baixo custo computacional \citep{wu_2025a,lawrynczuk_2025}.
 Entretanto, modelos puramente \textit{black-box} apresentam limitações associadas à baixa interpretabilidade e à dependência de grandes volumes de dados confiáveis, características apontadas por \cite{dobbelaere_2021} como fraquezas relevantes para a adoção de técnicas de aprendizado de máquina na engenharia química.
 
 Como forma de contornar essas limitações, as Redes Neurais Fenomenologicamente Informadas (\textit{Physics-Informed Neural Networks} — PINNs) surgem como uma metodologia de treinamento capaz de proporcionar maior acurácia preditiva, melhor interpretabilidade física e menor dependência de dados experimentais, ao incorporar o conhecimento fenomenológico do processo diretamente na função de custo e penalizar previsões que violem as leis físicas conhecidas \citep{karniadakis_2021}.
-Como desdobramento, as Redes Neurais Recorrentes Fenomenologicamente Informadas (\textit{Physics-Informed Recurrent Neural Networks} — PIRNNs) estendem essa abordagem ao aprimorar a capacidade de capturar dependências temporais, sendo particularmente adequadas para sistemas dinâmicos, como demonstrado em \cite{zheng_2023} no controle de um reator continuamente agitado (CSTR).
+Como desdobramento, as Redes Neurais Recorrentes Fenomenologicamente Informadas (\textit{Physics-Informed Recurrent Neural Networks} — PIRNNs) estendem essa abordagem ao aprimorar a capacidade de capturar dependências temporais.
+Essas redes são particularmente adequadas para sistemas dinâmicos, como demonstrado em \cite{zheng_2023} no controle de um reator continuamente agitado (CSTR) por meio da incorporação de uma PIRNN em uma estratégia de MPC.
 
 % 5. Trabalho anterior
 
-Em \cite{araujo_2025a}, investigou-se o uso de PIRNNs para o controle de sistemas dinâmicos, com ênfase na implementação em plataformas embarcadas de baixo custo.
-Como estudo de caso, considera-se um sistema de dois tanques esféricos em cascata, no qual a PIRNN foi empregada como analisador virtual de nível para atuar em conjunto com um controlador PI. Esse arranjo mostrou-se robusto a ruídos e falhas de sensores, mantendo o desempenho do controle mesmo na ausência de medições confiáveis. Adicionalmente, o embarque do modelo em um microcontrolador Arduino UNO demonstrou a viabilidade de execução em tempo real em hardware embarcado.
+Nessa linha, em \cite{araujo_2025a}, investigou-se o uso de PIRNNs para o controle de sistemas dinâmicos, com ênfase na implementação em plataformas embarcadas de baixo custo.
+Como estudo de caso, considerou-se um sistema de dois tanques esféricos em cascata, no qual a PIRNN foi empregada como analisador virtual de nível para atuar em conjunto com um controlador PI.
+Esse arranjo mostrou-se robusto a ruídos e falhas de sensores, mantendo o desempenho do controle mesmo na ausência de medições confiáveis.
+Adicionalmente, o embarque do modelo em um microcontrolador Arduino UNO demonstrou a viabilidade de execução em tempo real em hardware embarcado.
 
 % 6. Proposta do trabalho
 
-Este estudo estende a abordagem anterior ao substituir o controlador PI por um NMPC, empregando a mesma PIRNN como modelo interno do controlador. Assim, a PIRNN atua tanto como modelo preditivo para o NMPC quanto como analisador virtual, contribuindo para a redução de ruído e para a manutenção do controle na ausência de medições. Tanto o controlador quanto o analisador virtual são implementados em um Raspberry Pi, e o desempenho computacional da abordagem é comparado ao uso do modelo fenomenológico convencional, permitindo avaliar o custo-benefício da substituição em um sistema embarcado de baixo custo.
+Este estudo estende a abordagem anterior ao substituir o controlador PI por um NMPC, empregando a mesma PIRNN como modelo interno do controlador.
+Assim, a PIRNN atua tanto como modelo preditivo para o NMPC quanto como analisador virtual, contribuindo para a redução de ruído e para a manutenção do controle na ausência de medições.
+Tanto o controlador quanto o analisador virtual são implementados em um Raspberry Pi, e o desempenho computacional da abordagem é comparado ao uso do modelo fenomenológico convencional, permitindo avaliar o custo-benefício dessa substituição em uma plataforma embarcada de baixo custo.

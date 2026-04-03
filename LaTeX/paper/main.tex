@@ -29,32 +29,32 @@
 \selectlanguage{brazilian}
 
 \begin{frontmatter}
-  \title{Embarque de NMPC Baseado em Rede Neural Recorrente Fenomenologicamente Informada Aplicado a Tanques Esféricos}
+  \title{Embarque de NMPC Baseado em Rede Neural Artificial Recorrente Fenomenologicamente Informada Aplicado a Tanques Esféricos}
 
   \author[poli-ufba]{Silas H. A. Araújo}
-  \author[poli-ufba]{Leonardo S. de Souza}
   \author[poli-ufba]{Raony M. Fontes}
   \author[poli-ufba]{Márcio A. F. Martins}
 
-  \address[poli-ufba]{Escola Politécnica, Universidade Federal da Bahia, BA, (e-mails: silasaraujo@ufba.br; lssouza@ufba.br; raony@ufba.br; marciomartins@ufba.br)}
+  \address[poli-ufba]{Escola Politécnica, Universidade Federal da Bahia, BA, (e-mails: silasaraujo@ufba.br; raony@ufba.br; marciomartins@ufba.br)}
 
   \selectlanguage{english}
   \renewcommand{\abstractname}{{\bf Abstract:~}}
   \begin{abstract}
-    Nonlinear Model Predictive Control (NMPC) is effective for systems with strong nonlinearities, but its high computational cost hinders embedded implementation.
+    Nonlinear Model Predictive Control (NMPC) is effective for systems with strong nonlinearities, but its computational cost hinders embedded implementation.
     Artificial neural networks can make NMPC faster when used as an internal model.
-    This work investigates the use of Physics-Informed Recurrent Neural Networks (PIRNN) as an internal model of an NMPC for controlling two spherical tanks in cascade, implemented on Raspberry Pi.
+    This work investigates the use of Physics-informed recurrent neural networks (PIRNNs) as the internal model of an NMPC to control the liquid level in a system of two spherical tanks in cascade, implemented on a Raspberry Pi.
     The PIRNN acts simultaneously as a predictive model and virtual analyzer, maintaining control even without available measurements.
-    Hardware-in-the-loop validation indicated reduced execution times with the PIRNN, although both approaches present ample margin relative to the sampling period. The NMPC achieved adequate setpoint tracking under measurement noise and sensor failure, while intentional mismatch tests demonstrated effective compensation of modeling uncertainties via an integral term, with limitations under the simultaneous absence of measurements.
+    Validation in a hardware-in-the-loop architecture indicated a reduction in execution times when using the PIRNN compared to the phenomenological model, although both approaches presented times lower than the sampling period.
+    The NMPC controller achieved adequate setpoint tracking under measurement noise and sensor failure, while intentional mismatch tests demonstrated effective compensation of modeling uncertainties via an integral term, with limitations under the simultaneous absence of measurements.
 
     \vskip 1mm
     \selectlanguage{brazilian}
-    {\noindent \bf Resumo}: O Controle Preditivo Baseado em Modelo Não Linear (NMPC) é eficaz para sistemas com fortes não linearidades, porém seu elevado custo computacional dificulta a implementação embarcada.
+    {\noindent \bf Resumo}: O Controle Preditivo Baseado em Modelo Não Linear (NMPC) é eficaz para sistemas com fortes não linearidades, porém seu custo computacional dificulta a implementação embarcada.
     Redes neurais artificiais podem tornar o NMPC mais rápido ao serem usadas como modelo interno.
-    Este trabalho investiga o uso de Redes Neurais Recorrentes Fenomenologicamente Informadas (PIRNN) como modelo interno de um NMPC para controle de dois tanques esféricos em cascata, implementado em Raspberry Pi.
+    Este trabalho investiga o uso de Redes Neurais Recorrentes Fenomenologicamente Informadas (PIRNN) como modelo interno de um NMPC para controlar o nível de líquido em um sistema de dois tanques esféricos em cascata, implementado em um Raspberry Pi.
     A PIRNN atua simultaneamente como modelo preditivo e analisador virtual, mantendo o controle mesmo na ausência de medições.
-    A validação em arquitetura \textit{hardware-in-the-loop} indicou redução nos tempos de execução com o uso da PIRNN, embora ambas as abordagens apresentem ampla margem em relação ao período de amostragem.
-    O NMPC apresentou rastreamento adequado do \textit{setpoint} sob ruído e falha de sensores, enquanto ensaios com \textit{mismatch} evidenciaram compensação eficaz de incertezas de modelagem via termo integrador, com limitações na ausência simultânea de medições.
+    A validação em arquitetura \textit{hardware-in-the-loop} indicou redução nos tempos de execução com o uso da PIRNN em comparação ao modelo fenomenológico, embora ambas as abordagens tenham apresentado tempos inferiores ao período de amostragem.
+    O controlador NMPC apresentou rastreamento adequado do \textit{setpoint} sob ruído e falha de sensores, enquanto ensaios com \textit{mismatch} evidenciaram compensação eficaz de incertezas de modelagem via termo integrador, com limitações na ausência simultânea de medições.
   \end{abstract}
 
   \selectlanguage{english}
@@ -64,7 +64,7 @@
 
     \vskip 1mm
     \selectlanguage{brazilian}
-    {\noindent\it Palavras-chave:} Controle Preditivo Baseado em Modelo Não Linear; Redes Neurais Recorrentes Fenomenologicamente Informadas; Sistemas Embarcados; Analisador Virtual; Hardware-in-the-loop.
+    {\noindent\it Palavras-chave:} Controle Preditivo Baseado em Modelo Não Linear; Redes Neurais Recorrentes Fenomenologicamente Informadas; Sistemas Embarcados; Analisador Virtual; \textit{Hardware-in-the-loop}.
   \end{keyword}
 
   \selectlanguage{brazilian}
@@ -80,7 +80,7 @@
 \input{content/conclusion}
 
 \section*{Agradecimentos}
-Os autores gostariam de agradecer ao apoio financeiro do Programa de Recursos Humanos da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), no âmbito do Programa de Recursos Humanos para Descarbonização e Transformação Digital para a Indústria de Petróleo e Gás (PRH 41/UFBA).
+Os autores agradecem o apoio financeiro da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), através do Programa de Recursos Humanos em Descarbonização e Transformação Digital para Indústria de Petróleo e Gás da Universidade Federal da Bahia (PRH 41/UFBA), sob a gestão da Fundação de Amparo à Pesquisa do Estado de São Paulo (FAPESP), processo n.$^{\circ}$ 2025/03627-1.
 
 \bibliography{../common/bibliography.bib}
 
