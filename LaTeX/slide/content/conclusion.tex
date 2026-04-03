@@ -2,13 +2,11 @@
 
 \begin{frame}{Considerações finais}
   \begin{itemize}
-    \item O NMPC baseado em PIRNN foi executado em tempo real no Raspberry Pi, com tempos de processamento bem menores que o período de amostragem.
+    \item O NMPC com PIRNN operou em tempo real, com menor tempo máximo de execução e desempenho comparável ao modelo fenomenológico.
 
-    \item A PIRNN atuou simultaneamente como modelo interno e analisador virtual, permitindo a continuidade do controle mesmo na ausência de medições.
+    \item A PIRNN manteve a operação estável na presença de ruído e ausência de medições, enquanto o termo integrador compensou o \textit{mismatch} entre modelo e planta.
 
-    \item O controlador manteve bom desempenho na presença de ruído e termo integrador compensou incertezas de modelagem, evidenciando a robustez da abordagem.
-
-    \item Na ausência simultânea de medições e com modelo defasado, observou-se \textit{offset}, indicando a necessidade de reidentificação do modelo.
+    \item Na ausência simultânea de medições e com modelo defasado, observou-se discrepância entre a planta e as estimativas da PIRNN, indicando a necessidade de reidentificação do modelo.
 
     \item A abordagem constitui uma solução viável para aplicação em sistemas embarcados de baixo custo, indicando potencial para aplicação futura em sistemas físicos reais.
   \end{itemize}

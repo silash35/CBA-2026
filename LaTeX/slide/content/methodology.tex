@@ -1,5 +1,7 @@
 \section{Metodologia}
 
+\subsection{Sistema dos Tanques}
+
 \begin{frame}{Problema Exemplo}
   \begin{columns}
     \column{0.5\textwidth}
@@ -10,7 +12,7 @@
       \label{fig:tank-system}
     \end{figure}
     \column{0.5\textwidth}
-    \begin{block}{Sistema de equações diferenciais dos tanques}
+    \begin{block}{Sistema de equações diferenciais dos tanques \parencite{araujo_2025a}}
       \input{../common/content/tank-equations.tex}
       \vspace{0cm}
     \end{block}
@@ -21,14 +23,62 @@
   \input{../common/content/tank-params.tex}
 \end{frame}
 
+\begin{frame}{Variáveis do Sistema}
+  \begin{block}{Vetor de estados}
+    \begin{equation}
+      \mathbf{x}(k) = \begin{bmatrix} h_1(k) \\ h_2(k) \end{bmatrix} \in \mathbb{R}^{2}
+    \end{equation}
+    onde $h_1(k)$ e $h_2(k)$ são os níveis medidos dos tanques no instante discreto $k$.
+  \end{block}
+  \vspace{0.4em}
+  \begin{block}{Vetor de entrada}
+    \begin{equation}
+      \mathbf{u}(k) = \bigl[\, q(k) \,\bigr] \in \mathbb{R}
+    \end{equation}
+    onde $q(k)$ é a vazão volumétrica manipulada aplicada ao sistema.
+  \end{block}
+\end{frame}
+
+\subsection{Hardware-in-the-loop}
+
+\begin{frame}
+  \begin{figure}
+    \centering
+    \only<1>{\resizebox{0.98\textwidth}{!}{\input{../common/figures/hil-diagram/slide-normal.tex}}}%
+    \only<2>{\resizebox{0.98\textwidth}{!}{\input{../common/figures/hil-diagram/slide-loop.tex}}}%
+    \caption{Diagrama de blocos da arquitetura \textit{hardware-in-the-loop} proposta.}
+  \end{figure}
+\end{frame}
+
+\begin{frame}{O \textit{TankSim}}
+  \begin{columns}
+    \column{0.6\textwidth}
+    \begin{figure}
+      \centering
+      \includegraphics[width=\textwidth]{tanksim.png}
+      \caption{Captura de tela do \textit{TankSim}.}
+    \end{figure}
+    \column{0.4\textwidth}
+    O software \textit{TankSim} foi desenvolvido para:
+    \begin{itemize}
+      \item simular e manipular o funcionamento da planta;
+      \item realizar a comunicação com o Raspberry Pi 4;
+      \item atuar como \textit{Human-Machine Interface} (HMI), permitindo a visualização de todas as variáveis de interesse do sistema.
+    \end{itemize}
+  \end{columns}
+\end{frame}
+
+\subsection{PIRNN}
+
 \begin{frame}{PIRNN}
   \begin{figure}
     \centering
-    {\tikzset{every node/.append style={font=\large}}
-    \resizebox{0.9\textwidth}{!}{\input{../common/figures/pirnn-diagram.tex}}}
-    \caption{Representação esquemática da PIRNN.}
+    \resizebox{0.95\textwidth}{!}{\input{../common/figures/pirnn-training.tex}}
+    \caption{Representação esquemática da PIRNN e seu processo de treinamento.}
   \end{figure}
 \end{frame}
+
+\subsection{NMPC}
 
 \begin{frame}{Correção das Predições}
   \begin{itemize}
@@ -59,26 +109,26 @@
 
 \begin{frame}{Problema de Otimização NMPC}
   \begin{equation}
-    \min_{\Delta \mathbf{u}}
+    \min_{\Delta \mathbf{u}_k}
     \sum_{j=1}^{H_p}
     \left\|
-    \mathbf{y}_{\mathrm{pred}}(k+j \mid k) - \mathbf{y}_{\mathrm{sp}}
+    \mathbf{y}_{\mathrm{pred}}(k+j|k) - \mathbf{y}_{\mathrm{sp}}
     \right\|_{\mathbf{Q}}^{2}
     +
     \sum_{j=0}^{H_c-1}
     \left\|
-    \Delta \mathbf{u}(k+j\mid k)
+    \Delta \mathbf{u}(k+j|k)
     \right\|_{\mathbf{R}}^{2}
   \end{equation}
   Sujeito à dinâmica da PIRNN, às equações \eqref{eq:state-space-x} a \eqref{eq:state-space-y} e a:
   \begin{equation}
-    \mathbf{u}(k+j) = \mathbf{u}(k-1) + \sum_{i=0}^{j} \Delta \mathbf{u}(k+i)
+    \mathbf{u}(k+j|k) = \mathbf{u}(k-1) + \sum_{i=0}^{j} \Delta \mathbf{u}(k+i|k), \quad 0 \le j < H_c
   \end{equation}
   \begin{equation}
-    \mathbf{u}_{\min} \le \mathbf{u}(k+j) \le \mathbf{u}_{\max}
+    \mathbf{u}_{\min} \le \mathbf{u}(k+j|k) \le \mathbf{u}_{\max}, \quad 0 \le j < H_c
   \end{equation}
   \begin{equation}
-    \Delta \mathbf{u}(k+j)=0, \quad j \ge H_c
+    \Delta \mathbf{u}(k+j|k)=0, \quad j \ge H_c
   \end{equation}
 \end{frame}
 
@@ -87,13 +137,4 @@
     \centering
     \input{../common/content/nmpc-params.tex}
   \end{table}
-\end{frame}
-
-\begin{frame}
-  \begin{figure}
-    \centering
-    \resizebox{\textwidth}{!}{\input{../common/figures/hil-diagram/normal.tex}}
-    \caption{Diagrama de blocos da arquitetura \textit{hardware-in-the-loop} proposta.}
-    \label{fig:hil-diagram}
-  \end{figure}
 \end{frame}

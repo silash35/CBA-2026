@@ -1,18 +1,31 @@
 \section{Introdução}
 
-\begin{frame}{Introdução}
-  \begin{block}{Objetivos}
+\begin{frame}
+  \begin{block}{Contexto}
     \begin{itemize}
-      \item Investigar Redes Neurais Recorrentes Fenomenologicamente Informadas (PIRNNs) aplicadas ao controle NMPC \parencite{karniadakis_2021,zheng_2023}.
-      \item Utilizar a PIRNN como modelo do controlador e analisador virtual do processo.
-      \item Implementar e avaliar a estratégia em hardware embarcado de baixo custo.
+      \item MPCs são amplamente utilizados na indústria \parencite{schwenzer_2021}.
+      \item Em processos não lineares e com perturbações expressivas, o NMPC oferece melhor desempenho, porém com um maior custo computacional.
+      \item Esse custo dificulta a implementação em \textit{hardware} embarcado, limitando a aplicação em tempo real.
     \end{itemize}
   \end{block}
-  \begin{block}{Relevância}
+  \begin{block}{Estratégias Existentes}
     \begin{itemize}
-      \item MPCs são amplamente usados por lidar com restrições e sistemas multivariáveis \parencite{schwenzer_2021}.
-      \item PIRNNs apresentam vantagens em relação às soluções numéricas tradicionais e às redes neurais convencionais \parencite{karniadakis_2021}.
-      \item Hardware embarcado de baixo custo amplia a aplicação prática \parencite{wei_2024}.
+      \item Redes neurais artificiais são usadas como modelos substitutos por aproximarem dinâmicas não lineares com menor custo computacional \parencite{wu_2025a,lawrynczuk_2025}.
+      \item Entretanto, esses modelos apresentam baixa interpretabilidade e alta dependência de grandes volumes de dados \parencite{dobbelaere_2021}.
+      \item PIRNNs incorporam conhecimento físico ao treinamento, aumentando a acurácia e reduzindo a dependência de dados \parencite{karniadakis_2021,zheng_2023}.
     \end{itemize}
   \end{block}
+\end{frame}
+
+\begin{frame}{Objetivos}
+  \begin{enumerate}
+    \item \textbf{Investigar} o uso de PIRNNs como modelo interno do NMPC e como \textbf{analisador virtual}, visando atenuar ruído e tolerar falhas de medição.
+    \item \textbf{Implementar} o controlador NMPC-PIRNN em um \textbf{Raspberry~Pi~4}, hardware embarcado de baixo custo.
+    \item \textbf{Avaliar} o desempenho da abordagem em três frentes:
+          \begin{itemize}
+            \item desempenho computacional frente ao modelo fenomenológico via \textit{SciPy};
+            \item robustez sob ruído e falhas de medição;
+            \item comportamento sob \textit{mismatch} entre modelo e planta.
+          \end{itemize}
+  \end{enumerate}
 \end{frame}
