@@ -10,28 +10,27 @@ Por exemplo, \cite{wei_2024} desenvolveram uma estratégia de MPC implementada e
 
 % 2. Vantagens do NMPC
 
-Apesar do sucesso das abordagens lineares, muitos processos industriais apresentam dinâmicas fortemente não lineares.
-Nesse contexto, o Controle Preditivo Baseado em Modelo Não Linear (\textit{Nonlinear Model Predictive Control} — NMPC) surge como uma alternativa que permite incorporar explicitamente os efeitos não lineares da dinâmica do sistema, melhorando o desempenho de rastreamento na presença de perturbações expressivas \citep{zhang_2025}.
+Apesar do sucesso das abordagens lineares, muitos processos industriais apresentam dinâmicas fortemente não lineares, motivando o uso do Controle Preditivo Baseado em Modelo Não Linear (\textit{Nonlinear Model Predictive Control} — NMPC).
+Esse método incorpora explicitamente os efeitos não lineares da dinâmica do sistema, melhorando o desempenho de rastreamento na presença de perturbações expressivas \citep{zhang_2025}.
 
 % 3. Embarque do NMPC
 
-Entretanto, a implementação de NMPC em \textit{hardware} embarcado permanece desafiadora devido à natureza não convexa do problema de otimização.
-Diante desse cenário, abordagens como o NMPC com Linearização Sucessiva (\textit{Successive Online Linearization NMPC} — SOL-NMPC) têm sido propostas, nas quais o modelo não linear é linearizado a cada instante, convertendo o problema em um MPC linear equivalente \citep{patne_2024}.
+Entretanto, a implementação de NMPC em \textit{hardware} embarcado é desafiadora devido à natureza não convexa do problema de otimização.
+Diante desse cenário, abordagens como o NMPC com Linearização Sucessiva (\textit{Successive Online Linearization NMPC} — SOL-NMPC) têm sido propostas, em que o modelo não linear é linearizado a cada instante, convertendo o problema em um MPC linear equivalente \citep{patne_2024}.
 
 % 4. Redes neurais e PIRNN
 
-Paralelamente, redes neurais artificiais têm se consolidado como modelos substitutos do processo, uma vez que podem aproximar dinâmicas não lineares e realizar predições com baixo custo computacional \citep{wu_2025a,lawrynczuk_2025}.
+Paralelamente, redes neurais artificiais têm se consolidado como modelos substitutos, uma vez que podem aproximar dinâmicas não lineares e realizar predições com menor custo computacional \citep{wu_2025a,lawrynczuk_2025}.
 Entretanto, modelos puramente \textit{black-box} apresentam limitações associadas à baixa interpretabilidade e à dependência de grandes volumes de dados confiáveis, características apontadas por \cite{dobbelaere_2021} como fraquezas relevantes para a adoção de técnicas de aprendizado de máquina na engenharia química.
 
-Como forma de contornar essas limitações, as Redes Neurais Fenomenologicamente Informadas (\textit{Physics-Informed Neural Networks} — PINNs) surgem como uma metodologia de treinamento capaz de proporcionar maior acurácia preditiva, melhor interpretabilidade física e menor dependência de dados experimentais, ao incorporar o conhecimento fenomenológico do processo diretamente na função de custo e penalizar previsões que violem as leis físicas conhecidas \citep{karniadakis_2021}.
-Como desdobramento, as Redes Neurais Recorrentes Fenomenologicamente Informadas (\textit{Physics-Informed Recurrent Neural Networks} — PIRNNs) estendem essa abordagem ao aprimorar a capacidade de capturar dependências temporais.
-Essas redes são particularmente adequadas para sistemas dinâmicos, como demonstrado em \cite{zheng_2023} no controle de um reator continuamente agitado (CSTR) por meio da incorporação de uma PIRNN em uma estratégia de MPC.
+Para contornar essas limitações, as Redes Neurais Fenomenologicamente Informadas (\textit{Physics-Informed Neural Networks} — PINNs) surgem como uma metodologia de treinamento capaz de proporcionar maior acurácia, melhor interpretabilidade e menor dependência de dados, ao incorporar o conhecimento fenomenológico do processo diretamente na função de custo \citep{karniadakis_2021}.
+Como desdobramento, as Redes Neurais Recorrentes Fenomenologicamente Informadas (\textit{Physics-Informed Recurrent Neural Networks} — PIRNNs) estendem essa abordagem ao aprimorar a capacidade de capturar dependências temporais, sendo adequadas para sistemas dinâmicos, como demonstrado em \cite{zheng_2023} no controle de um reator continuamente agitado (CSTR) por meio da utilização de uma PIRNN em uma estratégia de MPC.
 
 % 5. Trabalho anterior
 
 Nessa linha, em \cite{araujo_2025a}, investigou-se o uso de PIRNNs para o controle de sistemas dinâmicos, com ênfase na implementação em plataformas embarcadas de baixo custo.
 Como estudo de caso, considerou-se um sistema de dois tanques esféricos em cascata, no qual a PIRNN foi empregada como analisador virtual de nível para atuar em conjunto com um controlador PI.
-Esse arranjo mostrou-se robusto a ruídos e falhas de sensores, mantendo o desempenho do controle mesmo na ausência de medições confiáveis.
+Esse arranjo mostrou-se robusto a ruídos e falhas de sensores, mantendo o desempenho do controle mesmo na ausência de medições.
 Adicionalmente, o embarque do modelo em um microcontrolador Arduino UNO demonstrou a viabilidade de execução em tempo real em hardware embarcado.
 
 % 6. Proposta do trabalho
