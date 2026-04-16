@@ -19,14 +19,14 @@
   \end{columns}
 \end{frame}
 
-\begin{frame}
+\begin{frame}{Parâmetros identificados e constantes do sistema \parencite{araujo_2025a}}
   \input{../common/content/tank-params.tex}
 \end{frame}
 
 \begin{frame}{Variáveis do Sistema}
-  \begin{block}{Vetor de estados}
+  \begin{block}{Vetor de saída}
     \begin{equation}
-      \mathbf{x}(k) = \begin{bmatrix} h_1(k) \\ h_2(k) \end{bmatrix} \in \mathbb{R}^{2}
+      \mathbf{y}(k) = \begin{bmatrix} h_1(k) \\ h_2(k) \end{bmatrix} \in \mathbb{R}^{2}
     \end{equation}
     onde $h_1(k)$ e $h_2(k)$ são os níveis medidos dos tanques no instante discreto $k$.
   \end{block}
@@ -44,20 +44,14 @@
 \begin{frame}
   \begin{figure}
     \centering
-    \only<1>{\resizebox{0.98\textwidth}{!}{\input{../common/figures/hil-diagram/slide-normal.tex}}}%
-    \only<2>{\resizebox{0.98\textwidth}{!}{\input{../common/figures/hil-diagram/slide-loop.tex}}}%
+    \only<1>{\resizebox{0.98\textwidth}{!}{\input{../common/figures/hil-diagram/normal.tex}}}%
+    \only<2>{\resizebox{0.98\textwidth}{!}{\input{../common/figures/hil-diagram/loop.tex}}}%
     \caption{Diagrama de blocos da arquitetura \textit{hardware-in-the-loop} proposta.}
   \end{figure}
 \end{frame}
 
 \begin{frame}{O \textit{TankSim}}
   \begin{columns}
-    \column{0.6\textwidth}
-    \begin{figure}
-      \centering
-      \includegraphics[width=\textwidth]{tanksim.png}
-      \caption{Captura de tela do \textit{TankSim}.}
-    \end{figure}
     \column{0.4\textwidth}
     O software \textit{TankSim} foi desenvolvido para:
     \begin{itemize}
@@ -65,6 +59,12 @@
       \item realizar a comunicação com o Raspberry Pi 4;
       \item atuar como \textit{Human-Machine Interface} (HMI), permitindo a visualização de todas as variáveis de interesse do sistema.
     \end{itemize}
+    \column{0.6\textwidth}
+    \begin{figure}
+      \centering
+      \includegraphics[width=\textwidth]{tanksim.png}
+      \caption{Captura de tela do \textit{TankSim}.}
+    \end{figure}
   \end{columns}
 \end{frame}
 
@@ -74,7 +74,7 @@
   \begin{figure}
     \centering
     \resizebox{0.95\textwidth}{!}{\input{../common/figures/pirnn-training.tex}}
-    \caption{Representação esquemática da PIRNN e seu processo de treinamento.}
+    \caption{Representação esquemática da PIRNN e seu processo de treinamento. A rede é composta por uma camada recorrente, seguida por duas totalmente conectadas, todas com 32 neurônios e função de ativação tangente hiperbólica ($\sigma$). Por fim, uma camada linear.}
   \end{figure}
 \end{frame}
 
@@ -85,26 +85,18 @@
     \item Para compensar erros entre o modelo e a planta real, aplica-se uma correção na predição da PIRNN.
   \end{itemize}
   \begin{equation}
-    \mathbf{x}_{\mathrm{pred}}(k) = \hat{\mathbf{x}}(k) + \mathbf{d}(k),
-    \label{eq:state-space-x}
+    \mathbf{y}_{\mathrm{pred}}(k) = \hat{\mathbf{y}}(k) + \mathbf{d}(k),
+    \label{eq:state-space}
   \end{equation}
   \begin{itemize}
     \item $\mathbf{d}(k)$ atua como termo integrador para reduzir erro em regime permanente.
   \end{itemize}
   \begin{equation}
-    \mathbf{d}(k) = (1-\beta)\,\mathbf{d}(k-1) + \beta\big(\mathbf{x}(k)-\hat{\mathbf{x}}(k)\big),
+    \mathbf{d}(k) = (1-\beta)\,\mathbf{d}(k-1) + \beta\big(\mathbf{y}(k)-\hat{\mathbf{y}}(k)\big),
     \qquad 0<\beta<1,
     \label{eq:d-filter}
   \end{equation}
   onde $\beta$ é o fator de suavização do filtro.
-
-  A saída predita é obtida a partir do vetor de estados:
-  \begin{equation}
-    \mathbf{y}_{\mathrm{pred}}(k) = \mathbf{C}\,\mathbf{x}_{\mathrm{pred}}(k),
-    \quad
-    \mathbf{C} = \begin{bmatrix} 0 & 1 \end{bmatrix},
-    \label{eq:state-space-y}
-  \end{equation}
 \end{frame}
 
 \begin{frame}{Problema de Otimização NMPC}
@@ -120,7 +112,7 @@
     \Delta \mathbf{u}(k+j|k)
     \right\|_{\mathbf{R}}^{2}
   \end{equation}
-  Sujeito à dinâmica da PIRNN, às equações \eqref{eq:state-space-x} a \eqref{eq:state-space-y} e a:
+  Sujeito à dinâmica da PIRNN, às equações \eqref{eq:state-space}, a \eqref{eq:d-filter} e a:
   \begin{equation}
     \mathbf{u}(k+j|k) = \mathbf{u}(k-1) + \sum_{i=0}^{j} \Delta \mathbf{u}(k+i|k), \quad 0 \le j < H_c
   \end{equation}

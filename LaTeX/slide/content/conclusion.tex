@@ -1,13 +1,11 @@
 \section{Considerações finais}
 
-\begin{frame}{Considerações finais}
+\begin{frame}{Considerações Finais}
   \begin{itemize}
-    \item O NMPC com PIRNN operou em tempo real, com menor tempo máximo de execução e desempenho comparável ao modelo fenomenológico.
-
-    \item A PIRNN manteve a operação estável na presença de ruído e ausência de medições, enquanto o termo integrador compensou o \textit{mismatch} entre modelo e planta.
-
-    \item Na ausência simultânea de medições e com modelo defasado, observou-se discrepância entre a planta e as estimativas da PIRNN, indicando a necessidade de reidentificação do modelo.
-
-    \item A abordagem constitui uma solução viável para aplicação em sistemas embarcados de baixo custo, indicando potencial para aplicação futura em sistemas físicos reais.
+    \setlength{\itemsep}{10pt}
+    \item O NMPC com PIRNN operou em tempo real com desempenho comparável ao modelo fenomenológico e menor tempo máximo de execução.
+    \item A PIRNN manteve operação estável sob ruído e falhas de medição.
+    \item Entretanto, na ausência simultânea de medições com modelo defasado, observou-se discrepância com a planta, indicando necessidade de reidentificação.
+    \item A abordagem demonstrou-se viável para sistemas embarcados de baixo custo, com potencial para aplicação futura em plantas reais.
   \end{itemize}
 \end{frame}
