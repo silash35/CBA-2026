@@ -8,7 +8,7 @@ default_filename = "output/data.csv"
 
 def push(data: Data, filename: str = default_filename) -> None:
     # Delete previous data
-    if os.path.exists(filename):
+    if os.path.exists(filename) and data["t"] == 0.0:
         os.remove(filename)
 
     with open(filename, mode="a", newline="", encoding="utf-8") as csv_file:

@@ -1,7 +1,7 @@
 import time
 
 import numpy as np
-from common.lib.api import NMPC_scipy as NMPC
+from common.lib.api import NMPC_pirnn as NMPC
 from common.lib.database import push
 from common.lib.simulator import simulator
 from common.types.data import Data
@@ -63,7 +63,7 @@ def run(t_end: float) -> None:
             "optimization_status": response.get("status", 0),
             "objective_func_calls": response.get("objective_func_calls", 1),
         }
-        push(data)
+        push(data, "output/pirnn-nmpc-mismatch.csv")
 
         print(
             f"[t={t:7.1f}s] "

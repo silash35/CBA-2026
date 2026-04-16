@@ -71,11 +71,11 @@ async def nmpc_controller(model_name: str, request: Request):
 
     # Read data
     data: ApiRequest = await request.json()
-    print("Received:", data)
+    # print("Received:", data)
 
     h1 = float(data.get("h1") or nn_output[0])
     h2 = float(data.get("h2") or nn_output[1])
-    sp = float(data["sp"])
+    sp = np.array([0.0, float(data["sp"])])
 
     # Bias for offset-free control
     beta = 0.01  # Smoothing factor for bias update
@@ -103,6 +103,6 @@ async def nmpc_controller(model_name: str, request: Request):
         "status": status,
         "objective_func_calls": objective_func_calls,
     }
-    print("Sending:", response)
+    # print("Sending:", response)
 
     return response

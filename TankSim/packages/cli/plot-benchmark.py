@@ -41,9 +41,9 @@ plt.close()
 plt.rcParams.update({"font.size": 12})
 for solver, group in [("SciPy", scipy_data), ("PIRNN", pirnn_data)]:
     print(f"[{solver}]")
-    print(f"  Max:  {group['request_duration'].max():.4f}s")
-    print(f"  Mean: {group['request_duration'].mean():.4f}s")
-    print(f"  Min:  {group['request_duration'].min():.4f}s")
+    print(f"  Max:  {group['request_duration'].max():.2f}s")
+    print(f"  Mean: {group['request_duration'].mean():.2f}s")
+    print(f"  Min:  {group['request_duration'].min():.2f}s")
     print()
 
 # --- Number of Objective Function Calls (Bar chart) ---

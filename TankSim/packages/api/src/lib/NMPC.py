@@ -5,11 +5,8 @@ from scipy.optimize import minimize
 
 
 class NMPC:
-    ny = 1
+    ny = 2
     """Number of outputs"""
-
-    nx = 2
-    """Number of states"""
 
     nu = 1
     """Number of inputs"""
@@ -20,8 +17,8 @@ class NMPC:
     Hc = 4
     """Control horizon"""
 
-    Q = 1.5
-    """Penalization Weight for setpoint deviation"""
+    Q = np.array([0, 1.5])
+    """Penalization weight for setpoint deviation"""
 
     R = 1.0
     """Penalization weight for control action"""
@@ -35,14 +32,13 @@ class NMPC:
 
     def simulate(self, history, u_seq, bias):
         hist = history.copy()
-        y = np.empty(self.Hp)
+        y = np.empty((self.Hp, self.ny))
 
         for k, uk in enumerate(u_seq):
-            xk = self.model(hist) + bias
-            y[k] = xk[1]
+            y[k] = self.model(hist) + bias
 
             hist[:-1] = hist[1:]
-            hist[-1] = np.array([xk[0], xk[1], uk])
+            hist[-1] = np.array([y[k][0], y[k][1], uk])
 
         return y
 
