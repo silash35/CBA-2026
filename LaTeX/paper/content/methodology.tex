@@ -27,14 +27,14 @@ Nesse estudo anterior, a rede foi treinada a partir do modelo fenomenológico do
 Os resultados obtidos indicaram que a rede consegue reproduzir adequadamente a dinâmica do sistema, além de apresentar tempo de cômputo significativamente menor que os métodos numéricos tradicionais.
 No presente estudo, essa PIRNN é empregada tanto como modelo interno no NMPC quanto como analisador virtual.
 
-A PIRNN, denotada por $f_{\mathrm{PIRNN}}$, recebe como entradas os estados e as ações de controle de dois instantes anteriores do sistema e fornece como saída a estimativa do próximo estado, conforme o mapeamento dado por
+A PIRNN, denotada por $f_{\mathrm{PIRNN}}$, recebe como entradas as saídas e as ações de controle de dois instantes anteriores do sistema. A partir dessas informações, fornece como saída a estimativa do próximo estado, conforme o mapeamento dado por
 \begin{equation}
-  \hat{\mathbf{x}}(k+1)
+  \hat{\mathbf{y}}(k+1)
   =
-  f_{\mathrm{PIRNN}}\big(\mathbf{x}(k), \mathbf{x}(k-1), \mathbf{u}(k), \mathbf{u}(k-1)\big),
+  f_{\mathrm{PIRNN}}\big(\mathbf{y}(k), \mathbf{y}(k-1), \mathbf{u}(k), \mathbf{u}(k-1)\big),
   \label{eq:PIRNN}
 \end{equation}
-onde $\mathbf{x}(k)$ é o vetor de estados do sistema no instante discreto $k$, composto pelos níveis medidos dos tanques, isto é, $\mathbf{x}(k) = [\,h_1(k)\;\;h_2(k)\,]^{\top}$.
+onde $\mathbf{y}(k)$ é o vetor de saídas do sistema no instante discreto $k$, composto pelos níveis medidos dos tanques, isto é, $\mathbf{y}(k) = [\,h_1(k)\;\;h_2(k)\,]^{\top}$.
 Por sua vez, $\mathbf{u}(k) = [\,q(k)\,]$ corresponde ao vetor de entrada, em que $q(k)$ denota a vazão volumétrica manipulada.
 
 A arquitetura da rede, ilustrada na Figura~\ref{fig:pirnn-diagram}, é composta por uma camada recorrente do tipo \textit{Elman} \citep{elman_1990}, seguida por duas camadas totalmente conectadas, todas com 32 neurônios e função de ativação tangente hiperbólica ($\sigma$).
@@ -58,26 +58,17 @@ Essa sequência é obtida minimizando-se o erro de rastreamento da variável con
 
 Para compensar desvios entre a dinâmica real da planta e o comportamento previsto pelo modelo, emprega-se uma correção da predição fornecida pela PIRNN, definida como
 \begin{equation}
-  \mathbf{x}_{\mathrm{pred}}(k) = \hat{\mathbf{x}}(k) + \mathbf{d}(k),
-  \label{eq:state-space-x}
+  \mathbf{y}_{\mathrm{pred}}(k) = \hat{\mathbf{y}}(k) + \mathbf{d}(k),
+  \label{eq:state-space}
 \end{equation}
 onde $\mathbf{d}(k)$ é o termo integrador, responsável pela eliminação do erro em regime permanente.
 
 A atualização desse termo é realizada por meio de um filtro de média móvel exponencial, dado por
 \begin{equation}
-  \mathbf{d}(k) = (1-\beta)\,\mathbf{d}(k-1) + \beta\big(\mathbf{x}(k)-\hat{\mathbf{x}}(k)\big), \qquad 0<\beta<1,
+  \mathbf{d}(k) = (1-\beta)\,\mathbf{d}(k-1) + \beta\big(\mathbf{y}(k)-\hat{\mathbf{y}}(k)\big), \qquad 0<\beta<1,
   \label{eq:d-filter}
 \end{equation}
 sendo $\beta \in (0,1)$ o fator de suavização que limita variações abruptas em $\mathbf{d}(k)$.
-
-Define-se o vetor de saídas controladas preditas $\mathbf{y}_{\mathrm{pred}}(k)$ a partir do vetor de estados corrigido, de acordo com
-\begin{equation}
-  \mathbf{y}_{\mathrm{pred}}(k) = \mathbf{C}\,\mathbf{x}_{\mathrm{pred}}(k),
-  \quad
-  \mathbf{C} = \begin{bmatrix} 0 & 1 \end{bmatrix},
-  \label{eq:state-space-y}
-\end{equation}
-de modo que $\mathbf{y}_{\mathrm{pred}}(k) = [\,h_2(k)\,]$, isto é, somente o nível do segundo tanque é considerado na malha de controle.
 
 A cada instante $k$, resolve-se um problema de otimização não linear, no qual se determina a sequência ótima de incrementos de controle $\Delta \mathbf{u}_k$ que minimiza o erro de rastreamento e o esforço de controle.
 O problema é formulado como
@@ -93,7 +84,7 @@ O problema é formulado como
   \Delta \mathbf{u}(k+j|k)
   \right\|_{\mathbf{R}}^{2}
 \end{equation}
-sujeito à equação \eqref{eq:PIRNN}, às equações \eqref{eq:state-space-x} a \eqref{eq:state-space-y}, e às seguintes relações:
+sujeito às equações \eqref{eq:PIRNN} a \eqref{eq:d-filter}, e às seguintes relações:
 \begin{equation}
   \mathbf{u}(k+j|k) = \mathbf{u}(k-1) + \sum_{i=0}^{j} \Delta \mathbf{u}(k+i|k), \quad 0 \le j < H_c
 \end{equation}
@@ -103,7 +94,7 @@ sujeito à equação \eqref{eq:PIRNN}, às equações \eqref{eq:state-space-x} a
 \begin{equation}
   \Delta \mathbf{u}(k+j|k)=0, \quad j \ge H_c,
 \end{equation}
-em que $\mathbf{Q} \succeq 0$ e $\mathbf{R} \succ 0$ são matrizes de ponderação que penalizam, respectivamente, o erro de rastreamento e o esforço de controle.
+em que $\mathbf{Q} \succeq 0$ e $\mathbf{R} \succ 0$ são matrizes de ponderação que penalizam, respectivamente, o erro de rastreamento e o esforço de controle. O peso de rastreamento associado a $h_1$ é definido como zero, uma vez que somente o nível $h_2$ é considerado variável controlada no problema.
 
 Adota-se a estratégia de horizonte móvel, na qual somente o primeiro incremento de controle ótimo é aplicado ao processo, sendo o problema resolvido novamente no instante seguinte.
 O problema de otimização não linear é resolvido por meio de um método de \textit{Sequential Quadratic Programming} (SQP), utilizando a implementação disponível na biblioteca SciPy \citep{virtanen_2020}.
