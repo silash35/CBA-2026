@@ -80,31 +80,12 @@
 
 \subsection{NMPC}
 
-\begin{frame}{Correção das Predições}
-  \begin{itemize}
-    \item Para compensar erros entre o modelo e a planta real, aplica-se uma correção na predição da PIRNN.
-  \end{itemize}
-  \begin{equation}
-    \mathbf{y}_{\mathrm{pred}}(k) = \hat{\mathbf{y}}(k) + \mathbf{d}(k),
-    \label{eq:state-space}
-  \end{equation}
-  \begin{itemize}
-    \item $\mathbf{d}(k)$ atua como termo integrador para reduzir erro em regime permanente.
-  \end{itemize}
-  \begin{equation}
-    \mathbf{d}(k) = (1-\beta)\,\mathbf{d}(k-1) + \beta\big(\mathbf{y}(k)-\hat{\mathbf{y}}(k)\big),
-    \qquad 0<\beta<1,
-    \label{eq:d-filter}
-  \end{equation}
-  onde $\beta$ é o fator de suavização do filtro.
-\end{frame}
-
 \begin{frame}{Problema de Otimização NMPC}
   \begin{equation}
     \min_{\Delta \mathbf{u}_k}
     \sum_{j=1}^{H_p}
     \left\|
-    \mathbf{y}_{\mathrm{pred}}(k+j|k) - \mathbf{y}_{\mathrm{sp,k}}
+    \hat{\mathbf{y}}(k) + \mathbf{d}(k) - \mathbf{y}_{\mathrm{sp,k}}
     \right\|_{\mathbf{Q}}^{2}
     +
     \sum_{j=0}^{H_c-1}
@@ -112,7 +93,7 @@
     \Delta \mathbf{u}(k+j|k)
     \right\|_{\mathbf{R}}^{2}
   \end{equation}
-  Sujeito à dinâmica da PIRNN, às equações \eqref{eq:state-space}, a \eqref{eq:d-filter} e a:
+  Sujeito à dinâmica da PIRNN e a:
   \begin{equation}
     \mathbf{u}(k+j|k) = \mathbf{u}(k-1) + \sum_{i=0}^{j} \Delta \mathbf{u}(k+i|k), \quad 0 \le j < H_c
   \end{equation}
@@ -122,6 +103,12 @@
   \begin{equation}
     \Delta \mathbf{u}(k+j|k)=0, \quad j \ge H_c
   \end{equation}
+  \begin{equation}
+    \mathbf{d}(k) = (1-\beta)\,\mathbf{d}(k-1) + \beta\big(\mathbf{y}(k)-\hat{\mathbf{y}}(k)\big),
+    \qquad 0<\beta<1,
+    \label{eq:d-filter}
+  \end{equation}
+  onde $\mathbf{d}$ é o termo integrador e $\beta$ é o fator de suavização.
 \end{frame}
 
 \begin{frame}{Parâmetros do NMPC}
