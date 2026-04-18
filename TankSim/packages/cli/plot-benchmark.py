@@ -9,8 +9,8 @@ scipy_data = pd.read_csv("output/benchmark-scipy.csv")
 pirnn_data = pd.read_csv("output/benchmark-pirnn.csv")
 
 # --- Response Time (Boxplot) ---
-scipy_data["solver"] = "SciPy"
-pirnn_data["solver"] = "PIRNN"
+scipy_data["solver"] = "NMPC-fenomenológico"
+pirnn_data["solver"] = "NMPC-PIRNN"
 data = pd.concat([scipy_data, pirnn_data], ignore_index=True)
 
 plt.rcParams.update({"font.size": 28})
@@ -39,7 +39,7 @@ plt.close()
 
 
 plt.rcParams.update({"font.size": 12})
-for solver, group in [("SciPy", scipy_data), ("PIRNN", pirnn_data)]:
+for solver, group in [("NMPC-fenomenológico", scipy_data), ("NMPC-PIRNN", pirnn_data)]:
     print(f"[{solver}]")
     print(f"  Max:  {group['request_duration'].max():.2f}s")
     print(f"  Mean: {group['request_duration'].mean():.2f}s")

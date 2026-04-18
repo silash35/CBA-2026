@@ -76,7 +76,7 @@ O problema é formulado como
   \min_{\Delta \mathbf{u}_k}
   \sum_{j=1}^{H_p}
   \left\|
-  \mathbf{y}_{\mathrm{pred}}(k+j|k) - \mathbf{y}_{\mathrm{sp}}
+  \mathbf{y}_{\mathrm{pred}}(k+j|k) - \mathbf{y}_{\mathrm{sp,k}}
   \right\|_{\mathbf{Q}}^{2}
   +
   \sum_{j=0}^{H_c-1}
@@ -97,7 +97,7 @@ sujeito às equações \eqref{eq:PIRNN} a \eqref{eq:d-filter}, e às seguintes r
 em que $\mathbf{Q} \succeq 0$ e $\mathbf{R} \succ 0$ são matrizes de ponderação que penalizam, respectivamente, o erro de rastreamento e o esforço de controle. O peso de rastreamento associado a $h_1$ é definido como zero, uma vez que somente o nível $h_2$ é considerado variável controlada no problema.
 
 Adota-se a estratégia de horizonte móvel, na qual somente o primeiro incremento de controle ótimo é aplicado ao processo, sendo o problema resolvido novamente no instante seguinte.
-O problema de otimização não linear é resolvido por meio de um método de \textit{Sequential Quadratic Programming} (SQP), utilizando a implementação disponível na biblioteca SciPy \citep{virtanen_2020}.
+O problema de otimização não linear é resolvido por meio de um método de \textit{Sequential Quadratic Programming} (SQP), utilizando a implementação disponível na biblioteca \textit{SciPy} \citep{virtanen_2020}.
 Os parâmetros adotados na configuração do NMPC são apresentados na Tabela~\ref{tab:nmpc_params}.
 
 \input{../common/content/nmpc-params.tex}
@@ -124,7 +124,7 @@ O diagrama de blocos dessa arquitetura é apresentado na Figura~\ref{fig:hil-dia
 
 A planta virtual e a interface do usuário são implementadas no \textit{software} TankSim, desenvolvido para realizar a troca de dados entre o Raspberry Pi e a planta simulada por meio da integração numérica do modelo fenomenológico.
 A aplicação também recebe as predições da rede neural artificial embarcada e apresenta graficamente a comparação entre valores simulados e estimados.
-Além disso, permite o ajuste em tempo real do \textit{setpoint} ($\mathbf{y}_{\mathrm{sp}}$) do nível $h_2$, o controle do envio dos dados simulados de nível ao Raspberry Pi e a configuração do ruído aplicado às medições.
+Além disso, permite o ajuste em tempo real do \textit{setpoint} ($\mathbf{y}_{\mathrm{sp,k}}$) do nível $h_2$, o controle do envio dos dados simulados de nível ao Raspberry Pi e a configuração do ruído aplicado às medições.
 
 As medições da planta simulada são enviadas ao Raspberry Pi e utilizadas como entrada para a PIRNN, que atua como um analisador virtual fornecendo as estimativas de estado empregadas pelo controlador.
 Com essas estimativas, calcula-se o erro de rastreamento ($e$), o qual é utilizado pelo controlador NMPC.
@@ -137,7 +137,7 @@ Na ausência de medições, a rede opera no modo de retroalimentação, utilizan
 
 Para avaliar o desempenho e a robustez da estratégia proposta, foram conduzidos três conjuntos de testes na arquitetura \textit{hardware-in-the-loop}.
 
-Inicialmente, foram realizados testes de desempenho computacional, nos quais se compararam os tempos de execução do NMPC utilizando o modelo fenomenológico simulado no \textit{SciPy} e a PIRNN como modelo interno.
+Inicialmente, foram realizados testes de desempenho computacional, nos quais se compararam os tempos de execução do NMPC utilizando o modelo fenomenológico simulado no \textit{SciPy} e a PIRNN como modelo interno. Em ambos os casos (NMPC-PIRNN e NMPC-fenomenológico) foram mantidos os mesmos parâmetros e a mesma formulação do problema de controle, diferindo somente no modelo utilizado.
 Esses testes consideraram o tempo total de resposta, incluindo o tempo de solução do problema de otimização e o tempo de comunicação entre o Raspberry Pi e o TankSim.
 Para cada abordagem, foram realizadas 60 simulações com duração de 1,5 h, na presença de ruído de medição e perturbações no \textit{setpoint}.
 

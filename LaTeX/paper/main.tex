@@ -43,9 +43,9 @@
     Nonlinear Model Predictive Control (NMPC) is effective for systems with strong nonlinearities, but its computational cost hinders embedded implementation.
     Artificial neural networks can make NMPC faster when used as an internal model.
     This work investigates the use of Physics-informed recurrent neural networks (PIRNNs) as the internal model of an NMPC to control the liquid level in a system of two spherical tanks in cascade, implemented on a Raspberry Pi.
-    The PIRNN acts simultaneously as a predictive model and virtual analyzer, maintaining control even without available measurements.
-    Validation in a hardware-in-the-loop architecture indicated a reduction in execution times when using the PIRNN compared to the phenomenological model, although both approaches presented times lower than the sampling period.
-    The NMPC controller achieved adequate setpoint tracking under measurement noise and sensor failure, while intentional mismatch tests demonstrated effective compensation of modeling uncertainties via an integral term, with limitations under the simultaneous absence of measurements.
+    The PIRNN acts simultaneously as a predictive model and a virtual analyzer, maintaining control even without available measurements.
+    Validation in a hardware-in-the-loop architecture indicated a reduction in execution times when using the PIRNN compared to the phenomenological model, although both approaches exhibited times lower than the sampling period.
+    The NMPC controller achieved adequate setpoint tracking under measurement noise and sensor failure, while intentional mismatch tests demonstrated effective compensation of modeling uncertainties via an integral term, with limitations observed under the simultaneous absence of measurements.
 
     \vskip 1mm
     \selectlanguage{brazilian}
@@ -54,7 +54,7 @@
     Este trabalho investiga o uso de Redes Neurais Recorrentes Fenomenologicamente Informadas (PIRNN) como modelo interno de um NMPC para controlar o nível de líquido em um sistema de dois tanques esféricos em cascata, implementado em um Raspberry Pi.
     A PIRNN atua simultaneamente como modelo preditivo e analisador virtual, mantendo o controle mesmo na ausência de medições.
     A validação em arquitetura \textit{hardware-in-the-loop} indicou redução nos tempos de execução com o uso da PIRNN em comparação ao modelo fenomenológico, embora ambas as abordagens tenham apresentado tempos inferiores ao período de amostragem.
-    O controlador NMPC apresentou rastreamento adequado do \textit{setpoint} sob ruído e falha de sensores, enquanto ensaios com \textit{mismatch} evidenciaram compensação eficaz de incertezas de modelagem via termo integrador, com limitações na ausência simultânea de medições.
+    O controlador NMPC apresentou rastreamento adequado do \textit{setpoint} sob ruído e falha de sensores, enquanto ensaios com \textit{mismatch} evidenciaram compensação eficaz de incertezas de modelagem via termo integrador, com limitações observadas na ausência simultânea de medições.
   \end{abstract}
 
   \selectlanguage{english}

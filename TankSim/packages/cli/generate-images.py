@@ -5,7 +5,7 @@ from common.lib.simulator import simulator
 plt.rcParams["axes.grid"] = True
 plt.rcParams["axes.axisbelow"] = True
 
-data_name = "pirnn-nmpc"
+data_name = "nmpc-pirnn"
 data = pd.read_csv(f"output/{data_name}.csv")
 
 sensor_off_time = None
@@ -43,7 +43,7 @@ fig, ax = plt.subplots(
 ax[1].plot(
     t,
     data["sp"],
-    label="$\\mathbf{y}_{\\mathrm{sp}}$",
+    label="$\\mathbf{y}_{\\mathrm{sp,k}}$",
     linestyle="--",
     color="tab:red",
 )

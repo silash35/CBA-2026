@@ -8,17 +8,17 @@ Embora esses valores extremos sejam pouco frequentes, eles podem representar pot
 Entretanto, para a maioria das iterações, a melhoria observada foi mais sutil, com ambas as abordagens apresentando tempos de resposta semelhantes e bem abaixo do período de amostragem.
 % Destaca-se que o principal fator de demanda computacional é a resolução repetitiva do problema de otimização do NMPC, uma vez que a própria PIRNN já foi previamente embarcada em um Arduino UNO, conforme demonstrado em \cite{araujo_2025}.
 Ainda assim, espera-se que, em sistemas com modelos fenomenológicos de maior ordem e maior custo computacional, essa diferença se torne mais expressiva.
-Nesse contexto, a utilização de modelos baseados em redes neurais pode representar uma alternativa ainda mais vantajosa.
+Nesse contexto, a utilização de modelos baseados em redes neurais artificiais pode representar uma alternativa ainda mais vantajosa.
 A investigação desse cenário é deixada como perspectiva para trabalhos futuros.
 
-Os testes de robustez demonstraram que o NMPC manteve o controle da planta mesmo na presença de ruído nas medições.
+Os testes de robustez demonstraram que o NMPC-PIRNN manteve o controle da planta mesmo na presença de ruído nas medições.
 A boa qualidade de rastreamento observada indica que a fidelidade da PIRNN como modelo interno foi suficiente para sustentar o desempenho do controlador.
 Além disso, ao atuar como analisador virtual, a rede contribuiu para a atenuação dos efeitos do ruído e para a continuidade da operação em cenários de falha dos sensores, reforçando a robustez da abordagem proposta.
 
 Os ensaios com \textit{mismatch} mostraram que o termo integrador compensa eficazmente erros de modelagem enquanto as medições estavam disponíveis.
 Esse resultado é relevante, pois, embora a PIRNN represente adequadamente a dinâmica do processo, todo modelo está sujeito a degradação ao longo do tempo.
 
-Entretanto, na condição extrema em que coexistiram simultaneamente um modelo defasado e a ausência de medições, impedindo a atualização do termo corretivo, um desvio permanente ocorreu.
+Entretanto, na condição extrema em que coexistiram simultaneamente um modelo com \textit{mismatch} em relação à planta e a ausência de medições, impedindo a atualização do termo corretivo, um desvio permanente ocorreu.
 Isso mostra que, em cenários prolongados de degradação do modelo, a reidentificação da planta e o retreinamento da rede são recomendados para preservar o desempenho do controle.
 
 Por fim, conclui-se que a abordagem apresentada constitui uma solução viável e robusta para a implementação de controle preditivo avançado em plataformas embarcadas, com potencial de extensão a processos de maior complexidade.
