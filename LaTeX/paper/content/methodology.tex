@@ -37,15 +37,8 @@ A PIRNN, denotada por $f_{\mathrm{PIRNN}}$, recebe como entradas as saídas e as
 onde $\mathbf{y}(k)$ é o vetor de saídas do sistema no instante discreto $k$, composto pelos níveis medidos dos tanques, isto é, $\mathbf{y}(k) = [\,h_1(k)\;\;h_2(k)\,]^{\top}$.
 Por sua vez, $\mathbf{u}(k) = [\,q(k)\,]$ corresponde ao vetor de entrada, em que $q(k)$ denota a vazão volumétrica manipulada.
 
-A arquitetura da rede, ilustrada na Figura~\ref{fig:pirnn-diagram}, é composta por uma camada recorrente do tipo \textit{Elman} \citep{elman_1990}, seguida por duas camadas totalmente conectadas, todas com 32 neurônios e função de ativação tangente hiperbólica ($\sigma$).
+A arquitetura da rede é composta por uma camada recorrente do tipo \textit{Elman} \citep{elman_1990}, seguida por duas camadas totalmente conectadas, todas com 32 neurônios e função de ativação tangente hiperbólica.
 Por fim, uma camada linear projeta o resultado para duas saídas, correspondentes às predições dos níveis dos tanques.
-
-\begin{figure}[ht]
-  \centering
-  \resizebox{0.45\textwidth}{!}{\input{../common/figures/pirnn-diagram.tex}}
-  \caption{Diagrama da PIRNN utilizada.}
-  \label{fig:pirnn-diagram}
-\end{figure}
 
 O treinamento foi realizado utilizando o otimizador \textit{Adam} em um esquema progressivo de redução da taxa de aprendizado, totalizando até 10.500 épocas.
 Após o treinamento, o modelo foi convertido para o formato otimizado ONNX (\textit{Open Neural Network Exchange}), permitindo inferência eficiente por meio do \textit{ONNX Runtime} \citep{onnxruntime}.
@@ -97,7 +90,7 @@ sujeito às equações \eqref{eq:PIRNN} a \eqref{eq:d-filter}, e às seguintes r
 em que $\mathbf{Q} \succeq 0$ e $\mathbf{R} \succ 0$ são matrizes de ponderação que penalizam, respectivamente, o erro de rastreamento e o esforço de controle. O peso de rastreamento associado a $h_1$ é definido como zero, uma vez que somente o nível $h_2$ é considerado variável controlada no problema.
 
 Adota-se a estratégia de horizonte móvel, na qual somente o primeiro incremento de controle ótimo é aplicado ao processo, sendo o problema resolvido novamente no instante seguinte.
-O problema de otimização não linear é resolvido por meio de um método de \textit{Sequential Quadratic Programming} (SQP), utilizando a implementação disponível na biblioteca \textit{SciPy} \citep{virtanen_2020}.
+O problema de otimização não linear é resolvido por meio de um método de \textit{Sequential Quadratic Programming} (SQP), utilizando a implementação disponível na biblioteca \textit{SciPy}.
 Os parâmetros adotados na configuração do NMPC são apresentados na Tabela~\ref{tab:nmpc_params}.
 
 \input{../common/content/nmpc-params.tex}

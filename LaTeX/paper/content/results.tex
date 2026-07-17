@@ -20,18 +20,7 @@ Quanto à robustez, ambos os controladores mantiveram operação estável mesmo 
   \label{fig:hil-pirnn}
 \end{figure*}
 
-\begin{table}[ht]
-  \centering
-  \caption{Comparação do desempenho de rastreamento entre os controladores.}  \label{tab:performance}
-  \begin{tabular}{lccc}
-    \hline
-    \textbf{Controlador} & \textbf{IAE / cm$\cdot$s} & \textbf{RMSE / cm} \\
-    \hline
-    NMPC-fenomenológico  & 20187                     & 5,46               \\
-    NMPC-PIRNN           & 20082                     & 5,43               \\
-    \hline
-  \end{tabular}
-\end{table}
+\input{../common/content/nmpc-performance-stats.tex}
 
 No cenário de \textit{mismatch}, como mostrado na Figura~\ref{fig:mismatch}, enquanto as medições permaneceram disponíveis, o termo integrador $\mathbf{d}$ compensou adequadamente a diferença entre o modelo interno utilizado pelo NMPC e a planta, permitindo que a variável controlada ($h_2$) continuasse rastreando o \textit{setpoint}.
 
