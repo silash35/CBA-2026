@@ -38,6 +38,7 @@
     "onnxruntime",
     "pinn",
     "pirnn",
+    "rmse",
     "Setpoint",
     "setuptools",
     "sharex",

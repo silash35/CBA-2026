@@ -142,6 +142,6 @@ Esses testes consideraram o tempo total de resposta, incluindo o tempo de soluç
 Para cada abordagem, foram realizadas 60 simulações com duração de 1,5 h, na presença de ruído de medição e perturbações no \textit{setpoint}.
 
 Em seguida, foram conduzidos testes de robustez na presença de ruído de medição e na ausência de sinais dos sensores.
-Nesse cenário, avaliou-se a capacidade do controlador de manter a operação estável utilizando as predições da PIRNN em modo de retroalimentação quando as medições são interrompidas.
+Nesse cenário, avaliou-se a capacidade dos controladores de manter a operação estável utilizando as predições da PIRNN em modo de retroalimentação quando as medições são interrompidas. Além da análise qualitativa das respostas temporais, o desempenho de rastreamento foi quantificado por meio das métricas \textit{Integral of Absolute Error} (IAE) e \textit{Root Mean Square Error} (RMSE).
 
 Por fim, foram realizados testes com \textit{mismatch} intencional entre o modelo e a planta, introduzido por meio da alteração dos parâmetros $\alpha_1$ e $\alpha_2$ da planta simulada para 0,50 e 0,40, respectivamente, analisando a atuação do termo integrador e o comportamento durante interrupção e retomada das medições.

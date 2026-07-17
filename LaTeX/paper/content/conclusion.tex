@@ -1,15 +1,15 @@
 \section{Considerações finais}
 
-Este trabalho demonstrou o embarque de um controlador NMPC baseado em uma PIRNN em um Raspberry Pi para o controle de um sistema não linear de dois tanques esféricos em arquitetura \textit{hardware-in-the-loop}.
+Este trabalho demonstrou a implementação embarcada de um controlador NMPC baseado em uma PIRNN em um Raspberry Pi para o controle de um sistema não linear de dois tanques esféricos em arquitetura \textit{hardware-in-the-loop}.
 A PIRNN foi empregada simultaneamente como modelo interno do NMPC e como analisador virtual, permitindo a manutenção do controle mesmo na ausência de medições.
 
 Os testes de desempenho confirmaram que a PIRNN reduz o tempo máximo de execução em relação ao modelo fenomenológico.
 Embora esses valores extremos sejam pouco frequentes, eles podem representar potenciais gargalos para aplicações em tempo real.
 Entretanto, para a maioria das iterações, a melhoria observada foi mais sutil, com ambas as abordagens apresentando tempos de resposta semelhantes e bem abaixo do período de amostragem.
 % Destaca-se que o principal fator de demanda computacional é a resolução repetitiva do problema de otimização do NMPC, uma vez que a própria PIRNN já foi previamente embarcada em um Arduino UNO, conforme demonstrado em \cite{araujo_2025}.
-Ainda assim, espera-se que, em sistemas com modelos fenomenológicos de maior ordem e maior custo computacional, essa diferença se torne mais expressiva.
+Ainda assim, espera-se que, em sistemas descritos por modelos fenomenológicos de maior ordem e maior custo computacional, em processos com dinâmica mais rápida, que demandam períodos de amostragem menores, ou ainda em plataformas embarcadas com recursos computacionais mais limitados, essa diferença se torne mais expressiva.
 Nesse contexto, a utilização de modelos baseados em redes neurais artificiais pode representar uma alternativa ainda mais vantajosa.
-A investigação desse cenário é deixada como perspectiva para trabalhos futuros.
+A investigação desses cenários é deixada como perspectiva para trabalhos futuros.
 
 Os testes de robustez demonstraram que o NMPC-PIRNN manteve o controle da planta mesmo na presença de ruído nas medições.
 A boa qualidade de rastreamento observada indica que a fidelidade da PIRNN como modelo interno foi suficiente para sustentar o desempenho do controlador.

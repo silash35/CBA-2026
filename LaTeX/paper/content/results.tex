@@ -2,7 +2,6 @@
 
 A Figura~\ref{fig:nmpc-benchmark} mostra que, em ambos os casos, a maioria dos tempos de resposta situou-se bem abaixo do período de amostragem de 10 s, com tempos médios de 0,30 s para o NMPC-fenomenológico e 0,13 s para o NMPC-PIRNN.
 A diferença mais expressiva entre as abordagens foi observada nos valores máximos, com o NMPC-fenomenológico atingindo 4,45 s, contra 1,51 s do NMPC-PIRNN.
-Além disso, não foi observada alteração perceptível nas curvas de resposta do sistema ao substituir o modelo fenomenológico pela PIRNN.
 
 \begin{figure}[ht]
   \centering
@@ -11,6 +10,9 @@ Além disso, não foi observada alteração perceptível nas curvas de resposta 
   \label{fig:nmpc-benchmark}
 \end{figure}
 
+Quanto à robustez, ambos os controladores mantiveram operação estável mesmo na presença de ruído. A Figura~\ref{fig:hil-pirnn} ilustra o comportamento do NMPC-PIRNN, no qual, após a interrupção das medições, o controlador continuou operando corretamente ao utilizar as predições da PIRNN em modo de retroalimentação. Em todas as execuções, o otimizador reportou sucesso, sem violação das restrições, mesmo quando estas estiveram ativas durante o regime transitório. Além disso, não foram observadas diferenças expressivas nas curvas de resposta entre o NMPC-fenomenológico e o NMPC-PIRNN, indicando que a substituição do modelo fenomenológico pela PIRNN preservou o desempenho de controle. Essa equivalência é evidenciada pelas métricas de desempenho apresentadas na Tabela~\ref{tab:performance}, cujos valores permaneceram praticamente inalterados entre as duas abordagens.
+
+% Local original de hil-pirnn
 \begin{figure*}
   \centering
   \includegraphics[width=0.75\textwidth]{hil-nmpc-pirnn.png}
@@ -18,20 +20,20 @@ Além disso, não foi observada alteração perceptível nas curvas de resposta 
   \label{fig:hil-pirnn}
 \end{figure*}
 
-\begin{figure*}
+\begin{table}[ht]
   \centering
-  \includegraphics[width=0.75\textwidth]{hil-nmpc-pirnn-mismatch.png}
-  \caption{Resposta do sistema sob \textit{mismatch} entre a planta simulada e a PIRNN. A primeira linha vertical indica o instante de interrupção do envio das medições e a segunda linha vertical indica a retomada do envio dessas medições. O ruído de medição foi configurado como zero para facilitar a visualização.}
-  \label{fig:mismatch}
-\end{figure*}
+  \caption{Comparação do desempenho de rastreamento entre os controladores.}  \label{tab:performance}
+  \begin{tabular}{lccc}
+    \hline
+    \textbf{Controlador} & \textbf{IAE / cm$\cdot$s} & \textbf{RMSE / cm} \\
+    \hline
+    NMPC-fenomenológico  & 20187                     & 5,46               \\
+    NMPC-PIRNN           & 20082                     & 5,43               \\
+    \hline
+  \end{tabular}
+\end{table}
 
-Quanto à robustez, o controlador manteve operação estável mesmo na presença de ruído, como mostrado na Figura~\ref{fig:hil-pirnn}.
-Quando as medições foram interrompidas, o NMPC continuou operando corretamente ao utilizar as predições da PIRNN em modo de retroalimentação.
-Em todas as execuções, o otimizador reportou sucesso, indicando convergência sem violação das restrições.
-
-% Local original de hil-pirnn
-
-No cenário de \textit{mismatch}, como mostrado na Figura~\ref{fig:mismatch}, enquanto as medições permaneceram disponíveis, o termo integrador $\mathbf{d}$ compensou adequadamente a diferença entre o modelo interno usado pelo NMPC e a planta, permitindo que a variável controlada ($h_2$) continuasse rastreando o \textit{setpoint}.
+No cenário de \textit{mismatch}, como mostrado na Figura~\ref{fig:mismatch}, enquanto as medições permaneceram disponíveis, o termo integrador $\mathbf{d}$ compensou adequadamente a diferença entre o modelo interno utilizado pelo NMPC e a planta, permitindo que a variável controlada ($h_2$) continuasse rastreando o \textit{setpoint}.
 
 Entretanto, após a interrupção das medições, o controlador passou a operar em modo de retroalimentação, sem atualização do termo corretivo.
 Nessa condição, embora o controlador mantivesse o rastreamento segundo as estimativas da PIRNN, a saída da planta desviou-se do \textit{setpoint}.
@@ -39,3 +41,9 @@ Com a retomada das medições, a discrepância entre as estimativas da PIRNN e a
 Para evidenciar esse efeito, o ensaio foi realizado sem adição de ruído.
 
 % Local original de fig:mismatch
+\begin{figure*}
+  \centering
+  \includegraphics[width=0.75\textwidth]{hil-nmpc-pirnn-mismatch.png}
+  \caption{Resposta do sistema sob \textit{mismatch} entre a planta simulada e a PIRNN. A primeira linha vertical indica o instante de interrupção do envio das medições e a segunda linha vertical indica a retomada do envio dessas medições. O ruído de medição foi configurado como zero para facilitar a visualização.}
+  \label{fig:mismatch}
+\end{figure*}

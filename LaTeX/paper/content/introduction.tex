@@ -31,10 +31,14 @@ Como desdobramento, as Redes Neurais Recorrentes Fenomenologicamente Informadas 
 Nessa linha, em \cite{araujo_2025a}, investigou-se o uso de PIRNNs para o controle de sistemas dinâmicos, com ênfase na implementação em plataformas embarcadas de baixo custo.
 Como estudo de caso, considerou-se um sistema de dois tanques esféricos em cascata, no qual a PIRNN foi empregada como analisador virtual de nível para atuar em conjunto com um controlador PI.
 Esse arranjo mostrou-se robusto a ruídos e falhas de sensores, mantendo o desempenho do controle mesmo na ausência de medições.
-Adicionalmente, o embarque do modelo em um microcontrolador Arduino UNO demonstrou a viabilidade de execução em tempo real em hardware embarcado.
+Adicionalmente, a implementação embarcada do modelo em um microcontrolador Arduino UNO demonstrou a viabilidade de execução em tempo real em hardware embarcado.
 
 % 6. Proposta do trabalho
 
 Este estudo estende a abordagem anterior ao substituir o controlador PI por um NMPC, empregando a mesma PIRNN como modelo interno do controlador.
 Assim, a PIRNN atua tanto como modelo preditivo para o NMPC quanto como analisador virtual, contribuindo para a redução de ruído e para a manutenção do controle na ausência de medições.
 Tanto o controlador quanto o analisador virtual são implementados em um Raspberry Pi, e o desempenho computacional da abordagem é comparado ao uso do modelo fenomenológico convencional, permitindo avaliar o custo-benefício dessa substituição em uma plataforma embarcada de baixo custo.
+
+% 7. Sumário
+
+Este artigo está organizado da seguinte forma. A Seção 2 descreve a modelagem do sistema, a PIRNN, a formulação do NMPC e sua implementação embarcada, além dos cenários de avaliação. A Seção 3 apresenta os resultados de desempenho computacional e robustez da estratégia proposta. Por fim, a Seção 4 reúne as considerações finais e perspectivas futuras.
