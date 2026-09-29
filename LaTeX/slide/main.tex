@@ -1,44 +1,65 @@
 \documentclass[aspectratio=169]{beamer}
 
-\input{style.tex}
+% --- Carrega o Arquivo de Estilo Personalizado ---
+\usepackage{cba2026}
 
-\title[NMPC Embarcado Baseado em PIRNN Aplicado a Tanques Esféricos]{NMPC Embarcado Baseado em Rede Neural Artificial Recorrente Fenomenologicamente Informada Aplicado a Tanques Esféricos}
-\author[Silas Henrique Alves Araújo]{\textbf{Silas Henrique Alves Araújo, Raony Maia Fontes, Márcio André Fernandes Martins}}
-\institute[prh41]{Programa de Recursos Humanos para Descarbonização e Transformação Digital para a Indústria de Petróleo e Gás, PRH 41/UFBA}
-\date[31/07/2025]
+% --- Pacotes Adicionais ---
+\usepackage{esdiff}
 
+% --- Arquivo de Referências ---
 \addbibresource{../common/bibliography.bib}
 
-\graphicspath{{../common/figures/}}
+% --- Dados da Apresentação ---
+\title[XXVI CBA -- 2026]{NMPC Embarcado Baseado em Rede Neural Artificial Recorrente Fenomenologicamente Informada Aplicado a Tanques Esféricos}
+\author[S. Araújo et al.]{Silas Henrique Alves Araújo, Raony Maia Fontes, \\ Márcio André Fernandes Martins}
+\institute[PRH 41/UFBA]{Programa de Recursos Humanos para Descarbonização e Transformação Digital para a Indústria de Petróleo e Gás}
+\date{08 de outubro, 2026}
 
+% =========================================================================
+% CONTEÚDO DO DOCUMENTO
+% =========================================================================
 \begin{document}
 
-\begin{frame}
-	\titlepage
+% 1. Capa
+\begin{frame}[plain]
+  \titlepage
 \end{frame}
 
+% 2. Sumário
+\begin{frame}{Sumário}
+  \tableofcontents
+\end{frame}
+
+% 3. Conteúdo
 \input{content/introduction.tex}
 \input{content/methodology.tex}
 \input{content/results.tex}
 \input{content/conclusion.tex}
 
-{
-	\logo{
-		\raisebox{-1cm}{
-			\includegraphics[height=1.4cm, keepaspectratio]{brasao-ufba.png}%
-		}
-		% \hspace{2.8cm}
-		\raisebox{-1cm}{
-			\includegraphics[height=1.2cm, keepaspectratio]{assinatura-prh.png}%
-		}
-	}
-	\begin{frame}{Agradecimentos}
-		\centering \large Os autores agradecem o apoio financeiro da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), através do Programa de Recursos Humanos em Descarbonização e Transformação Digital para Indústria de Petróleo e Gás da Universidade Federal da Bahia (PRH 41/UFBA), sob a gestão da Fundação de Amparo à Pesquisa do Estado de São Paulo (FAPESP), processo n.$^{\circ}$ 2025/03627-1.
-	\end{frame}
-}
+% 4. Referências Bibliográficas
+\section{Referências Bibliográficas}
+\begin{frame}[allowframebreaks]{Referências}
+  \footnotesize
+  \printbibliography
+\end{frame}
 
-\begin{frame}[allowframebreaks]{Bibliografia}
-	\printbibliography
+
+% 5. Agradecimentos
+\begin{frame}[plain]{Agradecimentos}
+  \begin{center}
+    \vspace{0.5cm}
+    {\Large Os autores agradecem o apoio financeiro da Agência Nacional do Petróleo, Gás Natural e Biocombustíveis (ANP), através do Programa de Recursos Humanos em Descarbonização e Transformação Digital para Indústria de Petróleo e Gás da Universidade Federal da Bahia (PRH 41/UFBA), sob a gestão da Fundação de Amparo à Pesquisa do Estado de São Paulo (FAPESP), processo n.$^{\circ}$ 2025/03627-1.}
+
+    \vspace{1cm}
+
+    \raisebox{-1cm}{
+      \includegraphics[height=1.7cm, keepaspectratio]{brasao-ufba.png}%
+    }
+    % \hspace{2.8cm}
+    \raisebox{-1cm}{
+      \includegraphics[height=1.4cm, keepaspectratio]{assinatura-prh.png}%
+    }
+  \end{center}
 \end{frame}
 
 \end{document}
