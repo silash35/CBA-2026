@@ -78,6 +78,47 @@
   \end{figure}
 \end{frame}
 
+\begin{frame}{Treinamento da PIRNN}
+  \centering
+  \begin{columns}[T]
+    \column{0.44\textwidth}
+    \begin{block}{Otimizador}
+      \centering
+      \vspace{6pt}
+      {\Huge\bfseries Adam}\\[2pt]
+      {\small \phantom{x}}
+      \vspace{2pt}
+    \end{block}
+    \column{0.44\textwidth}
+    \begin{block}{\textit{Early stopping}}
+      \centering
+      \vspace{3pt}
+      {\Huge\bfseries 1000}\\[2pt]
+      {\small épocas sem melhoria}
+      \vspace{2pt}
+    \end{block}
+  \end{columns}
+  \vspace{0.2cm}
+  \begin{alertblock}{Taxas de aprendizado}
+    \centering
+    \vspace{8pt}
+    \fcolorbox{red!60!black}{red!25}{\parbox[c][1.9cm][c]{2.8cm}{\centering
+    {\Large\bfseries $10^{-2}$}\\[3pt]
+    {\normalsize\bfseries 500} {\small épocas}}}
+    \hspace{0.2cm}{\Huge $\rightarrow$}\hspace{0.2cm}
+    \fcolorbox{red!60!black}{red!14}{\parbox[c][1.9cm][c]{2.8cm}{\centering
+    {\Large\bfseries $10^{-3}$}\\[3pt]
+    {\normalsize\bfseries 5000} {\small épocas}}}
+    \hspace{0.2cm}{\Huge $\rightarrow$}\hspace{0.2cm}
+    \fcolorbox{red!60!black}{red!6}{\parbox[c][1.9cm][c]{2.8cm}{\centering
+    {\Large\bfseries $10^{-4}$}\\[3pt]
+    {\normalsize\bfseries 5000} {\small épocas}}}
+    \vspace{8pt}
+  \end{alertblock}
+  \vfill
+  {\footnotesize\itshape Hiperparâmetros definidos empiricamente.}
+\end{frame}
+
 \subsection{NMPC}
 
 \begin{frame}{Problema de Otimização NMPC}
