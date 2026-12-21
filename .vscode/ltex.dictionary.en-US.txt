@@ -5,7 +5,6 @@ Tanques
 Controle
 Informada
 Fenomenologicamente
-SBAI
 PIRNN
 TankSim
 HIL

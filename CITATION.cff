@@ -7,36 +7,32 @@ authors:
     email: silash35@gmail.com
     family-names: Araújo
     orcid: 'https://orcid.org/0009-0004-8001-461X'
-repository-code: 'https://github.com/silash35/SBAI-2025-2287'
+repository-code: 'https://github.com/silash35/CBA-2026'
 keywords:
+  - Nonlinear Model Predictive Control
   - Physics-Informed Recurrent Neural Networks
-  - Simulation of Nonlinear Systems
-  - Low-Cost Microcontrollers
+  - Embedded Systems
   - Virtual Analyzer
   - Hardware-in-the-loop
 license: Unlicense
 preferred-citation:
+  type: conference-paper
   authors:
     - family-names: Araújo
-      given-names: Silas
-    - family-names: Santos
-      given-names: Wildson
-    - family-names: Souza
-      given-names: Leonardo S.
+      given-names: Silas H. A.
     - family-names: Fontes
       given-names: Raony M.
     - family-names: Martins
       given-names: Márcio A. F.
   title: >-
-    Embarque de Rede Neural Recorrente Fenomenologicamente Informada para
-    Controle de Nível em Tanques Esféricos
+    NMPC Embarcado Baseado em Rede Neural Artificial Recorrente
+    Fenomenologicamente Informada Aplicado a Tanques Esféricos
   conference:
-    name: XVII Simpósio Brasileiro de Automação Inteligente
-  year: 2025
+    name: XXVI Congresso Brasileiro de Automática
+  year: 2026
   languages:
     - pt
   publisher:
     name: Sociedade Brasileira de Automática
     country: BR
-    city: São João del-Rei, MG
-  type: conference-paper
+    city: São Paulo, SP

@@ -1,0 +1,6 @@
+uv sync --all-packages
+uv run fastapi run ./packages/api/src/main.py
+uv run packages/ui/src/main.py
+uv run packages/cli/main.py
+uv run packages/cli/generate-images.py
+uv run packages/cli/compare.py

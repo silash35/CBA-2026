@@ -1,12 +1,16 @@
-# SBAI 2025 Article 2287
+# CBA 2026 – Embedded NMPC Based on a Physics-Informed Recurrent Neural Network
 
-This repository contains all materials associated with the paper _“Embarque de Rede Neural Recorrente Fenomenologicamente Informada para Controle de Nível em Tanques Esféricos”_ (Embedding of a Physics-Informed Recurrent Neural Network for Level Control in Spherical Tanks), accepted for publication at the **XVII Simpósio Brasileiro de Automação Inteligente (SBAI 2025)**.
+This repository contains all materials associated with the paper _“NMPC Embarcado Baseado em Rede Neural Artificial Recorrente Fenomenologicamente Informada Aplicado a Tanques Esféricos”_ (Embedded NMPC Based on a Physics-Informed Recurrent Neural Network Applied to Spherical Tanks), by Silas H. A. Araújo, Raony M. Fontes, and Márcio A. F. Martins, published at the **XXVI Congresso Brasileiro de Automática (CBA 2026)**.
 
-The paper presents the implementation of a Physics-Informed Recurrent Neural Network (PIRNN) on a low-cost microcontroller, where the PIRNN serves as a virtual analyzer in a cascade spherical tank system. A Proportional-Integral (PI) controller is also deployed on the microcontroller to regulate the tank levels in real time.
+The paper presents a Nonlinear Model Predictive Controller (NMPC) embedded on a Raspberry Pi to control the liquid level in a system of two cascaded spherical tanks. A Physics-Informed Recurrent Neural Network (PIRNN) acts both as the internal model of the NMPC and as a virtual analyzer, maintaining control even when measurements are unavailable.
 
-This repository includes the full system implementation: the PIRNN training pipeline, the Arduino firmware, and the TankSim simulation environment. All necessary files and instructions are provided to fully replicate the Hardware-in-the-Loop (HIL) setup described in the article.
+This repository includes the full system implementation: the PIRNN training pipeline, the NMPC, and the TankSim simulation environment used in the Hardware-in-the-Loop (HIL) setup described in the article.
 
-The work was presented at SBAI 2025, held in São João del-Rei, Minas Gerais, Brazil. Please note that some parts of the code, such as comments and image generation functions, are written in Portuguese, as the visual outputs and documentation were tailored for a Portuguese-speaking audience.
+The work was presented at CBA 2026, held in São Paulo, Brazil, from October 6 to 9, 2026. Please note that some parts of the code, such as comments and image generation functions, are written in Portuguese, as the visual outputs and documentation were tailored for a Portuguese-speaking audience.
+
+## Previous Work
+
+This study extends the paper _“Embarque de Rede Neural Recorrente Fenomenologicamente Informada para Controle de Nível em Tanques Esféricos”_, presented at SBAI 2025, in which the PIRNN was embedded on an Arduino UNO as a virtual analyzer for a PI controller. Its materials are available at [silash35/SBAI-2025-2287](https://github.com/silash35/SBAI-2025-2287).
 
 ## Citation
 
@@ -16,11 +20,7 @@ The citation metadata follows the **Citation File Format (CFF)** specification. 
 
 ## 📁 Folder Structure
 
-This project organizes its components into distinct folders, with each containing a markdown file that provides detailed guidance when necessary.
-
-### 📂 `Arduino/`
-
-This folder contains the code that runs on the Arduino UNO microcontroller. It handles serial communication with TankSim, implements the PIRNN in C++, and includes a PI controller.
+This project organizes its components into distinct folders. Where necessary, markdown files provide more detailed guidance.
 
 ### 📂 `LaTeX/`
 
@@ -34,8 +34,4 @@ This folder contains the code used to create and train the PIRNN using the PyTor
 
 ### 📂 `TankSim/`
 
-This folder contains the code for the TankSim software, developed in Python using the Qt framework. It simulates the tank system, enables setpoint adjustments, and communicates with the Arduino via serial connection.
-
-## Citation
-
-> **Accepted for publication – awaiting proceedings** 
+This folder contains the code for the TankSim software, developed in Python using the Qt framework, along with the controller API and command-line tools for benchmarks and image generation. TankSim simulates the tank system, enables setpoint adjustments, and communicates with the controller running on the Raspberry Pi.
